@@ -1,0 +1,8 @@
+.section .mbedtls_3_4_0.text.const, "ax"
+.global lib_mbedtls_3_4_0_version
+lib_mbedtls_3_4_0_version:
+.long __TIMESTAMPNUM__
+.asciz "MBEDTLS_3_4_0-@{DATE}-${COMMID}-${env:INC_COMMIT_ID}"
+
+.section .version.private, "ax"
+.asciz "MBEDTLS_3_4_0-{env:WHOBUILD}-{env:COMMIT_MSG}"

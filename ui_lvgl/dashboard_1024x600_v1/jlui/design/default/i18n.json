@@ -1,0 +1,809 @@
+{
+  "keys": [
+    {
+      "content": "MODE_COMFORT"
+    },
+    {
+      "content": "ODO_TOTAL"
+    },
+    {
+      "content": "TRIP_CURRENT"
+    },
+    {
+      "content": "NAV_ARRIVE_DEMO"
+    },
+    {
+      "content": "NAV_ROAD_DEMO"
+    },
+    {
+      "content": "TIP_UPGRADING"
+    },
+    {
+      "content": "TIP_UPGRADE_OK"
+    },
+    {
+      "content": "TIP_UPGRADE_FAIL"
+    },
+    {
+      "content": "NAV_PROMPT_NONE"
+    },
+    {
+      "content": "NAV_PROMPT_STRAIGHT"
+    },
+    {
+      "content": "NAV_PROMPT_LEFT"
+    },
+    {
+      "content": "NAV_PROMPT_RIGHT"
+    },
+    {
+      "content": "NAV_PROMPT_SLIGHT_LEFT"
+    },
+    {
+      "content": "NAV_PROMPT_SLIGHT_RIGHT"
+    },
+    {
+      "content": "NAV_PROMPT_SHARP_LEFT"
+    },
+    {
+      "content": "NAV_PROMPT_SHARP_RIGHT"
+    },
+    {
+      "content": "NAV_PROMPT_U_TURN"
+    },
+    {
+      "content": "NAV_PROMPT_ARRIVAL"
+    },
+    {
+      "content": "NAV_PROMPT_OFF_ROUTE"
+    },
+    {
+      "content": "NAV_PROMPT_UNKNOWN"
+    },
+    {
+      "content": "NAV_UNIT_KM"
+    },
+    {
+      "content": "NAV_UNIT_M"
+    },
+    {
+      "content": "NAV_LEFT_FMT"
+    },
+    {
+      "content": "CAMERA_REC_PREVIEW"
+    },
+    {
+      "content": "CAMERA_REC_PLAYBACK"
+    }
+  ],
+  "data": [
+    {
+      "content": "zh_CN",
+      "font": "MiSans_Medium",
+      "fontSize": 32,
+      "data": {
+        "MODE_COMFORT": {
+          "content": "舒适模式",
+          "font": "MiSans_Medium",
+          "fontSize": 36,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "ODO_TOTAL": {
+          "content": "累计",
+          "font": "MiSans_Medium",
+          "fontSize": 31,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TRIP_CURRENT": {
+          "content": "本次",
+          "font": "MiSans_Medium",
+          "fontSize": 31,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ARRIVE_DEMO": {
+          "content": "9:50到达",
+          "font": "MiSans_Medium",
+          "fontSize": 26,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ROAD_DEMO": {
+          "content": "深南大道",
+          "font": "MiSans_Medium",
+          "fontSize": 34,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADING": {
+          "content": "正在升级，请勿断电",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_OK": {
+          "content": "升级成功！",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_FAIL": {
+          "content": "升级失败",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_NONE": {
+          "content": "无提示",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_STRAIGHT": {
+          "content": "直行",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_LEFT": {
+          "content": "左转",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_RIGHT": {
+          "content": "右转",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_LEFT": {
+          "content": "稍左转",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_RIGHT": {
+          "content": "稍右转",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_LEFT": {
+          "content": "左急转",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_RIGHT": {
+          "content": "右急转",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_U_TURN": {
+          "content": "掉头",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_ARRIVAL": {
+          "content": "到达",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_OFF_ROUTE": {
+          "content": "偏离路线",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_UNKNOWN": {
+          "content": "未知提示",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_KM": {
+          "content": "千米后",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_M": {
+          "content": "米后",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_LEFT_FMT": {
+          "content": "剩余%dm",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PREVIEW": {
+          "content": "预览",
+          "font": "fangsong",
+          "fontSize": 30,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PLAYBACK": {
+          "content": "回放",
+          "font": "fangsong",
+          "fontSize": 30,
+          "isTransform": false,
+          "isArgs": false
+        }
+      }
+    },
+    {
+      "content": "en",
+      "font": "MiSans_Medium",
+      "fontSize": 32,
+      "data": {
+        "MODE_COMFORT": {
+          "content": "Comfort",
+          "font": "MiSans_Medium",
+          "fontSize": 36,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "ODO_TOTAL": {
+          "content": "Total",
+          "font": "MiSans_Medium",
+          "fontSize": 31,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TRIP_CURRENT": {
+          "content": "Trip",
+          "font": "MiSans_Medium",
+          "fontSize": 31,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ARRIVE_DEMO": {
+          "content": "Arrive 9:50",
+          "font": "MiSans_Medium",
+          "fontSize": 26,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ROAD_DEMO": {
+          "content": "Shennan Blvd",
+          "font": "MiSans_Medium",
+          "fontSize": 34,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADING": {
+          "content": "Updating, do not power off",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_OK": {
+          "content": "Update done!",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_FAIL": {
+          "content": "Update failed",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_NONE": {
+          "content": "No prompt",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_STRAIGHT": {
+          "content": "Straight",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_LEFT": {
+          "content": "Turn left",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_RIGHT": {
+          "content": "Turn right",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_LEFT": {
+          "content": "Slight left",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_RIGHT": {
+          "content": "Slight right",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_LEFT": {
+          "content": "Sharp left",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_RIGHT": {
+          "content": "Sharp right",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_U_TURN": {
+          "content": "U-turn",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_ARRIVAL": {
+          "content": "Arrive",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_OFF_ROUTE": {
+          "content": "Off route",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_UNKNOWN": {
+          "content": "Unknown",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_KM": {
+          "content": "km later",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_M": {
+          "content": "m later",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_LEFT_FMT": {
+          "content": "Remaining %dm",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PREVIEW": {
+          "content": "Preview",
+          "font": "MiSans_Medium",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PLAYBACK": {
+          "content": "Playback",
+          "font": "MiSans_Medium",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        }
+      }
+    },
+    {
+      "content": "ja",
+      "font": "fangsong",
+      "fontSize": 32,
+      "data": {
+        "MODE_COMFORT": {
+          "content": "コンフォートモード",
+          "font": "fangsong",
+          "fontSize": 36,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "ODO_TOTAL": {
+          "content": "累計",
+          "font": "fangsong",
+          "fontSize": 31,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TRIP_CURRENT": {
+          "content": "今回",
+          "font": "fangsong",
+          "fontSize": 31,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ARRIVE_DEMO": {
+          "content": "9:50到着",
+          "font": "fangsong",
+          "fontSize": 26,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ROAD_DEMO": {
+          "content": "深南大通り",
+          "font": "fangsong",
+          "fontSize": 34,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADING": {
+          "content": "アップグレード中、電源を切らないでください",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_OK": {
+          "content": "アップグレード成功！",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_FAIL": {
+          "content": "アップグレード失敗",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_NONE": {
+          "content": "案内なし",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_STRAIGHT": {
+          "content": "直進",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_LEFT": {
+          "content": "左折",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_RIGHT": {
+          "content": "右折",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_LEFT": {
+          "content": "やや左折",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_RIGHT": {
+          "content": "やや右折",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_LEFT": {
+          "content": "急左折",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_RIGHT": {
+          "content": "急右折",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_U_TURN": {
+          "content": "Uターン",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_ARRIVAL": {
+          "content": "到着",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_OFF_ROUTE": {
+          "content": "ルートを外れました",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_UNKNOWN": {
+          "content": "不明な案内",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_KM": {
+          "content": "km後",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_M": {
+          "content": "m後",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_LEFT_FMT": {
+          "content": "残り%dm",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PREVIEW": {
+          "content": "プレビュー",
+          "font": "fangsong",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PLAYBACK": {
+          "content": "再生",
+          "font": "fangsong",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        }
+      }
+    },
+    {
+      "content": "ko",
+      "font": "malgungothic",
+      "fontSize": 32,
+      "data": {
+        "MODE_COMFORT": {
+          "content": "편안 모드",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "ODO_TOTAL": {
+          "content": "누적",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TRIP_CURRENT": {
+          "content": "이번",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ARRIVE_DEMO": {
+          "content": "9:50 도착",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_ROAD_DEMO": {
+          "content": "선난대로",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADING": {
+          "content": "업그레이드 중, 전원을 끄지 마세요",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_OK": {
+          "content": "업그레이드 성공!",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "TIP_UPGRADE_FAIL": {
+          "content": "업그레이드 실패",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_NONE": {
+          "content": "안내 없음",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_STRAIGHT": {
+          "content": "직진",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_LEFT": {
+          "content": "좌회전",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_RIGHT": {
+          "content": "우회전",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_LEFT": {
+          "content": "약간 좌회전",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SLIGHT_RIGHT": {
+          "content": "약간 우회전",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_LEFT": {
+          "content": "급좌회전",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_SHARP_RIGHT": {
+          "content": "급우회전",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_U_TURN": {
+          "content": "유턴",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_ARRIVAL": {
+          "content": "도착",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_OFF_ROUTE": {
+          "content": "경로 이탈",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_PROMPT_UNKNOWN": {
+          "content": "알 수 없는 안내",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_KM": {
+          "content": "km 후",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_UNIT_M": {
+          "content": "m 후",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "NAV_LEFT_FMT": {
+          "content": "남은 거리 %dm",
+          "font": "",
+          "fontSize": 0,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PREVIEW": {
+          "content": "미리보기",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        },
+        "CAMERA_REC_PLAYBACK": {
+          "content": "재생",
+          "font": "malgungothic",
+          "fontSize": 32,
+          "isTransform": false,
+          "isArgs": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2469 @@
+# depslib dependency file v1.0
+1647403136 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\errno-base.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\msg.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1647403713 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1647314518 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\bsp_malloc.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\ioctl.h
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+
+1647314940 source:f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 f:\1jl\1test\ac63_gp_mcu_sdk_release_v1.3.0\001-br23\sdk\bsp\include\vm_id.h
+
+1647403136 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\errno-base.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\msg.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1647314940 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\ioctl.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\vm_id.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1647404007 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+	"resfile.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1649918032 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\bsp_malloc.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-002\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+
+1650010985 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\errno-base.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1650012187 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\msg.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1650105182 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1649918315 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\ioctl.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\vm_id.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1649994138 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1650106469 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\bsp_malloc.h
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1650002635 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1650002640 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1650002649 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+
+1650105826 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\flash_api.c
+	"asm/crc16.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1649754732 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\include\asm\sfc_flash.h
+	"ioctl.h"
+	"ioctl_cmds.h"
+
+1649754703 e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\include\ioctl_cmds.h
+
+1650106657 source:e:\mcu\gp_mcu\1test\ac63_gp_mcu_sdk_release_v1.3.0\br23-003\sdk\bsp\ac635n\src\flash_test.c
+	"asm/includes.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1650010985 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\errno-base.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1650012187 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\msg.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1650105182 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1649918315 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\ioctl.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\vm_id.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1649994138 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1650106469 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\bsp_malloc.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1650002635 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1650105826 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\flash_api.c
+	"asm/crc16.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1649754732 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\sfc_flash.h
+	"ioctl.h"
+	"ioctl_cmds.h"
+
+1649754703 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\include\ioctl_cmds.h
+
+1650106657 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\flash_test.c
+	"asm/includes.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1650002640 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1650002649 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\ac63_gp_mcu_sdk_release_v1.3.0-br23\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+
+1650010985 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\errno-base.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1650012187 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\msg.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1650105182 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1649918315 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\ioctl.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\vm_id.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1649994138 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1650002635 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1650105826 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\flash_api.c
+	"asm/crc16.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1649754732 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\sfc_flash.h
+	"ioctl.h"
+	"ioctl_cmds.h"
+
+1649754703 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\ioctl_cmds.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\bsp_malloc.h
+
+1650106657 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\flash_test.c
+	"asm/includes.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1650002640 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1650002649 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+
+1694502760 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001\gp_mcu\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1650010985 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\errno-base.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1650012187 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\msg.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1650105182 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1649918315 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\ioctl.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\vm_id.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1649994138 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1650002635 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1650105826 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\flash_api.c
+	"asm/crc16.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1649754732 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\sfc_flash.h
+	"ioctl.h"
+	"ioctl_cmds.h"
+
+1649754703 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\ioctl_cmds.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\bsp_malloc.h
+
+1650106657 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\flash_test.c
+	"asm/includes.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1650002640 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1650002649 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+
+1694778675 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\gp_mcu\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1650010985 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\apps\main.c
+	"asm/includes.h"
+	"msg.h"
+	"dual_bank_update_uart.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\includes.h
+	"asm/cpu.h"
+	"asm/crc16.h"
+	"asm/clock.h"
+	"asm/uart.h"
+	"asm/gpio.h"
+	"asm/csfr.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/wdt.h"
+	"asm/debug.h"
+	"asm/power/p33.h"
+	"asm/boot.h"
+	"asm/timer.h"
+	"asm/mcpwm.h"
+	"asm/charge.h"
+	"asm/chargestore_hw.h"
+	"asm/key_driver.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\cpu.h
+	"AC635N.h"
+	"csfr.h"
+	"asm/irq.h"
+	"debug_log.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\ac635n.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\csfr.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\irq.h
+	"asm/hwi.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\hwi.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\debug_log.h
+	"typedef.h"
+	"printf.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\typedef.h
+	"asm/cpu.h"
+	"string.h"
+	"strings.h"
+	"errno-base.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\errno-base.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\printf.h
+	<stdarg.h>
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\crc16.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\clock.h
+	"typedef.h"
+	"clock_hw.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\clock_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\uart.h
+	"typedef.h"
+	"gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\gpio.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\power_interface.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\efuse.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\wdt.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\debug.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\power\p33.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\boot.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\timer.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\mcpwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\charge.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\chargestore_hw.h
+
+1650012187 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\key_driver.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\msg.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\dual_bank_update_uart.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\dual_bank_update.c
+	"asm/includes.h"
+	"printf.h"
+	"resfile.h"
+	"malloc.h"
+	"msg.h"
+	"dual_bank_updata_api.h"
+
+1650105182 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\resfile.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\dual_bank_updata_api.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\dual_bank_update_uart.c
+	"dual_bank_update_uart.h"
+	"dual_bank_update_loop.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\dual_bank_update_loop.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\msg.c
+	"asm/includes.h"
+	"msg.h"
+
+1649918315 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\board\board_demo.c
+	"asm/includes.h"
+	"typedef.h"
+	"printf.h"
+	"chargestore.h"
+	"asm/spi.h"
+	"asm/adc_api.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+	"vm_id.h"
+	"asm/gpio.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\chargestore.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\spi.h
+	"typedef.h"
+	"ioctl.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\ioctl.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\adc_api.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\iic_hw.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\iic_soft.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\vm_id.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\power\power_port.h
+	"asm/cpu.h"
+
+1649994138 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\board\test.c
+	"asm/includes.h"
+	"msg.h"
+	"asm/power_api.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\power_api.h
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\adc.c
+	"asm/adc_api.h"
+
+1694855597 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\boot.c
+	"asm/includes.h"
+	"resfile.h"
+	"bsp_malloc.h"
+	"msg.h"
+	"asm/power_interface.h"
+	"vm.h"
+	"asm/power/power_port.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\bsp_malloc.h
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\vm.h
+	"ioctl.h"
+	"typedef.h"
+
+1650002635 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\charge.c
+	"asm/clock.h"
+	"asm/timer.h"
+	"asm/power/p33.h"
+	"asm/charge.h"
+	"asm/power_interface.h"
+	"asm/efuse.h"
+	"asm/gpio.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\chargestore_hw.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\crc16.c
+	"asm/crc16.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\ctmu.c
+	"asm/ctmu.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\ctmu.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\debug.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\debug_uart.c
+	"asm/includes.h"
+
+1650105826 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\flash_api.c
+	"asm/crc16.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1649754732 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\sfc_flash.h
+	"ioctl.h"
+	"ioctl_cmds.h"
+
+1649754703 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\include\ioctl_cmds.h
+
+1650106657 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\flash_test.c
+	"asm/includes.h"
+	"asm/sfc_flash.h"
+	"bsp_malloc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\gpio.c
+	"typedef.h"
+	"asm/includes.h"
+	"asm/gpio.h"
+	"asm/power/p33.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\hwi.c
+	"typedef.h"
+	"asm/hwi.h"
+	"asm/csfr.h"
+	"asm/cpu.h"
+	"system/timer.h"
+	"printf.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\iic_eeprom_test.c
+	"asm/includes.h"
+	"asm/iic_hw.h"
+	"asm/iic_soft.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\iic_hw.c
+	"asm/iic_hw.h"
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/cpu.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\iic_soft.c
+	"asm/iic_soft.h"
+	"asm/gpio.h"
+
+1650002640 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\irflt.c
+	"asm/irflt.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\irflt.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\key_driver.c
+	"asm/includes.h"
+	"msg.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\mcpwm.c
+	"asm/mcpwm.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\power_api.c
+	"typedef.h"
+	"asm/power_interface.h"
+	"asm/wdt.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\pwm_led.c
+	"asm/pwm_led.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\pwm_led.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\rtc.c
+	"asm/includes.h"
+	"asm/rtc.h"
+	"asm/rtc_port.h"
+	"asm/rtc_calculate.h"
+	"asm/cpu.h"
+	"asm/power/p33.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\rtc.h
+	"typedef.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\rtc_port.h
+	"typedef.h"
+	"asm/gpio.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\rtc_calculate.h
+	"typedef.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\rtc_calculate.c
+	"asm/includes.h"
+	"asm/cpu.h"
+	"asm/rtc.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\spi.c
+	"asm/gpio.h"
+	"asm/clock.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\spi_test.c
+	"asm/includes.h"
+	"asm/spi.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\startup.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\tick_timer.c
+	"asm/cpu.h"
+	"asm/power_interface.h"
+
+1650002649 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\timer.c
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\timer_cap.c
+	"asm/timer_cap.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\timer_cap.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\timer_pwm.c
+	"asm/timer_pwm.h"
+
+1637549492 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\include\asm\timer_pwm.h
+	"typedef.h"
+	"asm/includes.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\uart.c
+	"asm/includes.h"
+	"dual_bank_update_uart.h"
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\upgrade.s
+
+1637549492 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\gp_mcu\sdk\bsp\ac635n\src\wdt.c
+	"typedef.h"
+	"asm/includes.h"
+

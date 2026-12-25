@@ -1,0 +1,45 @@
+
+user_flash_test
+user_flash_init[path:APP/USER]
+user_flash_init[cpu_addr:0x1e0a000 flash_size:8192(8KB)]
+user_flash_init[flash_addr:0xd000]
+user_flash_read[addr:0xd000]
+user_flash_test user_flash_read:4096
+
+FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 
+
+FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 
+user_flash_write[addr:0xd000]
+user_flash_erase[addr:0xd000]
+user_flash_erase[0xd000 4K]
+user_flash_erase 64K align:flase
+user_flash_erase 4K align:true
+user_flash_test user_flash_write:4096
+
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+user_flash_read[addr:0xd000]
+user_flash_test user_flash_read:4096
+
+FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 
+
+
+
+--------------------FLASH INFO--------------------
+|  PID : AC635N_GP                               |
+|  VID : 0.01                                    |
+|  FLASH_BIN_SIZE : 0x9000                       |
+|  FLASH_NEED_SIZE : 0xf000                      |
+|  FLASH_REAL_SIZE : UNLIMITED                   |
+|  VM_REAL_SIZE : 0x2000                         |
+|  VM_START_ADDR : 0xa000                        |
+|  VM_END_ADDR : 0xc000                          |
+|  USER_RESERVED_START : 0xd000                  |
+|  USER_RESERVED_END : 0xf000                    |
+|  LAVE_SIZE : 0x0                               |
+|  ENTRY_ADDR : 0x1E00100                        |
+|  ERASE MODE : NONE                             |
+|  UBOOT VERSION : 2021-01-19 20:42:40           |
+--------------------------------------------------
+
+
+

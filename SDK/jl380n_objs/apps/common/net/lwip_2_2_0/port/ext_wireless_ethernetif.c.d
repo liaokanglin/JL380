@@ -1,0 +1,176 @@
+jl380n_objs/apps/common/net/lwip_2_2_0/port/ext_wireless_ethernetif.c.o: \
+  apps/common/net/lwip_2_2_0/port/ext_wireless_ethernetif.c \
+  apps/watch/include\app_config.h interface/media/cvp\audio_cvp_def.h \
+  interface/media\audio_def.h interface/btctrler\btcontroller_mode.h \
+  apps/common/third_party_profile/jieli/rcsp/rcsp_functions\rcsp_define.h \
+  apps/watch/board/br33\board_config.h \
+  apps/watch/board/br33/sdk_config.h \
+  apps/watch/board/br33/jlstream_node_cfg.h audio/common\audio_type.h \
+  cpu/br33\msys_pmc_app.h interface/driver/cpu/periph\gpio.h \
+  interface/system/generic\cpu.h interface/driver/cpu/br33\asm/cpu.h \
+  interface/driver/cpu/br33\asm/br33.h \
+  interface/driver/cpu/br33\asm/./msys/msys_sfr.h \
+  interface/driver/cpu/br33\asm/./msys/msys_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/adc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/adv_timer_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/aes_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ass_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/bsbpll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/cordic_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/dcp_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/dpll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/efuse_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/emu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/eq_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/espi_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/gpcnt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/gpio_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/gptimer_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/hacc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/i2c_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/io_imap.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/io_omap.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/iomc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/lcdc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/lco_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ledc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/lrct_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mbist_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mcpwm_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/memcfg_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mempwr_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/soarcfg_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mxpcnt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mode_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mtap_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pcnt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pled_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pmu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ppm_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pps_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/qdec_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/rcc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/sdc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/sfc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/spdif_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/spi_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/src_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/syspll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/uart_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/uart_dt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/udma_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/vcu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/vdo_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/wakeup_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/wla_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/wwdg_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/xosc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/xspi_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/fir_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ecu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/xpll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/nfc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/can_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_dbi_port_hal.h \
+  interface/driver/cpu/br33\asm/csfr.h \
+  interface/driver/cpu/br33\asm/cache.h \
+  interface/driver/cpu/br33\asm/icache.h \
+  interface/driver/cpu/br33\asm/dcache.h \
+  interface/driver\cpu/asm_pi32v2/cpu_common.h \
+  interface/driver/cpu/br33\asm/irq.h \
+  interface/driver\cpu/asm_pi32v2/irq_common.h \
+  interface/driver/cpu/br33\asm/hwi.h \
+  interface/driver\cpu/asm_pi32v2/hwi_common.h \
+  interface/utils\generic/printf.h interface/system\generic/typedef.h \
+  interface/system/generic/cpu.h interface/system\generic/errno-base.h \
+  apps/common/c++/include\string.h apps/common/c++/include\__config \
+  C:/JL/pi32/pi32v2-include\strings.h \
+  C:/JL/pi32/pi32v2-include\sys/types.h \
+  C:/JL/pi32/pi32v2-include\sys/_stdint.h \
+  apps/common/c++/include\stddef.h \
+  C:/JL/pi32/pi32v2-include\machine/types.h interface\system/malloc.h \
+  interface/system/generic/typedef.h interface/utils/generic/dlog.h \
+  interface/utils\generic/log.h interface/driver/cpu/br33\asm/gpio_hw.h \
+  interface/driver/cpu/br33\asm/power/pmc/pmc_sfr.h \
+  interface/driver/cpu/br33\asm/power/pmc/pmc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_fft_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_aes_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_txha_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_io_imap.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_io_omap.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_iomc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_irflt_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_lptmr_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_lpvad_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_rcc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_reslock_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_soarcfg_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_system_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_udma_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_wdt_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_sfren_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_psclk_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_dcdc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/lpctm_hal.h \
+  interface/driver/cpu/br33\asm/hal/crossbar_def.h \
+  apps/watch/board/br33/board_jl380n_demo/board_jl380n_demo_cfg.h \
+  apps/watch/board/br33/board_jl380n_demo/board_jl380n_demo_global_build_cfg.h \
+  apps/watch\health_manager/health_manager_config.h \
+  apps/watch/include/ui\lcd/lcd_conf.h \
+  apps/common/third_party_profile/jieli/rcsp\rcsp_cfg.h \
+  apps/watch/include/user_cfg_id.h \
+  apps/common/config/include\bt_profile_cfg.h \
+  interface/btctrler\btcontroller_modules.h \
+  interface/btctrler/hci_transport.h interface/btctrler/ble/hci_ll.h \
+  apps/common/c++/include\stdint.h apps/common/c++/include\stdlib.h \
+  interface/btctrler/classic/hci_lmp.h audio/cpu/br33\audio_config_def.h \
+  interface/media/cpu/br33\audio_platform_config.h \
+  audio/common\audio_general_config.h \
+  apps/common/device/usb\usb_std_class_def.h \
+  apps/common/device/usb\usb_common_def.h \
+  apps/watch/include/ui\ui_app_def.h apps/watch/include/audio_app_def.h \
+  apps/watch/include/macro_default.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/err.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/opt.h \
+  interface/net/lwip_2_2_0/lwip/port\lwipopts_bt.h \
+  interface/net/lwip_2_2_0/lwip/src/include/lwip\errno.h \
+  C:/JL/pi32/pi32v2-include\sys/time.h \
+  C:/JL/pi32/pi32v2-include\sys/_timeval.h \
+  C:/JL/pi32/pi32v2-include\sys/timespec.h \
+  C:/JL/pi32/pi32v2-include\sys/_timespec.h \
+  C:/JL/pi32/pi32v2-include\time.h \
+  C:/JL/pi32/pi32v2-include\machine/time.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/debug.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/arch.h \
+  interface/net/lwip_2_2_0/lwip/port\arch/cc.h \
+  interface/net/lwip_2_2_0/lwip/port\arch/cpu.h \
+  apps/common/c++/include\inttypes.h apps/common/c++/include\limits.h \
+  interface/net/lwip_2_2_0/lwip/src/include/netif\etharp.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/etharp.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/pbuf.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/ip4_addr.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/def.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/netif.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/ip_addr.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/ip6_addr.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/stats.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/mem.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/memp.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/priv/memp_std.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/priv/memp_priv.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/priv/mem_priv.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/ip4.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/prot/ip4.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/prot/ethernet.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/prot/ieee.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/prot/etharp.h \
+  interface/net/lwip_2_2_0/lwip/src/include\netif/ethernet.h \
+  interface/net/lwip_2_2_0/lwip/src/include/lwip\ethip6.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/dhcp6.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/snmp.h \
+  interface/net/lwip_2_2_0/lwip/port\lwip.h \
+  interface/net/lwip_2_2_0/lwip/src/include\lwip/sys.h \
+  interface/net/lwip_2_2_0/lwip/port\arch/sys_arch.h \
+  interface/system\os/os_api.h interface/system\os/os_cpu.h \
+  interface/system/generic\jiffies.h interface/system\os/os_error.h \
+  interface/system\os/os_type.h

@@ -1,0 +1,8 @@
+.section .lwip_2_2_0.text.const, "ax"
+.global lib_lwip_2_2_0_version
+lib_lwip_2_2_0_version:
+.long __TIMESTAMPNUM__
+.asciz "LWIP_2_2_0-@{DATE}-${COMMID}-${env:INC_COMMIT_ID}"
+
+.section .version.private, "ax"
+.asciz "LWIP_2_2_0-{env:WHOBUILD}-{env:COMMIT_MSG}"

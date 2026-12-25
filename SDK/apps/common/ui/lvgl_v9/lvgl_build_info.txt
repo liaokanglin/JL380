@@ -1,0 +1,9 @@
+module: lvgl_v9
+variant: watch
+apps/common commit: 16b295a721a03afe830f201d4624b680cbfd2f4f
+library: ui_lv9_core.a
+library_size: 20729098
+library_mtime: Fri Dec 18 09:41:16 2026
+library_stale: no
+rebuild_windows: build_lvgl.bat
+rebuild_linux: ./build_lvgl.sh

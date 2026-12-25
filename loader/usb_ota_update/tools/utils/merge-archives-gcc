@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+# 用于把若干个 .a 文件合并成一个（GCC LTO 版本，MRI 方式）
+# 与 /opt/utils/llvm/bin/merge-archives 接口一致，但使用 gcc-ar 的 MRI 模式
+# （不逐对象解包/重打包，避免破坏 LTO 对象）。
+# 用法： merge-archives-gcc input1.a input2.a --no-rewrite --output new.a
+import argparse
+import os
+import sys
+import subprocess
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description='merge gcc archives (lto aware, MRI)')
+    parser.add_argument('input', nargs='+', type=str, help='input .a files')
+    parser.add_argument('--output', type=str, default='', help='output .a file')
+    parser.add_argument('--rewrite', dest='rewrite', action='store_true')
+    parser.add_argument('--no-rewrite', dest='rewrite', action='store_false')
+    parser.set_defaults(rewrite=True)
+    parser.add_argument('--ar', type=str, default='', help='gcc-ar tool path')
+
+    args = vars(parser.parse_args(sys.argv[1:]))
+    infiles = args['input']
+    outfile = args['output']
+    gcc_ar = args['ar'] or os.environ.get('AR', 'riscv64-unknown-elf-gcc-ar')
+
+    if os.path.exists(outfile):
+        os.unlink(outfile)
+
+    # 生成 MRI 脚本，通过 ADDLIB 直接合并归档（保留原始 LTO 对象）
+    mri = ['CREATE {}'.format(outfile)]
+    for infile in infiles:
+        mri.append('ADDLIB {}'.format(infile))
+    mri.append('SAVE')
+    mri.append('END')
+
+    p = subprocess.run([gcc_ar, '-M'], input='\n'.join(mri) + '\n',
+                       text=True, capture_output=True)
+    if p.returncode != 0:
+        sys.stderr.write(p.stderr)
+        sys.exit(p.returncode)

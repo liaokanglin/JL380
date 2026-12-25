@@ -1,0 +1,11 @@
+{
+ "activeFile": {
+  "type": 1,
+  "fileName": "src\\GUI配置.json",
+  "binName": "uicfg.bin",
+  "showName": "GUI配置"
+ },
+ "currentVariant": {
+  "name": ""
+ }
+}

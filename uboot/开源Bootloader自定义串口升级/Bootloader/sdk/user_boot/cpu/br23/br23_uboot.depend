@@ -1,0 +1,515 @@
+# depslib dependency file v1.0
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\descriptor.c
+	"usb/usb_stack.h"
+	"string.h"
+	"printf.h"
+	"irq.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_stack.h
+	"typedef.h"
+	"usb.h"
+	"usb/ch9.h"
+	"usb/usb_phy.h"
+	"usb/usb_std_class.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\typedef.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\usb.h
+	"typedef.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\usb\ch9.h
+	"typedef.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_phy.h
+	"typedef.h"
+	"usb.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_std_class.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\printf.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\common.h
+	"string.h"
+	"stdarg.h"
+	"cpu.h"
+	"csfr.h"
+	"typedef.h"
+	"device_errno.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\cpu.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\csfr.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\device_errno.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\irq.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\flash_wp.c
+	"common.h"
+	"norflash.h"
+	"delay.h"
+	"printf.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\norflash\norflash.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\delay.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\hid.c
+	"common.h"
+	"irq.h"
+	"printf.h"
+	"usb/usb_stack.h"
+	"usb/hid.h"
+	"usb/usb_config.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\usb\hid.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_config.h
+	"typedef.h"
+	"usb.h"
+	"usb/usb_stack.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\log.h
+	"printf.h"
+
+1694693115 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\log_config.c
+	"typedef.h"
+
+1694678330 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\main.c
+	"common.h"
+	"clock.h"
+	"irq.h"
+	"wdt.h"
+	"uart.h"
+	"printf.h"
+	"setup.h"
+	"dec.h"
+	"jlfs.h"
+	"delay.h"
+	"upgrade.h"
+	"user.h"
+	"mask_api.h"
+	"norflash.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\clock.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\wdt.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\uart.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\setup.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\dec.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\fs\jlfs\jlfs.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\upgrade\upgrade.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\inc\user.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\mask_api.h
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\usb_config.c
+	"usb/usb_config.h"
+	"irq.h"
+	"gpio.h"
+	"printf.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\gpio.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\usb_device.c
+	"usb/usb_stack.h"
+	"usb/usb_config.h"
+	"irq.h"
+	"gpio.h"
+	"printf.h"
+	"delay.h"
+	"usb/hid.h"
+	"log.h"
+
+1694693036 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\app\src\user.c
+	"user.h"
+	"printf.h"
+	"jlfs.h"
+	"usb/usb_stack.h"
+	"atomic.h"
+	"crc.h"
+	"dec.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\common\atomic.h
+	"cpu.h"
+	"irq.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\include_lib\cpu\br23\crc.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\cpu\br23\delay.c
+	"delay.h"
+
+1694677349 source:h:\uboot\1test\20230912\fw-bootloader\br23-001\bootloader\sdk\user_boot\cpu\br23\uart.c
+	"uart.h"
+	"gpio.h"
+	"irq.h"
+	"printf.h"
+	"log.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\descriptor.c
+	"usb/usb_stack.h"
+	"string.h"
+	"printf.h"
+	"irq.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_stack.h
+	"typedef.h"
+	"usb.h"
+	"usb/ch9.h"
+	"usb/usb_phy.h"
+	"usb/usb_std_class.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\typedef.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\usb.h
+	"typedef.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\usb\ch9.h
+	"typedef.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_phy.h
+	"typedef.h"
+	"usb.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_std_class.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\printf.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\common.h
+	"string.h"
+	"stdarg.h"
+	"cpu.h"
+	"csfr.h"
+	"typedef.h"
+	"device_errno.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\cpu.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\csfr.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\device_errno.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\irq.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\flash_wp.c
+	"common.h"
+	"norflash.h"
+	"delay.h"
+	"printf.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\norflash\norflash.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\delay.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\hid.c
+	"common.h"
+	"irq.h"
+	"printf.h"
+	"usb/usb_stack.h"
+	"usb/hid.h"
+	"usb/usb_config.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\usb\hid.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_config.h
+	"typedef.h"
+	"usb.h"
+	"usb/usb_stack.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\log.h
+	"printf.h"
+
+1694693115 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\log_config.c
+	"typedef.h"
+
+1694678330 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\main.c
+	"common.h"
+	"clock.h"
+	"irq.h"
+	"wdt.h"
+	"uart.h"
+	"printf.h"
+	"setup.h"
+	"dec.h"
+	"jlfs.h"
+	"delay.h"
+	"upgrade.h"
+	"user.h"
+	"mask_api.h"
+	"norflash.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\clock.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\wdt.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\uart.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\setup.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\dec.h
+	"common.h"
+
+1694763206 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\fs\jlfs\jlfs.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\upgrade\upgrade.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\inc\user.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\mask_api.h
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\usb_config.c
+	"usb/usb_config.h"
+	"irq.h"
+	"gpio.h"
+	"printf.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\gpio.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\usb_device.c
+	"usb/usb_stack.h"
+	"usb/usb_config.h"
+	"irq.h"
+	"gpio.h"
+	"printf.h"
+	"delay.h"
+	"usb/hid.h"
+	"log.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\cpu\br23\delay.c
+	"delay.h"
+
+1694677349 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\cpu\br23\uart.c
+	"uart.h"
+	"gpio.h"
+	"irq.h"
+	"printf.h"
+	"log.h"
+
+1694778966 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\app\src\user.c
+	"user.h"
+	"printf.h"
+	"jlfs.h"
+	"usb/usb_stack.h"
+	"atomic.h"
+	"crc.h"
+	"dec.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\common\atomic.h
+	"cpu.h"
+	"irq.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\002\bootloader\sdk\user_boot\include_lib\cpu\br23\crc.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\descriptor.c
+	"usb/usb_stack.h"
+	"string.h"
+	"printf.h"
+	"irq.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_stack.h
+	"typedef.h"
+	"usb.h"
+	"usb/ch9.h"
+	"usb/usb_phy.h"
+	"usb/usb_std_class.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\typedef.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\usb.h
+	"typedef.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\usb\ch9.h
+	"typedef.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_phy.h
+	"typedef.h"
+	"usb.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_std_class.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\printf.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\common.h
+	"string.h"
+	"stdarg.h"
+	"cpu.h"
+	"csfr.h"
+	"typedef.h"
+	"device_errno.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\cpu.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\csfr.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\device_errno.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\irq.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\flash_wp.c
+	"common.h"
+	"norflash.h"
+	"delay.h"
+	"printf.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\norflash\norflash.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\delay.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\hid.c
+	"common.h"
+	"irq.h"
+	"printf.h"
+	"usb/usb_stack.h"
+	"usb/hid.h"
+	"usb/usb_config.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\usb\hid.h
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\drivers\usb\usb_config.h
+	"typedef.h"
+	"usb.h"
+	"usb/usb_stack.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\log.h
+	"printf.h"
+
+1694859463 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\log_config.c
+	"typedef.h"
+
+1695016980 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\main.c
+	"common.h"
+	"clock.h"
+	"irq.h"
+	"wdt.h"
+	"uart.h"
+	"printf.h"
+	"setup.h"
+	"dec.h"
+	"jlfs.h"
+	"delay.h"
+	"upgrade.h"
+	"user.h"
+	"mask_api.h"
+	"norflash.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\clock.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\wdt.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\uart.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\setup.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\dec.h
+	"common.h"
+
+1694763206 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\fs\jlfs\jlfs.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\upgrade\upgrade.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\inc\user.h
+	"common.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\mask_api.h
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\usb_config.c
+	"usb/usb_config.h"
+	"irq.h"
+	"gpio.h"
+	"printf.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\gpio.h
+	"common.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\usb_device.c
+	"usb/usb_stack.h"
+	"usb/usb_config.h"
+	"irq.h"
+	"gpio.h"
+	"printf.h"
+	"delay.h"
+	"usb/hid.h"
+	"log.h"
+
+1694497833 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\cpu\br23\delay.c
+	"delay.h"
+
+1694677349 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\cpu\br23\uart.c
+	"uart.h"
+	"gpio.h"
+	"irq.h"
+	"printf.h"
+	"log.h"
+
+1695016865 source:h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\app\src\user.c
+	"user.h"
+	"printf.h"
+	"jlfs.h"
+	"usb/usb_stack.h"
+	"atomic.h"
+	"crc.h"
+	"dec.h"
+	"delay.h"
+	"log.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\common\atomic.h
+	"cpu.h"
+	"irq.h"
+
+1694497833 h:\uboot\1test\20230912\fw-bootloader\br23-001-mcu\003\bootloader\sdk\user_boot\include_lib\cpu\br23\crc.h
+	"common.h"
+

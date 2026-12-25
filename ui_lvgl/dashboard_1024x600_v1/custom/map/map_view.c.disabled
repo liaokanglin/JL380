@@ -1,0 +1,4384 @@
+﻿///*
+// * Copyright (c) 2022 Actions Semiconductor Co., Ltd
+// *
+// * SPDX-License-Identifier: Apache-2.0
+// */
+//
+///**
+// * @file gps view
+// */
+//
+//#include "app_defines.h"
+//#include "map_view.h"
+//#include "ui_mem.h"
+//#include <assert.h>
+//#include <app_ui.h>
+//#include <memory/mem_cache.h>
+//#include "main_view.h"
+//#include <widgets/simple_img.h>
+//#include "applist/applist_ui.h"
+//#include <view_stack.h>
+//#include "gfx_pub.h"
+//#include "sys_wakelock.h"
+//#include "mlpfile.h"
+//#include "map_api.h"
+//#include "utl_geo.h"
+//#include <math.h>
+//#include "gfx_pub.h"
+//#include "mlp_tree.h"
+//#include "trk_api.h"
+//#include "xml_lib.h"
+//#include "lv_conf.h"
+//#include "lvgl.h"
+//#include <widgets/simple_img.h>
+//#include "utl_geo.h"
+//#include "uart_dma_test.h"
+//#include <widgets/simple_img.h>
+//
+//
+////******************3个缓冲区指针（面向LVGLUI层）*******************
+//lv_color_t *buf_pointer = NULL;
+//lv_color_t *buf_pointer1 = NULL;
+//lv_color_t *buf_pointer2 = NULL;
+//
+////******************3个缓冲区指针（面向底层绘画）*******************
+//uint8_t *cbuf = NULL;
+//uint8_t *cbuf1 = NULL;
+//uint8_t *cbuf2 = NULL;
+//
+////******************* 地图的长宽 *******************
+//#define CANVAS_HEIGHT 600
+//#define CANVAS_WIDTH 600
+//
+//#define map_malloc mem_malloc
+//
+//enum
+//{
+//	BTN_BIGGER = 0,		 // 按钮-放大
+//	BTN_SMALLER = 1,	 // 按钮-缩小
+//	BTN_MAP_MENU,		 // 按钮-地图菜单
+//	BTN_MENU_BACKGROUND, // 图片-选项背景
+//	BTN_RECORD,			 // 按钮-记录轨迹
+//	BTN_IMPORT,			 // 按钮-导入轨迹
+//
+//	BTN_START_POINT,	 // 图片-起点
+//	BTN_END_POINT,		 // 图片-终点
+//	BTN_GPS_FAIL,		 // 图片-GPS定位失败
+//	BTN_GPS_SUCCESS,	 // 图片-GPS定位成功
+//	BTN_CURRENT,		 // 图片-当前
+//	BTN_REMIND_TIPS,	 // 图片-提醒背景
+//	BTN_MAP_MENU_RECORD, // 按钮-记录菜单
+//	BTN_END_RECOORD,	 // 按钮-结束记录
+//	BTN_RETURN_TRAIL,	 // 按钮-循迹返航
+//
+//	BTN_MAP_MENU_NAVIGATIO, // 按钮-导航菜单
+//	BTN_CHANGE_POINT,		// 按钮-切换起点
+//	BTN_MAP_SIZE,			// 图片-尺寸
+//	BTN_MAP_GPS,			// 按钮-GPS定位
+//
+//	BTN_MAP_MENU_RETURN,	   // 按钮-循迹菜单
+//	BTN_MAP_END_RETURN,		   // 按钮-结束返航
+//	BTN_BIGGER_1,			   // 按钮-放大灰色
+//	BTN_SMALLER_1,			   // 按钮-缩小灰色
+//	BTN_MAP_POINT,			   // 按钮-箭头指向
+//	BTN_NO_LICENSE_TIPS,	   // 图片-未授权提醒
+//	BTN_MODE_CHANGE,		   // 图片-切换模式
+//	BTN_MODE_CONTOUR,		   // 按钮-切换等高线模式
+//	BTN_MODE_MIX,			   // 按钮-切换混合模式
+//	BTN_MDOE_ROUTINE,		   // 按钮-切换地貌模式
+////	BTN_NO_MAP_FILE_TIP,	   // 没有地图文件提醒
+////	BTN_NO_RIGHT_MAP_FILE_TIP, // 没有正确的地图文件提醒
+////	BTN_MAP_CHECK_FAIL,		   // 地图校验失败提醒
+//	BTN_REMIND_TRACK_ERROR,	   // 轨迹偏航提醒
+//
+//	NUM_MAP_BTN, // 图片总数
+//};
+//
+//enum
+//{
+//	BMP_MAP_BG = 0, // 界面背景
+//
+//	NUM_MAP_BG_IMGS,
+//};
+//
+//enum
+//{
+//	TXT_MAP_RECORD = 0, // 文本-记录轨迹
+//	TXT_MAP_IMPORT,		// 文本-导入轨迹
+//
+//	TXT_MAP_CURRENT,	  // 文本-当前
+//	TXT_MAP_REMIND_TIPS,  // 文本-达到缩放极限
+//	TXT_MAP_END_RECORD,	  // 文本-结束记录
+//	TXT_MAP_RETURN_TRAIL, // 文本-循迹返航
+//	TXT_MAP_START_POINT,  // 文本-起点
+//	TXT_MAP_END_POINT,	  // 文本-终点
+//
+//	TXT_MAP_RECORDING,			// 文本-记录中
+//	TXT_MAP_RETURNING,			// 文本-返航中
+//	TXT_MAP_NAVIGATING,			// 文本-导航中
+//	TXT_MAP_CHANGE_POINT,		// 文本-切换起点
+//	TXT_MAP_SAVE_TRAIL_SUCCESS, // 文本-保存轨迹成功
+//	TXT_MAP_SAVE_TRAIL_FAIL,	// 文本-保存失败
+//	TXT_MAP_20M,				// 文本-20m
+//	TXT_MAP_50M,				// 文本-50m
+//	TXT_MAP_100M,				// 文本-100m
+//	TXT_MAP_200M,				// 文本-200m
+//	TXT_MAP_500M,				// 文本-500m
+//	TXT_MAP_1KM,				// 文本-1km
+//	TXT_END_RETURN,				// 文本-结束返航
+//
+//	NUM_TXTS,
+//};
+//
+//const static uint32_t _txt_ids[] = {
+//	STR_RECORD,
+//	STR_IMPORT,
+//	STR_CURRENT,
+//	STR_REMIND_TIPS,
+//	STR_END_RECORD,
+//	STR_RETURN_TRAIL,
+//	STR_START_POINT,
+//	STR_END_POINT,
+//	STR_RECORDING,
+//	STR_RETURNING,
+//	STR_NAVIGATING,
+//	STR_CHANGE_POINT,
+//	STR_SAVE_TRAIL_SUCCESS,
+//	STR_SAVE_TRAIL_FAIL,
+//	STR_20M,
+//	STR_50M,
+//	STR_100M,
+//	STR_200M,
+//	STR_500M,
+//	STR_1KM,
+//	STR_END_RETURN,
+//};
+//
+//const static uint32_t _bmp_ids[] = {
+//	PIC_BTN_BIGGER,
+//	PIC_BTN_SMALLER,
+//	PIC_MAP_MENU_MAP,
+//	PIC_MENU_BACKGROUND,
+//	PIC_RECORD,
+//	PIC_IMPORT,
+//	PIC_MAP_START_POINT,
+//	PIC_MAP_END_POINT,
+//	PIC_MAP_GPS_FAIL,
+//	PIC_MAP_GPS_SUCCESS,
+//	PIC_MAP_CURRENT,
+//	PIC_MAP_REMIND_TIPS,
+//	PIC_MAP_MENU_RECORD,
+//	PIC_END_RECOORD,
+//	PIC_RETURN_TRAIL,
+//	PIC_MAP_MENU_NAVIGATIO,
+//	PIC_CHANGE_POINT,
+//	PIC_MAP_SIZE,
+//	PIC_MAP_GPS,
+//	PIC_MAP_MENU_RETURN,
+//	PIC_MAP_END_RETURN,
+//	PIC_BTN_BIGGER_1,
+//	PIC_BTN_SMALLER_1,
+//	PIC_MAP_POINT,
+//	PIC_NO_LICENSE_TIPS,
+//	PIC_BTN_MODE_CHANGE,
+//	PIC_BTN_CONTOUR_MODE,
+//	PIC_BTN_MIX_MODE,
+//	PIC_BTN_ROUTINE_NODE,
+////	PIC_NO_MAP_FILE_TIP,
+////	PIC_NO_RIGHT_MAP_FILE_TIP,
+////	PIC_MAP_CHECK_FAIL,
+//	PIC_REMIND_TRACK_ERROR
+//};
+//
+//const static uint32_t sw_bg_bmp_ids[] = {
+//	PIC_MAP_BACKGROUND,
+//};
+//
+//static int32_t vib_preload_inited = 0;
+//
+//#define NUM_CANVASES 3
+//static lv_font_t font28;
+//
+//typedef struct map_view_data
+//{
+//	/* lvgl object */
+//	lv_obj_t *distance; // 距离
+//	lv_obj_t *time;
+//	lv_obj_t *map_name; // 地图名称
+//	lv_obj_t *obj_sw_bg[NUM_MAP_BG_IMGS];
+//	lv_obj_t *lbl[NUM_TXTS];
+//	lv_obj_t *btn[NUM_MAP_BTN];
+//	lv_obj_t *building_name[5]; // 建筑物名称
+//	lv_obj_t *last_img;			// 保存当前画布
+//
+//	// uint8_t *cbuf;  	//刷屏数据
+//	// lv_obj_t *canvas;	//画布
+//	uint8_t *cbuf[NUM_CANVASES];	// 刷屏数组
+//	lv_obj_t *canvas[NUM_CANVASES]; // 画布数组
+//	lv_obj_t *img[NUM_CANVASES];	// 图片数组
+//
+//	lvgl_res_string_t res_txt[NUM_TXTS];
+//	lv_img_dsc_t img_dsc_btn[NUM_MAP_BTN];
+//	lv_img_dsc_t img_dsc_bg[NUM_MAP_BG_IMGS];
+//
+//	lvgl_res_scene_t res_scene;
+//
+//	lv_point_t pt_txt[NUM_TXTS];
+//	lv_point_t pt_sw_btn[NUM_MAP_BTN];
+//	lv_point_t pt_sw_bg[NUM_MAP_BTN];
+//
+//	/* lvgl resource */
+//	lv_style_t style_txt[NUM_TXTS];
+//
+//	lv_font_t font28;
+//
+//	lv_timer_t *timer_task;
+//} map_view_data_t;
+//
+//
+////*********** 地图授权状态 **********
+//extern int no_license_flag;
+//
+////*********** 从导入轨迹触发的导航模式 **********
+//int import_trk_flag = 0;
+//
+////*********** 信号量（加载UI,再做画线任务） **********
+//extern struct k_sem my_sem;
+//
+////*********** 定时释放信号量 **********
+//int count_task_start = 0;
+//
+//
+//static void _timer_task_start(lv_timer_t *timer);
+//
+//static void _cvt_txt_array(lv_point_t *pt, lv_style_t *sty, lv_font_t *font, lvgl_res_string_t *txt, uint32_t num)
+//{
+//	int i;
+//
+//	for (i = 0; i < num; i++)
+//	{
+//		pt[i].x = txt[i].x;
+//		pt[i].y = txt[i].y;
+//
+//		lv_style_init(&sty[i]);
+//		lv_style_set_text_font(&sty[i], font);
+//		lv_style_set_text_color(&sty[i], txt[i].color);
+//	}
+//}
+//
+//static int _load_resource(map_view_data_t *data, bool first_layout)
+//{
+//	int32_t ret;
+//
+//	if (first_layout)
+//	{
+//		/* load scene */
+//		ret = lvgl_res_load_scene(SCENE_MAP_VIEW, &data->res_scene, DEF_STY_FILE, DEF_RES_FILE, DEF_STR_FILE);
+//		if (ret < 0)
+//		{
+//			SYS_LOG_ERR("SCENE_TRAIL_IMPORT_VIEW not found");
+//			return -ENOENT;
+//		}
+//
+//		if (LVGL_FONT_OPEN_DEFAULT(&font28, 28) < 0)
+//		{
+//			SYS_LOG_ERR("font not found");
+//			return -ENOENT;
+//		}
+//
+//		/* background picture */
+//		ret = lvgl_res_load_pictures_from_scene(&data->res_scene, sw_bg_bmp_ids, data->img_dsc_bg, data->pt_sw_bg, NUM_MAP_BG_IMGS);
+//
+//		/* load picture */
+//		ret = lvgl_res_load_pictures_from_scene(&data->res_scene, _bmp_ids, data->img_dsc_btn, data->pt_sw_btn, NUM_MAP_BTN);
+//
+//		/* load string */
+//		lvgl_res_load_strings_from_scene(&data->res_scene, _txt_ids, data->res_txt, NUM_TXTS);
+//
+//		/* init style */
+//		_cvt_txt_array(data->pt_txt, data->style_txt, &font28, data->res_txt, NUM_TXTS);
+//	}
+//
+//	SYS_LOG_INF("load resource succeed");
+//
+//	return 0;
+//}
+//
+//#if 1
+//
+//static void _stopwatch_create_img_array(lv_obj_t *par, lv_obj_t **pobj, lv_point_t *pt,
+//										lv_img_dsc_t *img, uint32_t num)
+//{
+//	for (int i = 0; i < num; i++)
+//	{
+//		pobj[i] = lv_img_create(par);
+//		lv_img_set_src(pobj[i], &img[i]);
+//		lv_obj_set_pos(pobj[i], pt[i].x, pt[i].y);
+//	}
+//}
+//
+//#endif
+//
+//static void _unload_pic_resource(map_view_data_t *data)
+//{
+//	lvgl_res_unload_pictures(data->img_dsc_btn, 1);
+//	lvgl_res_unload_strings(data->res_txt, NUM_TXTS);
+//}
+//
+//static void _unload_resource(map_view_data_t *data)
+//{
+//	lvgl_res_unload_pictures(data->img_dsc_btn, NUM_MAP_BTN);
+//
+//	lvgl_res_unload_strings(data->res_txt, NUM_TXTS);
+//	lvgl_res_unload_scene(&data->res_scene);
+//
+//	LVGL_FONT_CLOSE(&font28);
+//}
+//
+//static int _map_view_preload(view_data_t *view_data)
+//{
+//	if (vib_preload_inited == 0)
+//	{
+//		lvgl_res_preload_scene_compact_default_init(SCENE_MAP_VIEW, NULL, 0,
+//													NULL, DEF_STY_FILE, DEF_RES_FILE, DEF_STR_FILE);
+//		vib_preload_inited = 1;
+//	}
+//	return lvgl_res_preload_scene_compact_default(SCENE_MAP_VIEW, MAP_VIEW, 0, 0);
+//}
+//
+////*************** 用于触发绘制地图任务 ******************** 
+//extern void map_draw(int scale);
+//
+////***************  地图比例尺:18 - 13     	******************* 
+//int scale_count = 18; 
+//
+//
+//
+//#if 1
+///*******************************************************************
+//*
+//*				申请3个画布，用于存储地图绘制缓冲区
+//*
+//*******************************************************************/
+//static void lv_example_canvas_0(view_data_t *data, lv_obj_t *obj)
+//{
+//	printk("AAA_the_size_of_color = %d \n", sizeof(lv_color_t));
+//	map_view_data_t *canvas_data = data->user_data;
+//	cbuf = ui_mem_alloc(MEM_RES, CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS, __func__);
+//	canvas_data->cbuf[0] = cbuf;
+//	lv_obj_t *canvas = lv_canvas_create(lv_scr_act());
+//	canvas_data->canvas[0] = canvas;
+//	lv_canvas_set_buffer(canvas, (lv_color_t *)cbuf, CANVAS_WIDTH, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+//	buf_pointer = (lv_color_t *)cbuf;
+//	mem_dcache_clean(cbuf, CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS);
+//	mem_dcache_sync();
+//}
+//
+//static void lv_example_canvas_1(view_data_t *data, lv_obj_t *obj)
+//{
+//	printk("BBB_the_size_of_color = %d \n", sizeof(lv_color_t));
+//	map_view_data_t *canvas_data = data->user_data;
+//	cbuf1 = ui_mem_alloc(MEM_RES, CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS, __func__);
+//	canvas_data->cbuf[1] = cbuf1;
+//	lv_obj_t *canvas1 = lv_canvas_create(lv_scr_act());
+//	canvas_data->canvas[1] = canvas1;
+//	lv_canvas_set_buffer(canvas1, (lv_color_t *)cbuf1, CANVAS_WIDTH, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+//	buf_pointer1 = (lv_color_t *)cbuf1;
+//	mem_dcache_clean(cbuf1, CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS);
+//	mem_dcache_sync();
+//}
+//
+//static void lv_example_canvas_2(view_data_t *data, lv_obj_t *obj)
+//{
+//	printk("CCC_the_size_of_color = %d \n", sizeof(lv_color_t));
+//	map_view_data_t *canvas_data = data->user_data;
+//	cbuf2 = ui_mem_alloc(MEM_RES, CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS, __func__);
+//	canvas_data->cbuf[2] = cbuf2;
+//	lv_obj_t *canvas2 = lv_canvas_create(lv_scr_act());
+//	canvas_data->canvas[2] = canvas2;
+//	lv_canvas_set_buffer(canvas2, (lv_color_t *)cbuf2, CANVAS_WIDTH, CANVAS_HEIGHT, LV_IMG_CF_TRUE_COLOR);
+//	buf_pointer2 = (lv_color_t *)cbuf2;
+//	lv_canvas_fill_bg(canvas2, lv_color_make(0xC8, 0xC8, 0xD2), LV_OPA_COVER);
+//	mem_dcache_clean(cbuf2, CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS);
+//	mem_dcache_sync();
+//}
+//#endif
+//
+//
+//
+///*****************************************************************************
+//*
+//*
+//*						地图flag及相关变量汇总
+//*
+//*
+//*****************************************************************************/
+//
+////************** 当前地图绘制状态 *******************************************
+//static draw_status_t map_status;
+//
+////************** 当前地图功能模式 *******************************************
+//page_mode_t m_mode = POS_MODE;
+//uint8_t map_mode = POS_MODE;
+//
+//
+////************** gps是否已经打开 ********************************************
+//static bool gps_flag;
+//
+////************** gps是否定位成功 ********************************************
+//static bool gps_fixed = false;
+//
+////************** 定位成功后刷新时间 *****************************************
+//uint32_t gps_timer_cnt = 0;
+//
+////************** 距离 *******************************************************
+//static double total_dist = 0;
+//
+////************** 轨迹文件是否解析 *******************************************
+//static bool gpx_parse = false;
+//
+////************** 自定义可以解析的轨迹数 *************************************
+//#define MAX_TRK_NUM 100
+//
+////************** 用于保存记录轨迹的变量 *************************************
+//static trk_pos_t *ptrk = NULL;
+//
+////************** 刷新一次，记录一次轨迹 *************************************
+//static uint16_t trk_idx;
+//
+////************** 记录保存的总轨迹数 *****************************************
+//static uint16_t trk_rec_idx;
+//
+////************** 正在读取绘制第几条轨迹 *************************************
+//static uint16_t trk_draw_idx;
+//
+////************** 轨迹返航的当前轨迹索引 *************************************
+//uint16_t num_of_tra = 0;
+//
+////************** 切换起点终点 ***********************************************
+//static bool revert_pos = false;
+//
+////************** 轨迹返航时的错误颜色：红色 *********************************
+//gfx_color_t error_color = GFX_RGB(255, 0, 0);
+//
+////************** 用于获取时间 ***********************************************
+//const struct device *dev = NULL;
+//struct rtc_time tm1;
+//
+////************** 如果是准备去导入轨迹，则不能close掉MAP任务 *****************
+//int close_map_task_flag = 0;
+//
+////************** 全部刷新flag（主用于模式切换后） ***************************
+//int redraw_flag = 1;
+//
+////************** 应用启动标志 ***********************************************
+//extern int temp_flag;
+//
+////************** 判断一次屏幕相对于等高线的位置(决定是否要打开多个等高线文件) 
+////int contour_pos_flag = 0;
+//
+//// gps定到位的flag      1->定到位  	  0->未定到位
+////************** 在这里只是暂时用于模拟定位情况下创建GPX轨迹文件 *************
+//int gps_position_flag = 1;
+// 
+////************** 预览轨迹的flag **********************************************
+//int prev_show_flag = 0;
+//
+////************** 当前正在绘制第几个画布 **************************************
+//int count = 0;
+//
+////************** 放大or缩小按钮 **********************************************
+//int zoom_in_out = 0;
+//int zoom_flag = 0;
+//
+//
+////************** 是否刷新当前地图 ********************************************
+//int record_no_draw_flag = 0;
+//
+////************** 蓝色指北针的位置 ********************************************
+//int point_x = 0;
+//int point_y = 0;
+//
+////************** 地图全局信息 ************************************************
+//extern struct gps_map_t gps_map_info;
+//
+////************** 用于导航轨迹快速显示 ****************************************
+//int nav_background = 0;
+//
+////************** 导航模式读取的所有轨迹点 ************************************
+//int32_t trackpoints[100] = {0};
+//
+////************** 导航模式读取的所有轨迹点数量 ********************************
+//int trackpoints_num = 0;
+//
+////************** 导航模式获取所有轨迹点flag(防止多次获取) ********************
+//bool get_track_point = false;
+//
+////************** 导航模式下轨迹是否偏航 **************************************
+//int out_track_flag = 0;
+//
+////************** 地图刷新周期 ************************************************
+//#define REDRAW_TIME 15
+//
+////************** 当前页面是否完全展示 ****************************************
+//int complete_flag = 0;
+//
+////************** 地名显示标志(每次刷新只需展示一次即可) **********************
+//int name_show_flag = 0;
+//
+////************** 当前绘制的函数index *****************************************
+//extern struct rect m_rect;
+//
+////************** 当前画布边界最小经纬度 **************************************
+//extern utl_geo_coord_t m_coord_min;
+//
+////************** 两条虚线的3个坐标 *******************************************
+//gfx_point_t point1;	//当前点
+//gfx_point_t point2; //起点
+//gfx_point_t point3; //终点
+//
+//
+////************** 当前坐标超出了设定的范围(需刷新改变中心点的地图) ************
+//int out_of_range = 0;
+//
+////************** 当前坐标点位置 **********************************************
+//int cur_point_x = 0;
+//int cur_point_y = 0;
+//
+////************** 用于刷新虚线(防止只刷1次虚线不明显) *************************
+//int dash_trk = 0;
+//
+////************** 用于不可拖动的地图，暂时没用上，保留 ************************
+//int cur_show_flag = 0;
+//int count_last = 0;
+//
+////************** 大地图还要再刷新一次 ****************************************
+//int big_map_redraw = 0;
+//
+////************** 地图任务的任务ID ********************************************
+//extern k_tid_t task_map_tid;
+//
+//
+//static struct thread_timer test_timer;
+//
+//
+////************** 当前地图绘制状态(用于在paint刷新中判断各种模式) *************
+//extern uint8_t m_data_ready;
+//
+////************** 设置地图展示模式 ********************************************
+//extern void set_map_show_mode(int mode);
+//
+////************** 获取地图展示模式 ********************************************
+//extern int get_map_show_mode();
+//
+///*****************************************************************************
+//*
+//* --------------------------   OVER  ----------------------------------------						
+//*
+//*****************************************************************************/
+//
+//
+//
+//
+//
+///********************************************************************
+// *						多文件测试
+// ********************************************************************/
+//#define MAP_COOK_ISLANDS 0		// 可行
+//#define MAP_ILE_DE_CLIPPERTON 1 // 不可行(未找到坐标点)
+//#define MAP_ANDORRA 2			// 可行
+//#define MAP_AMERICAN_OCEANIA 3	// 不可行(未找到坐标点)
+//#define MAP_NAURU 4				// 可行
+//#define MAP_CHINA 5
+//#define MAP_CONTOUR 6 // 等高线测试
+//
+//#define CONFIG_MAP_COUNTRY MAP_ANDORRA
+//
+//// 当前地图是否属于大地图
+//
+//#define MAP_BIG_FILE 0
+//
+////返航轨迹记录
+//utl_geo_coord_t m_ret_coord = {0};
+//
+////导航轨迹记录
+//utl_geo_coord_t m_nav_coord = {0};
+//
+//
+//#if (CONFIG_MAP_COUNTRY == MAP_NAURU)
+//
+//static utl_geo_coord_t m_cur_coord = {166.929507, -0.534895};
+//utl_geo_coord_t m_draw_coord = {166.929507, -0.534895};
+//
+//#elif (CONFIG_MAP_COUNTRY == MAP_ANDORRA)
+//
+//static utl_geo_coord_t m_cur_coord = {1.539800, 42.4950};
+//utl_geo_coord_t m_draw_coord = {1.539800, 42.4950}; // 1700
+//
+//#elif (CONFIG_MAP_COUNTRY == MAP_CHINA)
+//static utl_geo_coord_t m_cur_coord = {112.949677, 28.227250};
+//utl_geo_coord_t m_draw_coord = {112.949677, 28.227250};
+//
+//#elif (CONFIG_MAP_COUNTRY == MAP_COOK_ISLANDS)
+//
+//static utl_geo_coord_t m_cur_coord = {-159.777216, -21.230305};
+//utl_geo_coord_t m_draw_coord = {-159.777216, -21.230305};
+//
+//#elif (CONFIG_MAP_COUNTRY == MAP_ILE_DE_CLIPPERTON)
+//
+//static utl_geo_coord_t m_cur_coord = {-109.221875, 10.305452};
+//utl_geo_coord_t m_draw_coord = {-109.221875, 10.305452};
+//
+//#elif (CONFIG_MAP_COUNTRY == MAP_AMERICAN_OCEANIA)
+//
+//static utl_geo_coord_t m_cur_coord = {111.000000, 21.000000};
+//utl_geo_coord_t m_draw_coord = {111.000000, 21.000000};
+//
+//#elif (CONFIG_MAP_COUNTRY == MAP_CONTOUR)
+//
+//static utl_geo_coord_t m_cur_coord = {112.0000, 22.0000};
+//utl_geo_coord_t m_draw_coord = {112.0000, 22.0000};
+//
+//#endif
+//
+////******************************************************************
+//
+//
+////模拟记录轨迹时的GPS定位得到的坐标经纬度
+//utl_geo_coord_t trk_myself[] = {
+//		{1.53982115865814,42.495019111980052}, //中心点
+//		{1.53973115865814,42.495119111980052}, //1
+//		{1.53962115865814,42.495229111980052}, //2
+//		{1.53952115865814,42.495119111980052}, //3
+//		{1.53947115865814,42.495019111980052}, //4
+//		{1.53937115865814,42.495019111980052}, //5
+//		{1.53932115865814,42.495119111980052}, //6
+//		{1.53937115865814,42.495219111980052}, //7
+//		{1.53947115865814,42.495219111980052}, //2
+//		{1.53952115865814,42.495119111980052}, //3
+//		{1.53947115865814,42.495019111980052}, //4
+//		{1.53937115865814,42.495019111980052}, //5
+//		{1.53932115865814,42.495119111980052}, //6
+//		{1.53937115865814,42.495219111980052}, //7
+//		{1.53947115865814,42.495219111980052}, //2
+//		{1.53952115865814,42.495119111980052}, //3
+//		{1.53947115865814,42.495019111980052}, //4
+//		{1.53937115865814,42.495019111980052}, //5
+//		{1.53932115865814,42.495119111980052}, //6
+//		{1.53937115865814,42.495219111980052}, //7
+//
+//};
+//
+////模拟循迹返航的GPS定位得到的坐标经纬度
+//utl_geo_coord_t trk_myself_return[] = {
+//		{1.53942115865814,42.495019111980052},
+//		{1.53952115865814,42.495019111980052}, //1
+//		{1.53952115865814,42.495119111980052}, //2
+//		{1.53947115865814,42.495119111980052}, //3
+//		{1.53942115865814,42.495119111980052}, //4
+//		{1.53937115865814,42.495119111980052}, //5
+//		{1.53932115865814,42.495119111980052}, //6
+//		{1.53942115865814,42.495019111980052},
+//		{1.53952115865814,42.495019111980052}, //1
+//		{1.53952115865814,42.495119111980052}, //2
+//		{1.53947115865814,42.495119111980052}, //3
+//		{1.54042115865814,42.495119111980052}, //4
+//		{1.54037115865814,42.495119111980052}, //5
+//		{1.54032115865814,42.495119111980052}, //6
+//		{1.54042115865814,42.495019111980052},
+//		{1.54052115865814,42.495019111980052}, //1
+//		{1.54052115865814,42.495119111980052}, //2
+//		{1.54047115865814,42.495119111980052}, //3
+//		{1.54042115865814,42.495119111980052}, //4
+//		{1.54037115865814,42.495119111980052}, //5
+//		{1.54032115865814,42.495119111980052}, //6
+//		{1.54042115865814,42.495019111980052},
+//		{1.54052115865814,42.495019111980052}, //1
+//		{1.54052115865814,42.495119111980052}, //2
+//		{1.54047115865814,42.495119111980052}, //3
+//		{1.54042115865814,42.495119111980052}, //4
+//		{1.54037115865814,42.495119111980052}, //5
+//		{1.54032115865814,42.495119111980052}, //6
+//};
+//
+////模拟导入轨迹后导航的GPS定位得到的坐标经纬度
+//utl_geo_coord_t trk_myself_navigation[] = {
+//		{1.53922100000000,42.49511900000000}, //0
+//		{1.53932100000000,42.49471900000000}, //1
+//		{1.53942100000000,42.49531900000000}, //2
+//		{1.53952100000000,42.49541900000000}, //3
+//		{1.53962100000000,42.49551900000000}, //4
+//		{1.53972100000000,42.49561900000000}, //5
+//		{1.53982100000000,42.49571900000000}, //6
+//		{1.53992100000000,42.49581900000000}, //7
+//};
+//
+//
+//
+//
+//#if 1
+//
+//static void on_gps_timer(void)
+//{
+//	printk("**the_gps_timer_cnt = %d \n",gps_timer_cnt);
+//
+//	//如果定到位了
+//    if (gps_position_flag)
+//    {
+//          gfx_point_t pos;
+//          bool redraw = false;
+//
+//		//将获取到的现在的经纬度保存到m_cur_coord(这里需要自己写，demo只是模拟的)
+//        gps_timer_cnt++;
+//        gps_fixed = true;
+//
+//		//-------------------------------------------------
+//
+//		//用于模拟记录轨迹与循迹返航时，当前位置的移动
+//		#if 1
+//		if(!(m_mode & VIW_MODE)) {
+//			//如果是记录模式
+//			if(m_mode & REC_MODE)
+//			{
+//				printk("*HHASOIHSIOAHOI_the_trk_idx = %d \n",trk_idx);
+//				m_draw_coord = trk_myself[trk_idx];
+//				m_cur_coord = trk_myself[trk_idx];
+//				printk("m_cur_coord_location: %f,%f\n", m_cur_coord.latitude, m_cur_coord.longitude);
+//			}
+//			//如果是返航模式
+//			else if(m_mode & RET_MODE)
+//			{
+//				printk("*KOPSKJOQPJOIWSJOI_the_trk_idx = %d \n",trk_idx);
+//				m_draw_coord = trk_myself_return[trk_idx];
+//				m_cur_coord = trk_myself_return[trk_idx];
+//				m_ret_coord = trk_myself_return[trk_idx];
+//				printk("OUOIPHIN_the_m_draw_coord.longitude = %f,m_draw_coord.latitude = %f \n",m_draw_coord.longitude,m_draw_coord.latitude);
+//			}
+//			//如果是导航模式
+//			else if((m_mode & NAV_MODE) &&  gps_timer_cnt >= REDRAW_TIME)
+//			{
+//				printk("*KOPSKJOQPJOIWSJOI_the_trk_idx = %d \n",trk_idx);
+//				m_draw_coord = trk_myself_navigation[trk_idx];
+//				m_cur_coord = trk_myself_navigation[trk_idx];
+//				m_nav_coord = trk_myself_navigation[trk_idx];
+//				printk("xxxxxxx_the_m_draw_coord.longitude = %f,m_draw_coord.latitude = %f \n",m_draw_coord.longitude,m_draw_coord.latitude);
+//
+//			}
+//		}
+//		#endif
+//
+//		printk("new location: %f,%f\n", m_cur_coord.latitude, m_cur_coord.longitude);
+//		
+//        switch((m_mode & (~VIW_MODE))) {
+//            case POS_MODE:
+//                break;
+//		
+//		    /*************************************************************
+//		    *				        导航模式
+//		    *************************************************************/
+//            case NAV_MODE:
+//				map_mode = NAV_MODE;
+//                //  15 seconds
+//                if((gps_timer_cnt % REDRAW_TIME) == 0) {
+//
+//#if 0 	//正式代码
+//
+//                    if(trk_idx < MAX_TRK_NUM) {
+//
+//                        ptrk[trk_idx].lat = (int32_t)(m_cur_coord.latitude * 1000000);
+//                        ptrk[trk_idx].lon = (int32_t)(m_cur_coord.longitude * 1000000);
+//                        if(trk_idx >= 1) {
+//                            utl_geo_coord_t pos1;
+//                            pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+//                            pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+//                            total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+//                            lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+//							lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+//                        }
+//                        trk_idx++;
+//                    }
+//#else	//模拟代码
+//					if(trk_idx < MAX_TRK_NUM) {
+//						ptrk[trk_idx].lat = (int32_t)(trk_myself_navigation[trk_idx].latitude * 1000000);
+//	                    ptrk[trk_idx].lon = (int32_t)(trk_myself_navigation[trk_idx].longitude * 1000000);
+//				 		if(trk_idx >= 1) {
+//	                    utl_geo_coord_t pos1;
+//	                    pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+//	                    pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+////	                    total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+////						lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+////						lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+//	                    }
+//	                    trk_idx++;
+//								
+//                }
+//#endif
+//					
+//                }
+//                break;
+//				
+//			/*************************************************************
+//		    *				        记录模式
+//		    *************************************************************/
+//            case REC_MODE:
+//                //  15 seconds
+//				map_mode = REC_MODE;
+//                if((gps_timer_cnt % REDRAW_TIME) == 0) {
+//
+//#if 0 	//正式代码
+//
+//                    if(trk_idx < MAX_TRK_NUM) {
+//                        ptrk[trk_idx].lat = (int32_t)(m_cur_coord.latitude * 1000000);
+//                        ptrk[trk_idx].lon = (int32_t)(m_cur_coord.longitude * 1000000);
+//                        if(trk_idx >= 1) {
+//                            utl_geo_coord_t pos1;
+//                            pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+//                            pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+//                            total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+//							lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+//							lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+//                        }
+//                        trk_idx++;
+//                        trk_rec_idx = trk_idx;
+//                    }
+//#else	//模拟代码
+//
+//
+//				 if(trk_idx < MAX_TRK_NUM) {
+//                        ptrk[trk_idx].lat = (int32_t)(trk_myself[trk_idx].latitude * 1000000);
+//                        ptrk[trk_idx].lon = (int32_t)(trk_myself[trk_idx].longitude * 1000000);
+//				 		if(trk_idx >= 1) {
+//                            utl_geo_coord_t pos1;
+//                            pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+//                            pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+////                            total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+////                            lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+////							lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+////                            ui_text_set_text_by_id(MAP_TXT_DIST, (const char *)dist_buffer, strlen(dist_buffer), FONT_DEFAULT);
+//                        }
+//                        trk_idx++;
+//                        trk_rec_idx = trk_idx;
+//						num_of_tra = trk_rec_idx;
+//						printk("SSS_trk_rec_idx = %d ,trk_idx = %d \n",trk_rec_idx,trk_idx);
+//
+//                    }
+//#endif					
+//                }
+//                break;
+//
+//			/*************************************************************
+//		    *				        返航模式
+//		    *************************************************************/
+//            case RET_MODE:
+//                //  15 seconds
+//                map_mode = RET_MODE;;
+//                if((gps_timer_cnt % REDRAW_TIME) == 0) {
+//					
+//#if 0	//正式代码				
+//                    if(trk_idx < MAX_TRK_NUM) {
+//                        ptrk[trk_idx].lat = (int32_t)(m_cur_coord.latitude * 1000000);
+//                        ptrk[trk_idx].lon = (int32_t)(m_cur_coord.longitude * 1000000);
+//                        if(trk_idx >= 1) {
+//                            utl_geo_coord_t pos1;
+//                            pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+//                            pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+//                            total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+//                            lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+//							lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+//                        }
+//                        trk_idx++;
+//                    }
+//#else	//模拟代码		
+//				if(trk_idx < MAX_TRK_NUM) {
+//					ptrk[trk_idx].lat = (int32_t)(trk_myself_return[trk_idx].latitude * 1000000);
+//                    ptrk[trk_idx].lon = (int32_t)(trk_myself_return[trk_idx].longitude * 1000000);
+//                    if(trk_idx >= 1) {
+//                    utl_geo_coord_t pos1;
+//                    pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+//                    pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+////                    total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+////                    lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+////					lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+//                    }
+//                    trk_idx++;
+//                }
+//#endif				
+//            }
+//                break;
+//            default:
+//                break;
+//        }
+//		printk("KKKK_the_map_status = %d \n",map_status);
+//		if(map_status == IDLE_STATUS || map_status == FINISH_STATUS)
+//        {
+//            map_coord_get_pos(m_draw_coord, &pos);
+//			printk("KKKK11_the_pos.x = %d ,y = %d \n",pos.x,pos.y);
+//			if(((abs(pos.x - CANVAS_HEIGHT/2) > 3) || (abs(pos.y - CANVAS_WIDTH/2) >3 )) && ((gps_timer_cnt % REDRAW_TIME) == 1) && (gps_timer_cnt >= REDRAW_TIME)) {
+//
+//                redraw = true;
+//				record_no_draw_flag = 0;
+//				zoom_in_out = record_no_draw_flag == 1 ? 99 : 0;
+//			}
+//
+//			if(redraw) 
+//			{
+//				printk("REFLASH_record_no_draw_flag = %d ，zoom_in_out = %d \n",record_no_draw_flag,zoom_in_out);
+//	            map_status = IDLE_STATUS;
+//				redraw_flag = 1;
+//	            ui_view_paint2(MAP_VIEW, 0, NULL);
+//            }
+//        }
+//    }
+//    else
+//    {
+//        gps_fixed = false;
+//	
+//    }
+//}
+//
+//#endif
+//
+//
+///*********************************************************************
+// *
+// *  功能描述
+// *    设置地图模式
+// *
+// *  输入参数
+// *    mode：		模式
+// *
+// **********************************************************************/
+//
+//void map_set_page_mode(uint8_t mode)
+//{
+//	m_mode = mode;
+//	gps_timer_cnt = 0;
+//	total_dist = 0;
+//	if (m_mode & NAV_MODE || m_mode & REC_MODE)
+//	{
+//		if (mode == NAV_MODE)
+//		{
+//			gpx_parse = true;
+//		}
+//		if (ptrk == NULL)
+//		{
+//			ptrk = (trk_pos_t *)map_malloc(sizeof(trk_pos_t) * MAX_TRK_NUM);
+//			if (ptrk == NULL)
+//			{
+//				printf("zalloc track buffer failed!\r\n");
+//			}
+//		}
+//		trk_idx = 0;
+//	}
+//	// 切换模式默认设置正确起点，终点
+//	revert_pos = false;
+//	map_mode = mode;
+//}
+//
+///*******************************************
+// * @brief 坐标尺展示
+// *
+// * @param
+// * @return
+// *******************************************/
+//static void coord_scale(map_view_data_t* data)
+//{
+//	printk("**The_scale_count = %d \n", scale_count);
+//	 switch (scale_count)
+//	 {
+//	 case 18:
+//	 	lv_obj_clear_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 	break;
+//
+//	 case 17:
+//	 	lv_obj_clear_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 	break;
+//
+//	 case 16:
+//	 	lv_obj_clear_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 	break;
+//
+//	 case 15:
+//	 	lv_obj_clear_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 	break;
+//
+//	 case 14:
+//	 	lv_obj_clear_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 	break;
+//
+//	 case 13:
+//	 	lv_obj_clear_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 	lv_obj_add_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 	break;
+//
+//	 default:
+//	 	break;
+//	 }
+//
+//	 lv_obj_clear_flag(data->btn[BTN_MAP_SIZE], LV_OBJ_FLAG_HIDDEN);
+//}
+//
+///*******************************************
+// * @brief 隐藏所有坐标尺显示
+// *
+// * @param
+// * @return
+// *******************************************/
+//
+//static void clear_coord_scale(map_view_data_t* data)
+//{
+//
+//	 lv_obj_add_flag(data->lbl[TXT_MAP_50M], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_add_flag(data->lbl[TXT_MAP_100M], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_add_flag(data->lbl[TXT_MAP_200M], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_add_flag(data->lbl[TXT_MAP_500M], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_add_flag(data->lbl[TXT_MAP_20M], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_add_flag(data->lbl[TXT_MAP_1KM], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_add_flag(data->btn[BTN_MAP_SIZE], LV_OBJ_FLAG_HIDDEN);
+//}
+//
+///*************************************************************
+// * @brief	控制放大按钮的灰色与亮色现实
+// *
+// * @param
+// * @return
+// *************************************************************/
+//
+// int x_big_sum = 4;
+// int x_small_sum = 4;
+//
+// lv_timer_t * timer_bigger;
+// int count_big = 0;
+//
+// static void _timer_bigger_cb(lv_timer_t *timer)
+//{
+//	struct map_view_data *data = timer->user_data;
+//	count_big++;
+//	printk("VVV_scale_count = %d \n",scale_count);
+//	if(scale_count != 18)
+//	{
+//		if((gps_map_info.scale_array_done[scale_count - 13 + 1] == 1 && gps_map_info.scale_array_done[scale_count - 13] == 1) && complete_flag == 1)
+////		if(count_big == x_big_sum)
+//		{
+//			lv_obj_clear_flag(data->btn[BTN_BIGGER], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_add_flag(data->btn[BTN_BIGGER_1], LV_OBJ_FLAG_HIDDEN);
+//			count_big = 0;
+//			lv_timer_del(timer_bigger);
+//		}
+//	}
+//	else
+//	{
+//		lv_obj_clear_flag(data->btn[BTN_BIGGER], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_BIGGER_1], LV_OBJ_FLAG_HIDDEN);
+//		count_big = 0;
+//		lv_timer_del(timer_bigger);
+//	}
+//}
+//
+///*************************************************************
+// * @brief	控制放大按钮的灰色与亮色现实
+// *
+// * @param
+// * @return
+// *************************************************************/
+//
+// lv_timer_t * timer_smaller;
+// int count_small = 0;
+//
+// static void _timer_smaller_cb(lv_timer_t *timer)
+//{
+//	struct map_view_data *data = timer->user_data;
+//	count_small++;
+//	printk("CCC_scale_count = %d \n",scale_count);
+//	if(scale_count != 13)
+//	{
+//		if((gps_map_info.scale_array_done[scale_count - 13 - 1] == 1 && gps_map_info.scale_array_done[scale_count - 13] == 1) && complete_flag == 1)
+////		if(count_small == x_small_sum)
+//		{
+//			lv_obj_clear_flag(data->btn[BTN_SMALLER], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_add_flag(data->btn[BTN_SMALLER_1], LV_OBJ_FLAG_HIDDEN);
+//			count_small = 0;
+//			lv_timer_del(timer_smaller);
+//		}
+//	}
+//	else
+//	{
+//		lv_obj_clear_flag(data->btn[BTN_SMALLER], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_SMALLER_1], LV_OBJ_FLAG_HIDDEN);
+//		count_small = 0;
+//		lv_timer_del(timer_smaller);
+//	}
+//}
+// 
+//
+///**************************************************************
+// * @brief 放大按钮的触摸回调函数
+// *
+// * @param e 按钮触摸事件
+// * @return 重绘新比例尺的地图
+// *************************************************************/
+//static void map_event_handler_yes(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	lv_event_code_t code = lv_event_get_code(e);
+//	//	printk("VVVVVVVVV_the_arry[%d] = %d ,complete_flag = %d \n",scale_count - 13,gps_map_info.scale_array_done[scale_count - 13],complete_flag);
+//	if (gps_map_info.scale_array_done[scale_count - 13] == 0)
+//	{
+//		//		printf("Big_NO \n");
+//		return;
+//	}
+//
+//	if (code == LV_EVENT_CLICKED)
+//	{
+//
+//		scale_count++;
+//		if (scale_count > 18)
+//		{
+//			scale_count = 18;
+//			lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_clear_flag(data->lbl[TXT_MAP_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			//			timer_yes_1 = lv_timer_create(_timer_yes_1_cb, 1000, NULL);
+//			//			if(timer_yes_1) {
+//			//			    //cb 立即生效
+//			//			    lv_timer_ready(timer_yes_1);
+//			//			}
+//		}
+//		else
+//		{
+//			lv_obj_add_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_add_flag(data->lbl[TXT_MAP_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			printf("22222222222 \n");
+//			zoom_in_out = 2;
+//			zoom_flag = 2;
+//			name_show_flag = 1;
+//			// map_draw(scale_count);
+//			nav_background = 1;
+//			ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//			map_status = MAP_STATUS;
+//
+//		}
+//
+//				lv_obj_add_flag(data->btn[BTN_BIGGER], LV_OBJ_FLAG_HIDDEN);
+////				lv_obj_add_flag(data->btn[BTN_SMALLER], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->btn[BTN_BIGGER_1], LV_OBJ_FLAG_HIDDEN);
+////				lv_obj_clear_flag(data->btn[BTN_SMALLER_1], LV_OBJ_FLAG_HIDDEN);
+//				timer_bigger = lv_timer_create(_timer_bigger_cb, 500, data);
+//				if(timer_bigger) {
+//					lv_timer_ready(timer_bigger);
+//				}
+//
+//		coord_scale(data);
+//	}
+//}
+//
+///**************************************************************
+// * @brief 放大按钮的触摸回调函数
+// *
+// * @param e 按钮触摸事件
+// * @return 重绘新比例尺的地图
+// *************************************************************/
+//
+//static void map_event_handler_yes_1(lv_event_t *e)
+//{
+//	lv_event_code_t code = lv_event_get_code(e);
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	//	printk("ZZZZZZZZZ_the_arry[%d] = %d ,complete_flag = %d \n",scale_count - 13,gps_map_info.scale_array_done[scale_count - 13],complete_flag);
+//	if (gps_map_info.scale_array_done[scale_count - 13] == 0)
+//	{
+//		//		printf("Small_NO \n");
+//		return;
+//	}
+//
+//	if (code == LV_EVENT_CLICKED)
+//	{
+//		scale_count--;
+//		if (scale_count < 13)
+//		{
+//			scale_count = 13;
+//			lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_clear_flag(data->lbl[TXT_MAP_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			//			timer_yes_2 = lv_timer_create(_timer_yes_2_cb, 1000, NULL);
+//			//			if(timer_yes_2) {
+//			//			    //cb 立即生效
+//			//			    lv_timer_ready(timer_yes_2);
+//			//			}
+//		}
+//		else
+//		{
+//			lv_obj_add_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_add_flag(data->lbl[TXT_MAP_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//
+//			printf("111111111111 \n");
+//			zoom_in_out = 1;
+//			zoom_flag = 1;
+//			name_show_flag = 1;
+//			// map_draw(scale_count);
+//			nav_background = 1;
+//			ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//			map_status = MAP_STATUS;
+//			
+//		}
+//				if(scale_count == 14)
+//				{
+//					x_small_sum = 6;
+//				}
+//				else
+//				{
+//					x_small_sum = 4;
+//				}
+////				lv_obj_add_flag(data->btn[BTN_BIGGER], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_add_flag(data->btn[BTN_SMALLER], LV_OBJ_FLAG_HIDDEN);
+////				lv_obj_clear_flag(data->btn[BTN_BIGGER_1], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->btn[BTN_SMALLER_1], LV_OBJ_FLAG_HIDDEN);
+//				timer_smaller = lv_timer_create(_timer_smaller_cb, 500, data);
+//				if(timer_smaller) {
+//					lv_timer_ready(timer_smaller);
+//				}
+//
+//		coord_scale(data);
+//	}
+//}
+//
+//
+//// 芯科云用不上这个flag
+//#if (CLIENT_VENDER_TYPE == XINKEYUN_CLIENT_VENDER)
+//#else
+//extern int map_keep_work_flag;
+//#endif
+//
+//
+//// 回调会调用on_gps_timer()，因为原来的UI定时器会死机
+//static void test_timer_do(struct thread_timer *ttimer, void *expiry_fn_arg)
+//{
+//	printf("**test_timer_do \n");
+//	on_gps_timer();
+//}
+//
+///*************************************************************
+// * @brief 画布上的透明按钮的触摸回调（可拖动则不需要）
+// *
+// * @param  触摸事件
+// * @return 根据触摸方向重绘地图
+// *************************************************************/
+//#if 0
+//lv_point_t m_down_pos;
+//// 防止多次触发地图绘图，故当且仅当两个flag都为1时，才会触发刷新
+//int touch_pressed = 0;
+//int touch_short_clicked = 0;
+//
+//static void canvas_evt_handler(lv_event_t * e)
+//{
+//	lv_point_t   m_up_pos;
+//	lv_event_code_t code = lv_event_get_code(e);    //获取回调事件
+//	
+//	if (code == LV_EVENT_PRESSED && touch_pressed == 0) 
+//	{                 
+//		SYS_LOG_INF("LV_EVENT_PRESSED \n\r");
+//		lv_indev_t* indev = lv_indev_get_act(); //获取输入设备
+//		if (indev == NULL)  return;
+//		lv_indev_get_point(indev, &m_down_pos);
+//		touch_pressed = 1;
+//	}
+//	else if (code == LV_EVENT_CLICKED && touch_short_clicked == 0 && touch_pressed) 
+//	{                
+//		SYS_LOG_INF("LV_EVENT_CLICKED \n\r");
+//		lv_indev_t* indev = lv_indev_get_act(); //获取输入设备
+//		if (indev == NULL)  return;
+//		lv_indev_get_point(indev, &m_up_pos);
+//	
+//		touch_short_clicked = 1;
+//
+//		int ret1 = abs(m_up_pos.x - m_down_pos.x);
+//		int ret2 = abs(m_up_pos.y - m_down_pos.y);
+//		printk("FF_the_ret1 = %d ,ret2 = %d \n",ret1,ret2);
+//		if(abs(m_up_pos.x - m_down_pos.x) > 30 || abs(m_up_pos.y - m_down_pos.y) > 30)
+//		{
+//			diff_flag = 1;
+//		}
+//		else
+//		{
+//			touch_pressed = 0;
+//			touch_short_clicked = 0;
+//		}
+//
+//
+//		if(touch_pressed && touch_short_clicked && complete_flag && diff_flag)
+//		{
+//			touch_pressed = 0;
+//			touch_short_clicked = 0;
+//			complete_flag = 0;
+//			diff_flag = 0;
+//			printf("KKKKKKKKKKK \n");
+//			mlp_move_rect(m_up_pos.x - m_down_pos.x, m_up_pos.y - m_down_pos.y, &m_draw_coord);
+//			
+//			//只是针对于地图文件而言的
+//			map_draw(scale_count);
+//
+//			map_status = MAP_STATUS;
+//			
+//		}
+//
+//			
+//	}
+//}
+//#endif
+//
+///****************************************************************
+// * @brief 创建一个遮盖整张画布的按钮，可以在其上进行触摸（可拖动不需要）
+// *
+// * @param
+// * @return
+// ***************************************************************/
+//
+//#if 0
+//void lv_example_btn_all(void)
+//{
+//	lv_obj_t* btnx = lv_btn_create(lv_scr_act());  //创建btn
+//	lv_obj_add_event_cb(btnx, canvas_evt_handler, LV_EVENT_ALL, NULL); //创建按键回调函数   
+//	lv_obj_align(btnx, LV_ALIGN_CENTER, 0, 0);   //居中对象
+//	lv_obj_set_width(btnx, 466);
+//	lv_obj_set_height(btnx, 466);
+//}
+//#endif
+//
+//
+///**************************************************************
+// * @brief 菜单按钮（点击出现选择，再次点击隐藏选择功能）
+// **************************************************************/
+//int menu_flag = 0;
+//static void _btn_evt_handler_1(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	if (menu_flag % 2 == 0)
+//	{
+//		lv_obj_clear_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->btn[BTN_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->btn[BTN_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//
+//		clear_coord_scale(data);
+//	}
+//	else
+//	{
+//		lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//
+//		coord_scale(data);
+//	}
+//	menu_flag++;
+//}
+//
+///*******************************************
+// * @brief 导入轨迹按钮
+// *******************************************/
+//static void _btn_evt_handler_2(lv_event_t *e)
+//{
+////	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("*_btn_evt_handler_2 \n");
+//	// 跳转至导入轨迹界面
+//	close_map_task_flag = 1;
+//	extern int view_stack_push_view(uint16_t view_id, const void *presenter);
+//	int ret = view_stack_push_view(TRAIL_SELECT_VIEW, NULL);
+//	printk("*SOD_the_ret = %d \n", ret);
+//	//给所有的轨迹点清0
+//	get_track_point = true;
+//	memset(trackpoints,0,100);
+//	if (ret < 0)
+//	{
+//		view_stack_clean();
+//		view_stack_push_view(TRAIL_SELECT_VIEW, NULL);
+//	}
+//}
+//
+///*******************************************
+// * @brief 顶部按钮，用于切换地图模式
+// *******************************************/
+//static void _btn_evt_handler_top(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("*_btn_evt_handler_top \n");
+//	lv_obj_clear_flag(data->btn[BTN_MODE_CHANGE], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_MODE_CONTOUR], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_MODE_MIX], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_MDOE_ROUTINE], LV_OBJ_FLAG_HIDDEN);
+//}
+//
+//
+///*******************************************
+// * @brief 记录轨迹按钮
+// *******************************************/
+//static void _btn_evt_handler_4(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 展示必要的控件
+//	lv_obj_clear_flag(data->btn[BTN_MAP_MENU_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_RECORDING], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 功能代码部分
+//	map_set_page_mode(REC_MODE);
+//
+//	// 初始化线程定时器
+//	thread_timer_init(&test_timer, test_timer_do, NULL);
+//	// 每隔1s触发一次
+//	thread_timer_start(&test_timer, 1000, 1000);
+//
+//	//设置当前的是展示轨迹标志位为1
+//	gps_map_info.map_ratio[count].track_show = 1;
+//
+//	//刷新一次地图
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//	coord_scale(data);
+//}
+//
+///*******************************************
+// * @brief 记录轨迹菜单按钮
+// *******************************************/
+//static void _btn_evt_handler_3(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//	//_obj_add_flag(data->btn[BTN_MAP_MENU_RECORD], LV_OBJ_FLAG_HIDDEN);
+//
+//	lv_obj_clear_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//
+//	clear_coord_scale(data);
+//}
+//
+///*******************************************
+//*
+//* @brief 轨迹保存成功提醒
+//*
+//********************************************/
+//lv_timer_t *timer_save_trk_success;
+//int count_save_trk_success = 0;
+//
+//static void _timer_save_trk_success(lv_timer_t *timer)
+//{
+//	map_view_data_t *data = timer->user_data;
+//	LV_UNUSED(timer);
+//	count_save_trk_success++;
+//	if (count_save_trk_success == 3)
+//	{
+//		lv_obj_add_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_SAVE_TRAIL_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//		count_save_trk_success = 0;
+//		lv_timer_del(timer_save_trk_success);
+//	}
+//}
+//
+///*******************************************
+//*
+//* @brief 轨迹保存失败提醒
+//*
+//********************************************/
+//lv_timer_t *timer_save_trk_fail;
+//int count_save_trk_fail = 0;
+//
+//static void _timer_save_trk_fail(lv_timer_t *timer)
+//{
+//	map_view_data_t *data = timer->user_data;
+//	LV_UNUSED(timer);
+//	count_save_trk_fail++;
+//	if (count_save_trk_fail == 3)
+//	{
+//		lv_obj_add_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_SAVE_TRAIL_FAIL], LV_OBJ_FLAG_HIDDEN);
+//		count_save_trk_fail = 0;
+//		lv_timer_del(timer_save_trk_fail);
+//	}
+//}
+//
+///*******************************************
+// * @brief 结束记录按钮
+// *******************************************/
+//static void _btn_evt_handler_5(lv_event_t *e)
+//{
+//
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 如果是记录模式
+//	if (m_mode & REC_MODE)
+//	{
+//		// 隐藏不必要的控件
+//		lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_MAP_MENU_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_RECORDING], LV_OBJ_FLAG_HIDDEN);
+//
+//		// 显示必要的控件
+//		lv_obj_clear_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//		ptrk[trk_idx].lat = (int32_t)(trk_myself[trk_idx].latitude * 1000000);
+//		ptrk[trk_idx].lon = (int32_t)(trk_myself[trk_idx].longitude * 1000000);
+//		trk_idx++;
+//		trk_rec_idx = trk_idx;
+//		num_of_tra = trk_rec_idx;
+//
+//		// 创建GPX轨迹文件（轨迹文件名字自定义）
+//		char *filename = "/NAND:/MAP/track/Over.GPX";
+//		struct fs_file_t m_file;
+//		fs_file_t_init(&m_file);
+//		xml_lib_fopen(&m_file, filename, FS_O_CREATE);
+//		xml_lib_fclose(&m_file);
+//
+//		printk("*the_trk_idx = %d \n", trk_idx);
+//		if (trk_write(filename, ptrk, trk_idx))
+//		{
+//			lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_clear_flag(data->lbl[TXT_MAP_SAVE_TRAIL_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//			timer_save_trk_success = lv_timer_create(_timer_save_trk_success, 1000, data);
+//			if (timer_save_trk_success)
+//			{
+//				// cb 立即生效
+//				lv_timer_ready(timer_save_trk_success);
+//			}
+//		}
+//		else
+//		{
+//			lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_clear_flag(data->lbl[TXT_MAP_SAVE_TRAIL_FAIL], LV_OBJ_FLAG_HIDDEN);
+//			timer_save_trk_fail = lv_timer_create(_timer_save_trk_fail, 1000, data);
+//			if (timer_save_trk_fail)
+//			{
+//				// cb 立即生效
+//				lv_timer_ready(timer_save_trk_fail);
+//			}
+//		}
+//
+//		trk_rec_idx = 0; // 轨迹数清零，防止第二次记录时弹出异常轨迹
+//		trk_idx = 0;
+//
+//		// 线程定时器停止
+//		thread_timer_stop(&test_timer);
+//
+//		trk_close();
+//	}
+//	// 如果是导航模式(也可添加保存轨迹代码)
+//	else if (m_mode & NAV_MODE)
+//	{
+//		lv_obj_add_flag(data->btn[BTN_START_POINT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_END_POINT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_START_POINT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_END_POINT], LV_OBJ_FLAG_HIDDEN);
+//
+//		lv_obj_add_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_NAVIGATING], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_flag(data->lbl[TXT_MAP_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//
+//		// 显示必要的控件
+//		lv_obj_clear_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//		ptrk[trk_idx].lat = (int32_t)(trk_myself[trk_idx].latitude * 1000000);
+//		ptrk[trk_idx].lon = (int32_t)(trk_myself[trk_idx].longitude * 1000000);
+//		trk_idx++;
+//		trk_rec_idx = trk_idx;
+//		num_of_tra = trk_rec_idx;
+//
+//		printk("*the_trk_idx = %d \n", trk_idx);
+//		char *filename = "/NAND:/MAP/track/123.GPX";
+//		if (trk_idx >= 2)
+//		{
+//			// 创建GPX轨迹文件（轨迹文件名字自定义）
+//			struct fs_file_t m_file;
+//			fs_file_t_init(&m_file);
+//			xml_lib_fopen(&m_file, filename, FS_O_CREATE);
+//			xml_lib_fclose(&m_file);
+//		}
+//
+//		if (trk_write(filename, ptrk, trk_idx))
+//		{
+//			lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_clear_flag(data->lbl[TXT_MAP_SAVE_TRAIL_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//			timer_save_trk_success = lv_timer_create(_timer_save_trk_success, 1000, data);
+//			if (timer_save_trk_success)
+//			{
+//				// cb 立即生效
+//				lv_timer_ready(timer_save_trk_success);
+//			}
+//		}
+//		else
+//		{
+//			lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_clear_flag(data->lbl[TXT_MAP_SAVE_TRAIL_FAIL], LV_OBJ_FLAG_HIDDEN);
+//			timer_save_trk_fail = lv_timer_create(_timer_save_trk_fail, 1000, data);
+//			if (timer_save_trk_fail)
+//			{
+//				// cb 立即生效
+//				lv_timer_ready(timer_save_trk_fail);
+//			}
+//		}
+//
+//		// 轨迹数清零，防止第二次记录时弹出异常轨迹
+//		trk_rec_idx = 0; 
+//		trk_idx = 0;
+//		import_trk_flag = 0;
+//
+//		// 线程定时器停止
+//		thread_timer_stop(&test_timer);
+//
+//		trk_close();
+//	}
+//
+//	//地图重刷新时重置变量
+//	redraw_flag = 1;
+//	map_status = IDLE_STATUS;
+//	m_mode = POS_MODE;
+//	
+//	// 清除所有画布的轨迹flag
+//	for (int i = 0; i < 3; i++)
+//	{
+//		gps_map_info.map_ratio[i].track_show = 0;
+//	}
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//	coord_scale(data);
+//}
+//
+///*******************************************
+// * @brief 循迹返航按钮
+// *******************************************/
+//static void _btn_evt_handler_6(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MAP_MENU_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_RECORDING], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 显示必要的控件
+//	lv_obj_clear_flag(data->btn[BTN_MAP_MENU_RETURN], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_RETURNING], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 功能代码部分
+//	map_set_page_mode(RET_MODE);
+//	map_mode = RET_MODE;
+//
+//	ptrk[trk_idx].lat = (int32_t)(trk_myself[trk_idx].latitude * 1000000);
+//	ptrk[trk_idx].lon = (int32_t)(trk_myself[trk_idx].longitude * 1000000);
+//	printk("DCDC_the_lat = %f ,lon = %f \n", trk_myself[trk_idx].latitude, trk_myself[trk_idx].longitude);
+//	trk_idx++;
+//	trk_rec_idx = trk_idx;
+//	num_of_tra = trk_rec_idx;
+//	printk("AAA_the_num_of_tra = %d \n", num_of_tra);
+//
+//	// 将结构体变量time的每个字节都设置为0
+//	memset(&tm1, 0, sizeof(tm1));
+//	rtc_set_time(dev, &tm1);
+//
+//	coord_scale(data);
+//}
+//
+///*******************************************
+// * @brief 返航菜单按钮
+// *******************************************/
+//static void _btn_evt_handler_7(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//
+//	// 显示必要的控件
+//	lv_obj_clear_flag(data->btn[BTN_MAP_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//
+//	clear_coord_scale(data);
+//}
+//
+///*******************************************
+// * @brief 结束返航按钮
+// *******************************************/
+//static void _btn_evt_handler_8(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MAP_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MAP_MENU_RETURN], LV_OBJ_FLAG_HIDDEN);
+//
+//	lv_obj_add_flag(data->lbl[TXT_MAP_RETURNING], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 显示必要的控件
+//	lv_obj_clear_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 创建GPX轨迹文件（轨迹文件名字自定义）
+//	char *filename = "/NAND:/MAP/track/Over_1.GPX";
+//	struct fs_file_t m_file;
+//	fs_file_t_init(&m_file);
+//	xml_lib_fopen(&m_file, filename, FS_O_CREATE);
+//	xml_lib_fclose(&m_file);
+//	num_of_tra++;
+//
+//	printk("NNN_the_num_of_tra= %d \n",num_of_tra);
+//	for(int i = 0; i < num_of_tra;i++)
+//	{
+//		printk("MMM11_the_ptrk[%d].lon = %d,lat = %d \n",i,ptrk[i].lon,ptrk[i].lat);
+//	}
+//
+//	if (trk_write(filename, ptrk, num_of_tra))
+//	{
+//		lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_SAVE_TRAIL_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//		timer_save_trk_success = lv_timer_create(_timer_save_trk_success, 1000, NULL);
+//		if (timer_save_trk_success)
+//		{
+//			// cb 立即生效
+//			lv_timer_ready(timer_save_trk_success);
+//		}
+//	}
+//	else
+//	{
+//		lv_obj_clear_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_SAVE_TRAIL_FAIL], LV_OBJ_FLAG_HIDDEN);
+//		timer_save_trk_fail = lv_timer_create(_timer_save_trk_fail, 1000, NULL);
+//		if (timer_save_trk_fail)
+//		{
+//			// cb 立即生效
+//			lv_timer_ready(timer_save_trk_fail);
+//		}
+//	}
+//
+//	// 轨迹数清零，防止第二次记录时弹出异常轨迹
+//	trk_rec_idx = 0;
+//	trk_idx = 0;
+//	num_of_tra = 0;
+//
+//	// 线程定时器停止
+//	thread_timer_stop(&test_timer);
+//
+//	trk_close();
+//
+//	//地图重刷新时重置变量
+//	redraw_flag = 1;
+//	map_status = IDLE_STATUS;
+//	m_mode = POS_MODE;
+//
+//	// 清除所有画布的轨迹flag
+//	for (int i = 0; i < 3; i++)
+//	{
+//		gps_map_info.map_ratio[i].track_show = 0;
+//		gps_map_info.map_ratio[i].track_show_nav = 0;
+//	}
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//	coord_scale(data);
+//}
+//
+///*******************************************
+// * @brief 导航菜单按钮
+// *******************************************/
+//static void _btn_evt_handler_9(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//	//	lv_obj_add_flag(data->btn[BTN_MAP_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//	//	lv_obj_add_flag(data->btn[BTN_MAP_MENU_RETURN], LV_OBJ_FLAG_HIDDEN);
+//	//
+//	//	lv_obj_add_flag(data->lbl[TXT_MAP_RETURNING], LV_OBJ_FLAG_HIDDEN);
+//	//	lv_obj_add_flag(data->lbl[TXT_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 显示必要的控件
+//	lv_obj_clear_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->btn[BTN_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_clear_flag(data->lbl[TXT_MAP_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//
+//	clear_coord_scale(data);
+//}
+//
+///*******************************************
+// * @brief 切换起点按钮
+// *******************************************/
+//static void _btn_evt_handler_10(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	// 隐藏不必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//	//	lv_obj_add_flag(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_OBJ_FLAG_HIDDEN);
+//
+//	//	lv_obj_add_flag(data->lbl[TXT_MAP_NAVIGATING], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->lbl[TXT_MAP_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 显示必要的控件
+//	//	lv_obj_clear_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//	//	lv_obj_clear_flag(data->btn[BTN_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//	//	lv_obj_clear_flag(data->lbl[TXT_MAP_END_RECORD], LV_OBJ_FLAG_HIDDEN);
+//	//	lv_obj_clear_flag(data->lbl[TXT_MAP_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 功能代码部分
+//	map_status = TRK_STATUS;
+//	revert_pos = !revert_pos;
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//	coord_scale(data);
+//}
+//
+////******************** 显示当前时间 *****************************
+//lv_timer_t *timer_show = NULL;
+//int count_timer_show = 0;
+//
+//static void _timer_timer_show(lv_timer_t *timer)
+//{
+//	map_view_data_t *data = timer->user_data;
+//	LV_UNUSED(timer);
+//	count_timer_show++;
+//	const struct device *rtc = device_get_binding(CONFIG_RTC_0_NAME);
+//
+//	rtc_get_time(rtc, &tm1);
+//	lv_label_set_text_fmt(data->time, "%d : %d : %d", tm1.tm_hour, tm1.tm_min, tm1.tm_sec);
+//
+//		printk("*SDHISHI_the_time.year = %d ,mon = %d ,mday = %d ,hour = %d ,min = %d ,sec = %d \n",tm1.tm_year,tm1.tm_mon,tm1.tm_mday,tm1.tm_hour,tm1.tm_min,tm1.tm_sec);
+//}
+//
+//
+//
+//
+///*******************************************
+// *
+// * @brief 清除掉当前所有的模式（用于切换地图展示模式用）
+// *
+// *******************************************/
+//void clear_cur_all_mode()
+//{
+//	printf("JJJ_clear_cur_all_mode \n");
+//	extern void map_task_close_v2();
+//	map_task_close_v2();
+//	printf("KKK_clear_cur_all_mode \n");
+//	map_status = IDLE_STATUS;
+//	m_mode = POS_MODE;
+//	map_mode = m_mode;
+//	redraw_flag = 1;
+//	//	scale_count = 18;
+//	m_data_ready = 0;
+//
+//	gps_timer_cnt = 0;
+//	gps_flag = true;
+//	gps_fixed = false;
+//
+//	zoom_in_out = 0;
+//	zoom_flag = 0;
+//	name_show_flag = 0;
+//	record_no_draw_flag = 0;
+//	nav_background = 0;
+//
+//	//	for(int i = 0; i < 3 ;i++)
+//	//	{
+//	//		gfx_clear(BKGD_COLOR,gps_map_info.map_ratio[i].buff);
+//	//	}
+//}
+//
+///*******************************************
+// * @brief 取消地图模式切换按钮（用于隐藏三个模式按钮控件）
+// *******************************************/
+//static void _btn_evt_handler_change_mode(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("*_btn_evt_handler_change_mode \n");
+//	// 隐藏必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MODE_CHANGE], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_CONTOUR], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_MIX], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MDOE_ROUTINE], LV_OBJ_FLAG_HIDDEN);
+//}
+//
+///*******************************************
+// * @brief 等高线模式按钮（开启画等高线模式）
+// *******************************************/
+//extern int is_draw_flag;
+//static void _btn_evt_handler_change_mode_contour(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("*_btn_evt_handler_change_mode_contour \n");
+//	// 隐藏必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MODE_CHANGE], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_CONTOUR], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_MIX], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MDOE_ROUTINE], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 功能代码部分
+//	clear_cur_all_mode();
+//
+//	is_draw_flag = 0;
+////	contour_pos_flag = 1;
+//
+//	set_map_show_mode(CONTOUR_MODE);
+//	gps_map_info.map_show_mode = get_map_show_mode();
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//}
+//
+///*******************************************
+// * @brief 混合模式按钮
+// *******************************************/
+//static void _btn_evt_handler_change_mode_mix(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("*_btn_evt_handler_change_mode_mix \n");
+//	// 隐藏必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MODE_CHANGE], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_CONTOUR], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_MIX], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MDOE_ROUTINE], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 功能代码部分
+//	clear_cur_all_mode();
+////	contour_pos_flag = 1;
+//
+//	set_map_show_mode(MIX_MODE);
+//	gps_map_info.map_show_mode = get_map_show_mode();
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//}
+//
+///*******************************************
+// * @brief 地貌模式按钮
+// *******************************************/
+//static void _btn_evt_handler_change_mode_rouline(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("*_btn_evt_handler_change_mode_rouline \n");
+//	// 隐藏必要的控件
+//	lv_obj_add_flag(data->btn[BTN_MODE_CHANGE], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_CONTOUR], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MODE_MIX], LV_OBJ_FLAG_HIDDEN);
+//	lv_obj_add_flag(data->btn[BTN_MDOE_ROUTINE], LV_OBJ_FLAG_HIDDEN);
+//
+//	// 功能代码部分
+//	clear_cur_all_mode();
+//
+//	set_map_show_mode(ROUTINE_MODE);
+//	gps_map_info.map_show_mode = get_map_show_mode();
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//}
+//
+///*******************************************
+// * @brief 循迹返航提示
+// *******************************************/
+//static void _btn_evt_handler_out_of_track(lv_event_t* e)
+//{	
+//	printf("*_btn_evt_handler_out_of_track_out_track_flag = %d \n",out_track_flag);
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	if(out_track_flag > 0)
+//	{
+//		lv_obj_add_flag(data->btn[BTN_REMIND_TRACK_ERROR], LV_OBJ_FLAG_HIDDEN);
+//		out_track_flag = 0;
+//	}
+//}
+//
+//
+//
+//static int _map_view_layout_update(view_data_t *view_data, bool first_layout)
+//{
+//	lv_obj_t *scr = lv_disp_get_scr_act(view_data->display);
+//	lv_obj_t *scr_top = lv_disp_get_layer_top(view_data->display);
+//	map_view_data_t *data = view_data->user_data;
+//
+//	if (first_layout)
+//	{
+//		data = app_mem_malloc(sizeof(*data));
+//		if (!data)
+//		{
+//			return -ENOMEM;
+//		}
+//
+//		view_data->user_data = data;
+//		memset(data, 0, sizeof(*data));
+//	}
+//
+//	if (_load_resource(data, first_layout))
+//	{
+//		app_mem_free(data);
+//		view_data->user_data = NULL;
+//		return -ENOENT;
+//	}
+//
+//	// create label
+//	if (first_layout)
+//	{
+//		_stopwatch_create_img_array(scr, data->obj_sw_bg, data->pt_sw_bg, data->img_dsc_bg, NUM_MAP_BG_IMGS);
+//
+//#if (CLIENT_VENDER_TYPE == XINKEYUN_CLIENT_VENDER)
+//#else
+//		map_keep_work_flag = 1;
+//#endif
+//		lv_example_canvas_0(view_data, scr);
+//		lv_example_canvas_1(view_data, scr);
+//		lv_example_canvas_2(view_data, scr);
+//
+//		// 放大按钮
+//		data->btn[BTN_BIGGER] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_BIGGER], data->pt_sw_btn[BTN_BIGGER].x, data->pt_sw_btn[BTN_BIGGER].y);
+//		lv_obj_set_size(data->btn[BTN_BIGGER], data->img_dsc_btn[BTN_BIGGER].header.w, data->img_dsc_btn[BTN_BIGGER].header.h);
+//		lv_obj_add_flag(data->btn[BTN_BIGGER], LV_OBJ_FLAG_CHECKABLE);
+//		lv_obj_add_event_cb(data->btn[BTN_BIGGER], map_event_handler_yes, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_BIGGER], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_BIGGER], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_BIGGER], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_BIGGER], NULL);
+//
+//		// 缩小按钮
+//		data->btn[BTN_SMALLER] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_SMALLER], data->pt_sw_btn[BTN_SMALLER].x, data->pt_sw_btn[BTN_SMALLER].y);
+//		lv_obj_set_size(data->btn[BTN_SMALLER], data->img_dsc_btn[BTN_SMALLER].header.w, data->img_dsc_btn[BTN_SMALLER].header.h);
+//		lv_obj_add_flag(data->btn[BTN_SMALLER], LV_OBJ_FLAG_CHECKABLE);
+//		lv_obj_add_event_cb(data->btn[BTN_SMALLER], map_event_handler_yes_1, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_SMALLER], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_SMALLER], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_SMALLER], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_SMALLER], NULL);
+//
+//		// 菜单按钮
+//		data->btn[BTN_MAP_MENU] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_MENU], data->pt_sw_btn[BTN_MAP_MENU].x, data->pt_sw_btn[BTN_MAP_MENU].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_MENU], data->img_dsc_btn[BTN_MAP_MENU].header.w, data->img_dsc_btn[BTN_MAP_MENU].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_CHECKABLE);
+//		lv_obj_add_event_cb(data->btn[BTN_MAP_MENU], _btn_evt_handler_1, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU], NULL);
+//
+//		// 菜单背景按钮
+//		data->btn[BTN_MENU_BACKGROUND] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MENU_BACKGROUND], data->pt_sw_btn[BTN_MENU_BACKGROUND].x, data->pt_sw_btn[BTN_MENU_BACKGROUND].y);
+//		lv_obj_set_size(data->btn[BTN_MENU_BACKGROUND], data->img_dsc_btn[BTN_MENU_BACKGROUND].header.w, data->img_dsc_btn[BTN_MENU_BACKGROUND].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MENU_BACKGROUND], LV_OBJ_FLAG_HIDDEN);
+//		lv_imgbtn_set_src(data->btn[BTN_MENU_BACKGROUND], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MENU_BACKGROUND], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MENU_BACKGROUND], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MENU_BACKGROUND], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MENU_BACKGROUND], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MENU_BACKGROUND], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MENU_BACKGROUND], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MENU_BACKGROUND], NULL);
+//
+//		// 记录轨迹按钮
+//		data->btn[BTN_RECORD] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_RECORD], data->pt_sw_btn[BTN_RECORD].x, data->pt_sw_btn[BTN_RECORD].y);
+//		lv_obj_set_size(data->btn[BTN_RECORD], data->img_dsc_btn[BTN_RECORD].header.w, data->img_dsc_btn[BTN_RECORD].header.h);
+//		lv_obj_add_flag(data->btn[BTN_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_RECORD], _btn_evt_handler_4, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_RECORD], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_RECORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_RECORD], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_RECORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_RECORD], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_RECORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_RECORD], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_RECORD], NULL);
+//
+//		// 导入轨迹按钮
+//		data->btn[BTN_IMPORT] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_IMPORT], data->pt_sw_btn[BTN_IMPORT].x, data->pt_sw_btn[BTN_IMPORT].y);
+//		lv_obj_set_size(data->btn[BTN_IMPORT], data->img_dsc_btn[BTN_IMPORT].header.w, data->img_dsc_btn[BTN_IMPORT].header.h);
+//		lv_obj_add_flag(data->btn[BTN_IMPORT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_IMPORT], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_IMPORT], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_IMPORT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_IMPORT], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_IMPORT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_IMPORT], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_IMPORT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_IMPORT], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_IMPORT], NULL);
+//
+//		// 轨迹记录菜单按钮
+//		data->btn[BTN_MAP_MENU_RECORD] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_MENU_RECORD], data->pt_sw_btn[BTN_MAP_MENU_RECORD].x, data->pt_sw_btn[BTN_MAP_MENU_RECORD].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_MENU_RECORD], data->img_dsc_btn[BTN_MAP_MENU_RECORD].header.w, data->img_dsc_btn[BTN_MAP_MENU_RECORD].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MAP_MENU_RECORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MAP_MENU_RECORD], _btn_evt_handler_3, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RECORD], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RECORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RECORD], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RECORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RECORD], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RECORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RECORD], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RECORD], NULL);
+//
+//		// 结束记录按钮
+//		data->btn[BTN_END_RECOORD] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_END_RECOORD], data->pt_sw_btn[BTN_END_RECOORD].x, data->pt_sw_btn[BTN_END_RECOORD].y);
+//		lv_obj_set_size(data->btn[BTN_END_RECOORD], data->img_dsc_btn[BTN_END_RECOORD].header.w, data->img_dsc_btn[BTN_END_RECOORD].header.h);
+//		lv_obj_add_flag(data->btn[BTN_END_RECOORD], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_END_RECOORD], _btn_evt_handler_5, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_END_RECOORD], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_END_RECOORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_END_RECOORD], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_END_RECOORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_END_RECOORD], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_END_RECOORD], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_END_RECOORD], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_END_RECOORD], NULL);
+//
+//		// 循迹返航按钮
+//		data->btn[BTN_RETURN_TRAIL] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_RETURN_TRAIL], data->pt_sw_btn[BTN_RETURN_TRAIL].x, data->pt_sw_btn[BTN_RETURN_TRAIL].y);
+//		lv_obj_set_size(data->btn[BTN_RETURN_TRAIL], data->img_dsc_btn[BTN_RETURN_TRAIL].header.w, data->img_dsc_btn[BTN_RETURN_TRAIL].header.h);
+//		lv_obj_add_flag(data->btn[BTN_RETURN_TRAIL], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_6, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_RETURN_TRAIL], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_RETURN_TRAIL], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_RETURN_TRAIL], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_RETURN_TRAIL], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_RETURN_TRAIL], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_RETURN_TRAIL], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_RETURN_TRAIL], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_RETURN_TRAIL], NULL);
+//
+//		// 当前按钮
+//		data->btn[BTN_CURRENT] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_CURRENT], data->pt_sw_btn[BTN_CURRENT].x, data->pt_sw_btn[BTN_CURRENT].y);
+//		lv_obj_set_size(data->btn[BTN_CURRENT], data->img_dsc_btn[BTN_CURRENT].header.w, data->img_dsc_btn[BTN_CURRENT].header.h);
+//		//		lv_obj_add_flag(data->btn[BTN_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_CURRENT], _btn_evt_handler_top, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_CURRENT], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_CURRENT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_CURRENT], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_CURRENT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_CURRENT], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_CURRENT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_CURRENT], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_CURRENT], NULL);
+//
+//		// GPS定位成功
+//		data->btn[BTN_GPS_SUCCESS] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_GPS_SUCCESS], data->pt_sw_btn[BTN_GPS_SUCCESS].x, data->pt_sw_btn[BTN_GPS_SUCCESS].y);
+//		lv_obj_set_size(data->btn[BTN_GPS_SUCCESS], data->img_dsc_btn[BTN_GPS_SUCCESS].header.w, data->img_dsc_btn[BTN_GPS_SUCCESS].header.h);
+//		//		lv_obj_add_flag(data->btn[BTN_GPS_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_SUCCESS], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_GPS_SUCCESS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_SUCCESS], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_GPS_SUCCESS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_SUCCESS], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_GPS_SUCCESS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_SUCCESS], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_GPS_SUCCESS], NULL);
+//
+//		// GPS定位失败
+//		data->btn[BTN_GPS_FAIL] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_GPS_FAIL], data->pt_sw_btn[BTN_GPS_FAIL].x, data->pt_sw_btn[BTN_GPS_FAIL].y);
+//		lv_obj_set_size(data->btn[BTN_GPS_FAIL], data->img_dsc_btn[BTN_GPS_FAIL].header.w, data->img_dsc_btn[BTN_GPS_FAIL].header.h);
+//		lv_obj_add_flag(data->btn[BTN_GPS_FAIL], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_FAIL], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_GPS_FAIL], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_FAIL], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_GPS_FAIL], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_FAIL], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_GPS_FAIL], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_GPS_FAIL], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_GPS_FAIL], NULL);
+//
+//		// 缩放极限提醒背景
+//		data->btn[BTN_REMIND_TIPS] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_REMIND_TIPS], data->pt_sw_btn[BTN_REMIND_TIPS].x, data->pt_sw_btn[BTN_REMIND_TIPS].y);
+//		lv_obj_set_size(data->btn[BTN_REMIND_TIPS], data->img_dsc_btn[BTN_REMIND_TIPS].header.w, data->img_dsc_btn[BTN_REMIND_TIPS].header.h);
+//		lv_obj_add_flag(data->btn[BTN_REMIND_TIPS], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TIPS], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_REMIND_TIPS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TIPS], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_REMIND_TIPS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TIPS], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_REMIND_TIPS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TIPS], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_REMIND_TIPS], NULL);
+//
+//		// 起点
+//		data->btn[BTN_START_POINT] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_START_POINT], data->pt_sw_btn[BTN_START_POINT].x, data->pt_sw_btn[BTN_START_POINT].y);
+//		lv_obj_set_size(data->btn[BTN_START_POINT], data->img_dsc_btn[BTN_START_POINT].header.w, data->img_dsc_btn[BTN_START_POINT].header.h);
+//		lv_obj_add_flag(data->btn[BTN_START_POINT], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_START_POINT], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_START_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_START_POINT], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_START_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_START_POINT], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_START_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_START_POINT], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_START_POINT], NULL);
+//
+//		// 终点
+//		data->btn[BTN_END_POINT] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_END_POINT], data->pt_sw_btn[BTN_END_POINT].x, data->pt_sw_btn[BTN_END_POINT].y);
+//		lv_obj_set_size(data->btn[BTN_END_POINT], data->img_dsc_btn[BTN_END_POINT].header.w, data->img_dsc_btn[BTN_END_POINT].header.h);
+//		lv_obj_add_flag(data->btn[BTN_END_POINT], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_END_POINT], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_END_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_END_POINT], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_END_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_END_POINT], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_END_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_END_POINT], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_END_POINT], NULL);
+//
+//		// 坐标尺
+//		data->btn[BTN_MAP_SIZE] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_SIZE], data->pt_sw_btn[BTN_MAP_SIZE].x, data->pt_sw_btn[BTN_MAP_SIZE].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_SIZE], data->img_dsc_btn[BTN_MAP_SIZE].header.w, data->img_dsc_btn[BTN_MAP_SIZE].header.h);
+//		//		lv_obj_add_flag(data->btn[BTN_MAP_SIZE], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_RETURN_TRAIL], _btn_evt_handler_2, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_SIZE], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_SIZE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_SIZE], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_SIZE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_SIZE], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_SIZE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_SIZE], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_SIZE], NULL);
+//
+//		// 返航菜单按钮
+//		data->btn[BTN_MAP_MENU_RETURN] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_MENU_RETURN], data->pt_sw_btn[BTN_MAP_MENU_RETURN].x, data->pt_sw_btn[BTN_MAP_MENU_RETURN].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_MENU_RETURN], data->img_dsc_btn[BTN_MAP_MENU_RETURN].header.w, data->img_dsc_btn[BTN_MAP_MENU_RETURN].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MAP_MENU_RETURN], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MAP_MENU_RETURN], _btn_evt_handler_7, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RETURN], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RETURN], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RETURN], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RETURN], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RETURN], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RETURN], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_RETURN], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_RETURN], NULL);
+//
+//		// 结束返航按钮
+//		data->btn[BTN_MAP_END_RETURN] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_END_RETURN], data->pt_sw_btn[BTN_MAP_END_RETURN].x, data->pt_sw_btn[BTN_MAP_END_RETURN].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_END_RETURN], data->img_dsc_btn[BTN_MAP_END_RETURN].header.w, data->img_dsc_btn[BTN_MAP_END_RETURN].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MAP_END_RETURN], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MAP_END_RETURN], _btn_evt_handler_8, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_END_RETURN], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_END_RETURN], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_END_RETURN], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_END_RETURN], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_END_RETURN], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_END_RETURN], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_END_RETURN], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_END_RETURN], NULL);
+//
+//		// 导航菜单按钮
+//		data->btn[BTN_MAP_MENU_NAVIGATIO] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_MENU_NAVIGATIO], data->pt_sw_btn[BTN_MAP_MENU_NAVIGATIO].x, data->pt_sw_btn[BTN_MAP_MENU_NAVIGATIO].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_MENU_NAVIGATIO], data->img_dsc_btn[BTN_MAP_MENU_NAVIGATIO].header.w, data->img_dsc_btn[BTN_MAP_MENU_NAVIGATIO].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MAP_MENU_NAVIGATIO], _btn_evt_handler_9, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_NAVIGATIO], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_NAVIGATIO], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_NAVIGATIO], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_MENU_NAVIGATIO], NULL);
+//
+//		// 切换起点按钮
+//		data->btn[BTN_CHANGE_POINT] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_CHANGE_POINT], data->pt_sw_btn[BTN_CHANGE_POINT].x, data->pt_sw_btn[BTN_CHANGE_POINT].y);
+//		lv_obj_set_size(data->btn[BTN_CHANGE_POINT], data->img_dsc_btn[BTN_CHANGE_POINT].header.w, data->img_dsc_btn[BTN_CHANGE_POINT].header.h);
+//		lv_obj_add_flag(data->btn[BTN_CHANGE_POINT], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_CHANGE_POINT], _btn_evt_handler_10, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_CHANGE_POINT], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_CHANGE_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_CHANGE_POINT], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_CHANGE_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_CHANGE_POINT], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_CHANGE_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_CHANGE_POINT], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_CHANGE_POINT], NULL);
+//
+//		// 定位按钮 (GPS定位按钮，demo未实现)
+//		data->btn[BTN_MAP_GPS] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MAP_GPS], data->pt_sw_btn[BTN_MAP_GPS].x, data->pt_sw_btn[BTN_MAP_GPS].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_GPS], data->img_dsc_btn[BTN_MAP_GPS].header.w, data->img_dsc_btn[BTN_MAP_GPS].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MAP_GPS], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_MAP_GPS], _btn_evt_handler_10, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_GPS], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_GPS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_GPS], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_GPS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_GPS], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_GPS], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_GPS], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_GPS], NULL);
+//
+//		// 放大按钮灰色
+//		data->btn[BTN_BIGGER_1] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_BIGGER_1], data->pt_sw_btn[BTN_BIGGER_1].x, data->pt_sw_btn[BTN_BIGGER_1].y);
+//		lv_obj_set_size(data->btn[BTN_BIGGER_1], data->img_dsc_btn[BTN_BIGGER_1].header.w, data->img_dsc_btn[BTN_BIGGER_1].header.h);
+//		lv_obj_add_flag(data->btn[BTN_BIGGER_1], LV_OBJ_FLAG_HIDDEN);
+//		// lv_obj_add_event_cb(data->btn[BTN_BIGGER_1], map_event_handler_yes, LV_EVENT_ALL, data);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER_1], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_BIGGER_1], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER_1], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_BIGGER_1], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER_1], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_BIGGER_1], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_BIGGER_1], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_BIGGER_1], NULL);
+//
+//		// 缩小按钮灰色
+//		data->btn[BTN_SMALLER_1] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_SMALLER_1], data->pt_sw_btn[BTN_SMALLER_1].x, data->pt_sw_btn[BTN_SMALLER_1].y);
+//		lv_obj_set_size(data->btn[BTN_SMALLER_1], data->img_dsc_btn[BTN_SMALLER_1].header.w, data->img_dsc_btn[BTN_SMALLER_1].header.h);
+//		lv_obj_add_flag(data->btn[BTN_SMALLER_1], LV_OBJ_FLAG_HIDDEN);
+//		// lv_obj_add_event_cb(data->btn[[BTN_SMALLER_1]], map_event_handler_yes_1, LV_EVENT_ALL, data);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER_1], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_SMALLER_1], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER_1], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_SMALLER_1], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER_1], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_SMALLER_1], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_SMALLER_1], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_SMALLER_1], NULL);
+//
+//		// 地图轨迹指向
+//		data->btn[BTN_MAP_POINT] = lv_imgbtn_create(scr);
+//		printk("GGGG_w = %d ,h = %d \n", data->img_dsc_btn[BTN_MAP_POINT].header.w, data->img_dsc_btn[BTN_MAP_POINT].header.h);
+//		lv_obj_set_pos(data->btn[BTN_MAP_POINT], data->pt_sw_btn[BTN_MAP_POINT].x, data->pt_sw_btn[BTN_MAP_POINT].y);
+//		lv_obj_set_size(data->btn[BTN_MAP_POINT], data->img_dsc_btn[BTN_MAP_POINT].header.w, data->img_dsc_btn[BTN_MAP_POINT].header.h);
+//		//		lv_obj_add_flag(data->btn[BTN_MAP_POINT], LV_OBJ_FLAG_HIDDEN);
+//		//		lv_obj_add_event_cb(data->btn[BTN_MAP_POINT], _btn_evt_handler_point, LV_EVENT_DRAW_POST_END, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_POINT], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_POINT], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_POINT], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_POINT], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MAP_POINT], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_POINT], NULL);
+//
+//		// 切换地图模式按钮
+//		data->btn[BTN_MODE_CHANGE] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MODE_CHANGE], data->pt_sw_btn[BTN_MODE_CHANGE].x, data->pt_sw_btn[BTN_MODE_CHANGE].y);
+//		lv_obj_set_size(data->btn[BTN_MODE_CHANGE], data->img_dsc_btn[BTN_MODE_CHANGE].header.w, data->img_dsc_btn[BTN_MODE_CHANGE].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MODE_CHANGE], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MODE_CHANGE], _btn_evt_handler_change_mode, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CHANGE], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MODE_CHANGE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CHANGE], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MODE_CHANGE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CHANGE], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MODE_CHANGE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CHANGE], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MODE_CHANGE], NULL);
+//
+//		// 切换等高线按钮
+//		data->btn[BTN_MODE_CONTOUR] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MODE_CONTOUR], data->pt_sw_btn[BTN_MODE_CONTOUR].x, data->pt_sw_btn[BTN_MODE_CONTOUR].y);
+//		lv_obj_set_size(data->btn[BTN_MODE_CONTOUR], data->img_dsc_btn[BTN_MODE_CONTOUR].header.w, data->img_dsc_btn[BTN_MODE_CONTOUR].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MODE_CONTOUR], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MODE_CONTOUR], _btn_evt_handler_change_mode_contour, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CONTOUR], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MODE_CONTOUR], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CONTOUR], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MODE_CONTOUR], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CONTOUR], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MODE_CONTOUR], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_CONTOUR], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MODE_CONTOUR], NULL);
+//
+//		// 切换混合按钮
+//		data->btn[BTN_MODE_MIX] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MODE_MIX], data->pt_sw_btn[BTN_MODE_MIX].x, data->pt_sw_btn[BTN_MODE_MIX].y);
+//		lv_obj_set_size(data->btn[BTN_MODE_MIX], data->img_dsc_btn[BTN_MODE_MIX].header.w, data->img_dsc_btn[BTN_MODE_MIX].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MODE_MIX], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MODE_MIX], _btn_evt_handler_change_mode_mix, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_MIX], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MODE_MIX], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_MIX], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MODE_MIX], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_MIX], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MODE_MIX], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MODE_MIX], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MODE_MIX], NULL);
+//
+//		// 切换地貌按钮
+//		data->btn[BTN_MDOE_ROUTINE] = lv_imgbtn_create(scr_top);
+//
+//		lv_obj_set_pos(data->btn[BTN_MDOE_ROUTINE], data->pt_sw_btn[BTN_MDOE_ROUTINE].x, data->pt_sw_btn[BTN_MDOE_ROUTINE].y);
+//		lv_obj_set_size(data->btn[BTN_MDOE_ROUTINE], data->img_dsc_btn[BTN_MDOE_ROUTINE].header.w, data->img_dsc_btn[BTN_MDOE_ROUTINE].header.h);
+//		lv_obj_add_flag(data->btn[BTN_MDOE_ROUTINE], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_MDOE_ROUTINE], _btn_evt_handler_change_mode_rouline, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_MDOE_ROUTINE], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MDOE_ROUTINE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MDOE_ROUTINE], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MDOE_ROUTINE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MDOE_ROUTINE], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MDOE_ROUTINE], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_MDOE_ROUTINE], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MDOE_ROUTINE], NULL);
+//
+//		//偏离轨迹提醒tips
+//		data->btn[BTN_REMIND_TRACK_ERROR] = lv_imgbtn_create(scr_top);
+//		printk("GGGG_w = %d ,h = %d \n",data->img_dsc_btn[BTN_REMIND_TRACK_ERROR].header.w,data->img_dsc_btn[BTN_REMIND_TRACK_ERROR].header.h);
+//		lv_obj_set_pos(data->btn[BTN_REMIND_TRACK_ERROR], data->pt_sw_btn[BTN_REMIND_TRACK_ERROR].x, data->pt_sw_btn[BTN_REMIND_TRACK_ERROR].y);
+//		lv_obj_set_size(data->btn[BTN_REMIND_TRACK_ERROR], data->img_dsc_btn[BTN_REMIND_TRACK_ERROR].header.w, data->img_dsc_btn[BTN_MAP_POINT].header.h);
+//		lv_obj_add_flag(data->btn[BTN_REMIND_TRACK_ERROR], LV_OBJ_FLAG_HIDDEN);
+//		lv_obj_add_event_cb(data->btn[BTN_REMIND_TRACK_ERROR], _btn_evt_handler_out_of_track, LV_EVENT_CLICKED, data);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TRACK_ERROR], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_REMIND_TRACK_ERROR], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TRACK_ERROR], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_REMIND_TRACK_ERROR], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TRACK_ERROR], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_REMIND_TRACK_ERROR], NULL);
+//		lv_imgbtn_set_src(data->btn[BTN_REMIND_TRACK_ERROR], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_REMIND_TRACK_ERROR], NULL);
+//
+//		for (int i = 0; i < NUM_TXTS; i++)
+//		{
+//			data->lbl[i] = lv_label_create(scr_top);
+//			lv_obj_set_pos(data->lbl[i], data->pt_txt[i].x, data->pt_txt[i].y);
+//			lv_label_set_text(data->lbl[i], data->res_txt[i].txt);
+//			lv_obj_add_style(data->lbl[i], &data->style_txt[0], LV_PART_MAIN);
+//			lv_obj_add_flag(data->lbl[i], LV_OBJ_FLAG_HIDDEN);
+//		}
+//
+//		lv_obj_clear_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+////		// 云天 ，暂时关闭菜单选项
+////		lv_obj_add_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+////		lv_obj_add_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//
+//
+//		gps_map_info.map_ratio[0].buff = buf_pointer;
+//		gps_map_info.map_ratio[1].buff = buf_pointer1;
+//		gps_map_info.map_ratio[2].buff = buf_pointer2;
+//
+//		printk("YYYY_the_no_license_flag = %d \n", no_license_flag);
+//
+//		if (no_license_flag)
+//		{
+//			gps_map_info.map_show_mode = ROUTINE_MODE;
+//			set_map_show_mode(ROUTINE_MODE);
+//			lv_obj_add_flag(data->btn[BTN_SMALLER], LV_OBJ_FLAG_HIDDEN);
+//			lv_obj_add_flag(data->btn[BTN_BIGGER], LV_OBJ_FLAG_HIDDEN);
+//		}
+//#if 0
+//		// 未授权提醒
+//		switch (no_license_flag)
+//		{
+//		case 1:
+//			// 未授权
+//			data->btn[BTN_NO_LICENSE_TIPS] = lv_imgbtn_create(lv_scr_act());
+//			lv_obj_set_pos(data->btn[BTN_NO_LICENSE_TIPS], data->pt_sw_btn[BTN_NO_LICENSE_TIPS].x, data->pt_sw_btn[BTN_NO_LICENSE_TIPS].y);
+//			lv_obj_set_size(data->btn[BTN_NO_LICENSE_TIPS], data->img_dsc_btn[BTN_NO_LICENSE_TIPS].header.w, data->img_dsc_btn[BTN_NO_LICENSE_TIPS].header.h);
+//			lv_obj_clear_flag(data->btn[BTN_NO_LICENSE_TIPS], LV_OBJ_FLAG_HIDDEN);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_LICENSE_TIPS], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_NO_LICENSE_TIPS], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_LICENSE_TIPS], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_NO_LICENSE_TIPS], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_LICENSE_TIPS], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_NO_LICENSE_TIPS], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_LICENSE_TIPS], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_NO_LICENSE_TIPS], NULL);
+//
+//			break;
+//		case 2:
+//			// 没有地图文件
+//			data->btn[BTN_NO_MAP_FILE_TIP] = lv_imgbtn_create(lv_scr_act());
+//			lv_obj_set_pos(data->btn[BTN_NO_MAP_FILE_TIP], data->pt_sw_btn[BTN_NO_MAP_FILE_TIP].x, data->pt_sw_btn[BTN_NO_MAP_FILE_TIP].y);
+//			lv_obj_set_size(data->btn[BTN_NO_MAP_FILE_TIP], data->img_dsc_btn[BTN_NO_MAP_FILE_TIP].header.w, data->img_dsc_btn[BTN_NO_MAP_FILE_TIP].header.h);
+//			lv_obj_clear_flag(data->btn[BTN_NO_MAP_FILE_TIP], LV_OBJ_FLAG_HIDDEN);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_MAP_FILE_TIP], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_NO_MAP_FILE_TIP], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_MAP_FILE_TIP], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_NO_MAP_FILE_TIP], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_MAP_FILE_TIP], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_NO_MAP_FILE_TIP], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_MAP_FILE_TIP], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_NO_MAP_FILE_TIP], NULL);
+//
+//			break;
+//		case 3:
+//			// 没有正确的地图文件
+//			data->btn[BTN_NO_RIGHT_MAP_FILE_TIP] = lv_imgbtn_create(lv_scr_act());
+//			lv_obj_set_pos(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], data->pt_sw_btn[BTN_NO_RIGHT_MAP_FILE_TIP].x, data->pt_sw_btn[BTN_NO_RIGHT_MAP_FILE_TIP].y);
+//			lv_obj_set_size(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], data->img_dsc_btn[BTN_NO_RIGHT_MAP_FILE_TIP].header.w, data->img_dsc_btn[BTN_NO_RIGHT_MAP_FILE_TIP].header.h);
+//			lv_obj_clear_flag(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], LV_OBJ_FLAG_HIDDEN);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_NO_RIGHT_MAP_FILE_TIP], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_NO_RIGHT_MAP_FILE_TIP], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_NO_RIGHT_MAP_FILE_TIP], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_NO_RIGHT_MAP_FILE_TIP], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_NO_RIGHT_MAP_FILE_TIP], NULL);
+//
+//			break;
+//		case 4:
+//			// 地图校验失败
+//			data->btn[BTN_MAP_CHECK_FAIL] = lv_imgbtn_create(lv_scr_act());
+//			lv_obj_set_pos(data->btn[BTN_MAP_CHECK_FAIL], data->pt_sw_btn[BTN_MAP_CHECK_FAIL].x, data->pt_sw_btn[BTN_MAP_CHECK_FAIL].y);
+//			lv_obj_set_size(data->btn[BTN_MAP_CHECK_FAIL], data->img_dsc_btn[BTN_MAP_CHECK_FAIL].header.w, data->img_dsc_btn[BTN_MAP_CHECK_FAIL].header.h);
+//			lv_obj_clear_flag(data->btn[BTN_MAP_CHECK_FAIL], LV_OBJ_FLAG_HIDDEN);
+//			lv_imgbtn_set_src(data->btn[BTN_MAP_CHECK_FAIL], LV_IMGBTN_STATE_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_CHECK_FAIL], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_MAP_CHECK_FAIL], LV_IMGBTN_STATE_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_CHECK_FAIL], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_MAP_CHECK_FAIL], LV_IMGBTN_STATE_CHECKED_RELEASED, NULL, &data->img_dsc_btn[BTN_MAP_CHECK_FAIL], NULL);
+//			lv_imgbtn_set_src(data->btn[BTN_MAP_CHECK_FAIL], LV_IMGBTN_STATE_CHECKED_PRESSED, NULL, &data->img_dsc_btn[BTN_MAP_CHECK_FAIL], NULL);
+//
+//			break;
+//		default:
+//			break;
+//		}
+//#endif
+//		// 如果是导航模式，且是从导入轨迹界面来的
+//		if (m_mode & NAV_MODE && import_trk_flag)
+//		{
+//
+//			printk("XXXX_the_prev_show_flag = %d \n", prev_show_flag);
+//			// 如果只是预览模式下，则不需要显示对应控件
+//			if (prev_show_flag)
+//			{
+//				prev_show_flag = 0;
+//				lv_obj_add_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_add_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_add_flag(data->btn[BTN_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//
+//				// 设置为地貌模式
+//				gps_map_info.map_show_mode = ROUTINE_MODE;
+//			}
+//			else
+//			{
+//				lv_obj_add_flag(data->btn[BTN_MAP_MENU], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_add_flag(data->lbl[TXT_MAP_CURRENT], LV_OBJ_FLAG_HIDDEN);
+//
+//				lv_obj_clear_flag(data->btn[BTN_START_POINT], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->btn[BTN_END_POINT], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->lbl[TXT_MAP_START_POINT], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->lbl[TXT_MAP_END_POINT], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->btn[BTN_MAP_MENU_NAVIGATIO], LV_OBJ_FLAG_HIDDEN);
+//				lv_obj_clear_flag(data->lbl[TXT_MAP_NAVIGATING], LV_OBJ_FLAG_HIDDEN);
+//
+//				/****************************************
+//				/			模拟导航的轨迹变化
+//				****************************************/
+//				printf("FFFFFFF \n");
+//				//初始化线程定时器
+//				thread_timer_init(&test_timer, test_timer_do, NULL);
+//				//每隔1s触发一次
+//				thread_timer_start(&test_timer,1000,1000);
+//			}
+//
+//			map_mode = NAV_MODE;
+//			nav_background = 1;
+//			name_show_flag = 1;
+//
+//			// record_no_draw_flag = 1;
+//		}
+//
+//
+//		//****************** 展示当前时间 *****************************
+//		data->time = lv_label_create(scr_top);
+//		lv_label_set_text_fmt(data->time, "%d : %d : %d", tm1.tm_hour, tm1.tm_min, tm1.tm_sec);
+//		lv_obj_add_style(data->time, &data->style_txt[0], LV_PART_MAIN);
+//		lv_obj_align(data->time, LV_ALIGN_CENTER, 0, -150);
+//
+//		map_status = IDLE_STATUS;
+//
+//		//****************** 当前时间开启计时 *****************************
+//		dev = device_get_binding(CONFIG_RTC_0_NAME);
+//		timer_show = lv_timer_create(_timer_timer_show, 1000, data);
+//		if (timer_show)
+//		{
+//			// cb 立即生效
+//			lv_timer_ready(timer_show);
+//		}
+//
+//		//****************** UI加载完后，再释放信号量，通知任务画线*****************************
+//		data->timer_task = lv_timer_create(_timer_task_start, 50, data);
+//		if (data->timer_task)
+//		{
+//			// cb 立即生效
+//			lv_timer_ready(data->timer_task);
+//		}
+//
+//		// 进来一次，刷新一次
+//		ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//		name_show_flag = 1;			//展示一次建筑物名与等高线
+//		close_map_task_flag = 0;	//是否要关掉地图任务
+////		contour_pos_flag = 1;		//判断一次当前相对于等高线的位置
+//	}
+//
+//	return 0;
+//}
+//
+//
+///*******************************************
+// *
+// * @brief 等地图UI界面加载完成后，再进行画线
+// *
+// *******************************************/
+//static void _timer_task_start(lv_timer_t *timer)
+//{
+//	map_view_data_t *data = timer->user_data;
+//	printf("_timer_task_start \n");
+//	count_task_start++;
+//	if (count_task_start >= 1)
+//	{
+//		count_task_start = 0;
+//		if (temp_flag)
+//		{
+//			printf("****k_sem_give \n");
+//			temp_flag = 0;
+//			k_sem_give(&my_sem);
+//		}
+//		lv_timer_del(data->timer_task);
+//	}
+//}
+//
+//#if LV_FONT_MYFONT_16
+//LV_FONT_DECLARE(lv_font_myfont_16)
+//#endif
+//static lv_style_t style_font;
+//
+//
+//
+//static int _map_view_layout(view_data_t *view_data)
+//{
+//
+//	int ret;
+//
+//	//	view_data_t view_data_btn = *view_data;
+//
+//	ret = _map_view_layout_update(view_data, 1);
+//	if (ret < 0)
+//	{
+//		return ret;
+//	}
+//
+//	// paint view
+//	// _map_view_paint(view_data);
+//	// lv_refr_now(view_data->display);
+//	SYS_LOG_INF("_map_view_layout");
+//
+//
+//	return 0;
+//}
+//
+//static int _map_view_delete(view_data_t *view_data)
+//{
+//	printf("map_view_delete \n");
+//	map_view_data_t *data = view_data->user_data;
+//
+//	int i;
+//
+//	// 如果准备导入轨迹，则不需要关闭地图任务
+////	printk("XXX_close_map_task_flag = %d \n", close_map_task_flag);
+////	if(close_map_task_flag == 0)
+////	{
+////		map_task_close();
+////	}
+//
+////	extern void map_task_close_v2();
+////	map_task_close_v2();
+//	printf("1111111111111111111 \n");
+//	trk_close();
+//
+//	// 线程定时器停止(模拟记录轨迹突然退出)
+//	bool timer_running = thread_timer_is_running(&test_timer);
+//	if (timer_running)
+//	{
+//		thread_timer_stop(&test_timer);
+//	}
+//	printf("2222222222222222222 \n");
+//
+//	if (data)
+//	{
+//		for (i = 0; i < ARRAY_SIZE(data->style_txt); i++)
+//		{
+//			lv_style_reset(&data->style_txt[i]);
+//		}
+//
+//		_unload_resource(data);
+//		// 释放资源
+//		app_mem_free(data);
+//		view_data->user_data = NULL;
+//	}
+//	else
+//	{
+//		lvgl_res_preload_cancel_scene(SCENE_MAP_VIEW);
+//	}
+//
+//	printf("33333333333333333333 \n");
+//
+//	lvgl_res_unload_scene_compact(SCENE_MAP_VIEW);
+//
+//#if (CLIENT_VENDER_TYPE == XINKEYUN_CLIENT_VENDER)
+//#else
+//	map_keep_work_flag = 0;
+//#endif
+//
+//	printf("44444444444444444444 \n");
+//
+//
+//	ui_mem_free(MEM_RES, cbuf);
+//	ui_mem_free(MEM_RES, cbuf1);
+//	ui_mem_free(MEM_RES, cbuf2);
+//
+//	// 清除所有画布的轨迹flag
+//	for (int i = 0; i < 3; i++)
+//	{
+//		gps_map_info.map_ratio[i].track_show = 0;
+//		gps_map_info.map_ratio[i].track_show_nav = 0;
+//		memset(&gps_map_info.map_ratio[i], 0, sizeof(gps_map_info.map_ratio[i]));
+//	}
+//
+//	printf("555555555555555555555 \n");
+//
+//	map_mode = 0;
+//	nav_background = 0;
+//
+//	menu_flag = 0;
+//
+//#if 1
+//
+//	printf("66666666666666666666 \n");
+//	map_status = IDLE_STATUS;
+//	m_mode = POS_MODE;
+//	redraw_flag = 1;
+//	scale_count = 18;
+//	if(timer_show)
+//	{
+//		lv_timer_del(timer_show);
+//	}
+//	//	lv_timer_del(timer_task);
+//	// 是否需要清0呢？
+//	m_data_ready = 0;
+//	if(ptrk)
+//	{
+//		mem_free(ptrk);
+//		ptrk = NULL;
+//	}
+//	printf("777777777777777777 \n");
+//	gps_map_info.map_show_mode = ROUTINE_MODE;
+//
+//	gps_timer_cnt = 0;
+//	gps_flag = true;
+//	gps_fixed = false;
+//
+//#endif
+//
+//	printf("KKKKKIIII \n");
+//
+//	return 0;
+//}
+//
+//
+//static int _map_view_updated(view_data_t *view_data)
+//{
+//	int ret;
+//
+//	ret = _map_view_layout_update(view_data, 0);
+//	return ret;
+//}
+//
+//static int _map_view_focus_changed(view_data_t *view_data, bool focused)
+//{
+//	map_view_data_t *data = view_data->user_data;
+//	//	const trail_select_view_presenter_t* presenter = view_get_presenter(view_data);
+//
+//	if (focused)
+//	{
+//		if (!lvgl_res_scene_is_loaded(SCENE_MAP_VIEW))
+//		{
+//			lvgl_res_preload_scene_compact_default(SCENE_MAP_VIEW, MAP_VIEW, 1, 0);
+//		}
+//
+//		// if (presenter) {
+//		//	presenter->set_freq(VIB_PWM_FREQ);
+//		//	presenter->start();
+//		// }
+//	}
+//	else
+//	{
+//		if (data)
+//		{
+//			_unload_pic_resource(data);
+//		}
+//		lvgl_res_preload_cancel_scene(SCENE_MAP_VIEW);
+//		lvgl_res_unload_scene_compact(SCENE_MAP_VIEW);
+//
+//		// if (presenter)
+//		//	presenter->stop();
+//	}
+//
+//	return 0;
+//}
+//
+///*********************************************************************
+// *
+// * @brief 提取出读到的经纬度(用于记录|返航模式时提取相关的经纬度，从轨迹数组trk_idx中提取)
+// * @param[out] lon 	读到的经度
+// * @param[out] lat 	读到的纬度
+// * @retval true 成功, false 失败
+// *
+// **********************************************************************/
+//
+//static bool rec_get_coord(double *lon, double *lat)
+//{
+//
+//	printk("HHH_trk_draw_idx = %d ,trk_rec_idx = %d \n", trk_draw_idx, trk_rec_idx);
+//	if (ptrk == NULL || trk_rec_idx == 0)
+//	{
+//		return false;
+//	}
+//	if (trk_draw_idx < trk_rec_idx)
+//	{
+//		*lon = (double)ptrk[trk_draw_idx].lon / 1000000;
+//		*lat = (double)ptrk[trk_draw_idx].lat / 1000000;
+//		printk("WWW_rec_get_coord_the_trk_draw_idx = %d,lon = %f,lat = %f\n", trk_draw_idx, *lon, *lat);
+//		trk_draw_idx++;
+//		return true;
+//	}
+//	else if (trk_draw_idx == trk_rec_idx)
+//	{
+//
+//		printk("MMM_the_map_mode = 0x%02x \n", map_mode);
+//		if(map_mode == POS_MODE || map_mode == REC_MODE || map_mode == VIW_MODE)
+//		{
+//	        *lon = m_draw_coord.longitude;
+//	        *lat = m_draw_coord.latitude;
+//		}
+//		else if(map_mode == RET_MODE)
+//		{
+//			*lon = m_ret_coord.longitude;
+//	        *lat = m_ret_coord.latitude;
+//		}
+//		else if(map_mode == NAV_MODE)
+//		{
+//			*lon = m_nav_coord.longitude;
+//	        *lat = m_nav_coord.latitude;
+//		}
+//
+//		printk("rec_get_coord_the_trk_draw_idx = %d,lon = %f,lat = %f\n", trk_draw_idx, *lon, *lat);
+//		trk_draw_idx++;
+//		return true;
+//	}
+//	else
+//	{
+//		return false;
+//	}
+//}
+//
+///*********************************************************************
+// *
+// *  功能描述
+// *    判断当前应该显示哪个画布
+// *
+// **********************************************************************/
+//
+//int judge_buf_index()
+//{
+//	int canvas_index = 0;
+//	if (scale_count == 18 || scale_count == 15)
+//	{
+//		canvas_index = 0;
+//		gps_map_info.show_index = 0;
+//	}
+//	else if (scale_count == 17 || scale_count == 14)
+//	{
+//		canvas_index = 1;
+//		gps_map_info.show_index = 1;
+//	}
+//	else if (scale_count == 16 || scale_count == 13)
+//	{
+//		canvas_index = 2;
+//		gps_map_info.show_index = 2;
+//	}
+//	gps_map_info.show_scale = scale_count;
+//
+//	return canvas_index;
+//}
+//
+//
+//
+///*********************************************************************
+// *
+// *  功能描述
+// *    展示蓝色导航点
+// *
+// **********************************************************************/
+//
+//static void _canvas_evt_handler_1(lv_event_t *e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	 lv_obj_add_flag(data->btn[BTN_MAP_POINT], LV_OBJ_FLAG_HIDDEN);
+//	 printk("OOOOO_point_x = %d ,y = %d \n", point_x, point_y);
+//	 lv_obj_set_pos(data->btn[BTN_MAP_POINT], point_x, point_y);
+//	 lv_obj_clear_flag(data->btn[BTN_MAP_POINT], LV_OBJ_FLAG_HIDDEN);
+//	 lv_obj_move_foreground(data->btn[BTN_MAP_POINT]);
+//	 ui_view_paint2(MAP_VIEW, 0, NULL);
+//}
+//
+//
+///*********************************************************************
+//*
+//*  功能描述
+//*    展示\隐藏轨迹偏航提示
+//*
+//**********************************************************************/
+//
+//static void _canvas_evt_handler_2(lv_event_t* e)
+//{
+//	map_view_data_t *data = lv_event_get_user_data(e);
+//	printf("AAAAAA_out_track_flag = %d \n",out_track_flag);
+//
+//	if(out_track_flag > 0)
+//	{
+//		lv_obj_clear_flag(data->btn[BTN_REMIND_TRACK_ERROR], LV_OBJ_FLAG_HIDDEN);
+//	}
+//	else
+//	{
+//		lv_obj_add_flag(data->btn[BTN_REMIND_TRACK_ERROR], LV_OBJ_FLAG_HIDDEN);
+//	}
+//
+//	ui_view_paint2(MAP_VIEW, 0, NULL);
+//}
+//
+//
+///*********************************************************************
+// *
+// *  功能描述
+// *    打开轨迹预览
+// *
+// **********************************************************************/
+//
+//void prev_trail_event(char *trail_path)
+//{
+//	printf("KKKK_prev_trail_event \n");
+//	int click_error = 0;
+//	extern int8_t xml_lib_open_document_by_name(char *file_name);
+//	if (!xml_lib_open_document_by_name(trail_path))
+//	{
+//		printf("open_document_by_name_fail \n");
+//		click_error = 1;
+//	}
+//	else
+//	{
+//		click_error = 0;
+//	}
+//	// 如果选择失败，则不跳转，直到点击成功
+//	if (click_error == 0)
+//	{
+//		printf("Enter_succ! \n");
+//
+//		// 设置当前为导航模式显示轨迹
+//		extern void map_set_page_mode(uint8_t mode);
+//		map_set_page_mode(2);
+//
+//		// flag
+//		import_trk_flag = 1;
+//		temp_flag = 1;
+//		//		m_mode = NAV_MODE;
+//
+//		// 进入地貌模式
+//		void set_map_show_mode(int mode);
+//		set_map_show_mode(0);
+//
+//		// 跳转至地图界面
+//		extern int view_stack_push_view(uint16_t view_id, const void *presenter);
+//		view_stack_push_view(MAP_VIEW, NULL);
+//	}
+//
+//	// 预览模式的flag
+//	prev_show_flag = 1;
+//}
+//
+//
+///**********************
+// *   GLOBAL FUNCTIONS
+// **********************/
+//
+//static int _map_view_paint(view_data_t *data)
+//{
+//	map_view_data_t *canvas_data = data->user_data;
+//
+//	//************1.当前展示的是哪个画布*********************
+//
+//	count = judge_buf_index();
+//	gps_map_info.show_index = count;
+//	lv_obj_t *canvas = NULL;
+//	canvas = (lv_obj_t *)canvas_data->canvas[count];
+//	printk("MMMthe_count = %d \n", count);
+//
+//	// 设置到第3，还有一个指向图标不能被覆盖
+//	lv_obj_move_to_index(canvas, 3);
+//
+//	//	for(int i = 0;i<6;i++)
+//	//	{
+//	//		printk("DDD_map_info.array[%d] = %d \n",i,gps_map_info.scale_array_done[i]);
+//	//	}
+//	int ret = lv_obj_is_visible(canvas);
+//	// 如果当前不可见(正常情况下都应该可见），则再次强制将其设置可见
+//	printk("JJJ_ret = %d \n", ret);
+//	if (ret == 0)
+//	{
+//		lv_obj_clear_flag(canvas, LV_OBJ_FLAG_HIDDEN);
+//	}
+//
+//	// 如果不是放大与缩小，或者当前在模拟轨迹
+//	if (zoom_in_out != 0 && zoom_in_out != 99)
+//	{
+//		printf("PPPP \n");
+//		map_draw(scale_count);
+//	}
+//
+//	if (count != count_last)
+//	{
+//		complete_flag = 0;
+//	}
+//
+//	mem_dcache_clean(canvas_data->cbuf[count], CANVAS_WIDTH * CANVAS_HEIGHT * GFX_BYTES_PIXELS);
+//	mem_dcache_sync();
+//
+//#if 0
+//	//新建一个画布触摸回调（可拖动则暂时用不到
+//	 lv_obj_add_flag(canvas, LV_OBJ_FLAG_CLICKABLE);
+//    lv_obj_clear_flag(canvas, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_GESTURE_BUBBLE);
+//    lv_obj_add_event_cb(canvas, canvas_evt_handler, LV_EVENT_ALL, NULL);
+//	//如果当前不是地图模式，则无需触摸回调
+//	if(map_mode != POS_MODE)
+//	{
+//		lv_obj_remove_event_cb(canvas, canvas_evt_handler);
+//	}
+//#endif
+//
+///*************************************************************************************
+// *
+// *	 每次重绘都是触发的paint，故相关的流程也写在函数里面
+// *
+// *************************************************************************************/
+//#if 1
+//
+//	gps_flag = true;
+//	gps_fixed = false;
+//
+//
+//	printf("_map_view_paint \n");
+//
+//	//************2.地图刷新的准备动作*********************
+//
+//	if (map_status == IDLE_STATUS)
+//	{
+//		if (m_mode & NAV_MODE && gpx_parse == true)
+//		{
+//			gpx_parse = false;
+//			map_parse_gpx();
+//			map_status = PARSE_STATUS;
+//		}
+//		else
+//		{
+//
+//			if (redraw_flag)
+//			{
+//				redraw_flag = 0;
+//				printf("QQQQ \n");
+//				map_draw(scale_count);
+//				// map_status = MAP_STATUS;
+//			}
+//			map_status = MAP_STATUS;
+//		}
+//	}
+//
+//	// 如果属于大地图，则需重新绘制一次
+//	if ((MAP_BIG_FILE == 1) && big_map_redraw)
+//	{
+//		big_map_redraw = 0;
+//		map_draw(scale_count);
+//		map_status = MAP_STATUS;
+//	}
+//
+//	//************3.显示建筑物及等高线名称*********************
+//
+//	if (name_show_flag)
+//	{
+//		name_show_flag = 0;
+//		// 初始化字体样式
+//		lv_style_init(&style_font);
+////		lv_style_set_text_font(&style_font, &font28);
+//		lv_style_set_text_font(&style_font,&lv_font_myfont_16);
+//		lv_style_set_text_color(&style_font, lv_color_black());
+//
+//		lv_draw_rect_dsc_t rect_dsc;
+//	    lv_draw_rect_dsc_init(&rect_dsc);
+//	    rect_dsc.radius = 10;
+//	    rect_dsc.bg_opa = LV_OPA_50;
+//	    rect_dsc.border_width = 2;
+//	    rect_dsc.border_opa = LV_OPA_90;
+//	    rect_dsc.border_color = lv_color_black();
+//	    rect_dsc.shadow_width = 5;
+//
+//		lv_draw_label_dsc_t label_dsc;
+//		lv_draw_label_dsc_init(&label_dsc);
+////		label_dsc.font = &font28;
+//		label_dsc.font = &lv_font_myfont_16;
+//		label_dsc.ofs_x = 0;
+//		label_dsc.ofs_y = 0;
+//		label_dsc.color = lv_color_make(0x00, 0x00, 0x00);
+//		label_dsc.sel_color = lv_color_make(0x00, 0x00, 0x00);
+//		label_dsc.sel_bg_color = lv_color_make(0x00, 0x00, 0x00);
+//
+//		// 暂时每个画布最多显示5个建筑物名字
+//		for (int i = 0; i < 20; i++)
+//		{
+//			// 获取等高线
+//			char *name = gps_map_info.map_ratio[count].map_contour[i].contour_size;
+//			// 如果没有等高线，或者等高线太偏，则不予显示
+//			if (strlen(name) <= 0 || gps_map_info.map_ratio[count].map_building[i].building_coord.x > 600)
+//			{
+//				//				printf("u1u1u1u1 \n");
+//				continue;
+//			}
+//
+//			// 在画布上画字符
+//			lv_canvas_draw_rect(canvas, gps_map_info.map_ratio[count].map_contour[i].contour_coord.x-5, gps_map_info.map_ratio[count].map_contour[i].contour_coord.y-10, 60, 20, &rect_dsc);
+//			
+//			lv_canvas_draw_text(canvas, gps_map_info.map_ratio[count].map_contour[i].contour_coord.x, gps_map_info.map_ratio[count].map_contour[i].contour_coord.y - 10, 128, &label_dsc, name);
+//		}
+//
+//		for (int i = 0; i < 5; i++)
+//		{
+//			// 获取建筑物名
+//			char *name = gps_map_info.map_ratio[count].map_building[i].building_name;
+//			// 如果没有建筑物名，或者建筑物名太偏，则不予显示
+//			if (strlen(name) <= 0 || gps_map_info.map_ratio[count].map_building[i].building_coord.x > 600)
+//			{
+//				//				printf("w1w1w1w1 \n");
+//				continue;
+//			}
+//
+//			// 在画布上画字符
+//			lv_canvas_draw_rect(canvas, gps_map_info.map_ratio[count].map_building[i].building_coord.x-55, gps_map_info.map_ratio[count].map_building[i].building_coord.y-10, 128, 34, &rect_dsc);
+//			
+//			lv_canvas_draw_text(canvas, gps_map_info.map_ratio[count].map_building[i].building_coord.x - 50, gps_map_info.map_ratio[count].map_building[i].building_coord.y - 10, 128, &label_dsc, name);
+//		}
+//	}
+//
+//	//************4.根据当前地图状态触发相应的刷新任务*********************
+//
+//	printk("**the_map_status = %d m_mode = %d m_data_ready = 0x%02x \n", map_status, m_mode, map_data_ready());
+//
+//	if ((map_data_ready() & 0x01) && map_status == MAP_STATUS)
+//	{
+//		// log_info("%s-->%d:mode=%d\n", __FUNCTION__, __LINE__, m_mode);
+//		dash_trk = 0;
+//		switch ((m_mode & (~VIW_MODE)))
+//		{
+//		case NAV_MODE:
+//			//					printf("HUHUHUHHU \n");
+//
+//			// 重启任务
+//			k_thread_start(task_map_tid);
+//			map_draw_track(trk_get_coordinate, GFX_RGB(255, 192, 0), 5);
+//			map_status = TRK_STATUS;
+//			break;
+//		case REC_MODE:
+//			trk_draw_idx = 0;
+//			//					printf("VGVGVGVG \n");
+//			map_draw_track(rec_get_coord, GFX_RGB(18, 192, 108), 8);
+//			map_status = TRK_STATUS;
+//			break;
+//		case RET_MODE:
+//			trk_draw_idx = 0;
+//			map_draw_track(rec_get_coord, GFX_RGB(18, 192, 108), 8);
+//			map_status = TRK_STATUS;
+//			break;
+//		case POS_MODE:
+//		default:
+//			map_status = FLUSH_STATUS;
+//			break;
+//		}
+//	}
+//
+//	else if ((map_data_ready() & 0x04) && map_status == PARSE_STATUS)
+//	{
+//		if (m_mode & NAV_MODE)
+//		{
+//			double min_lat, min_lon, max_lat, max_lon;
+//			if (trk_get_border(&min_lon, &min_lat, &max_lon, &max_lat))
+//			{
+//				m_draw_coord.latitude = (min_lat + max_lat) / 2;
+//				m_draw_coord.longitude = (min_lon + max_lon) / 2;
+//				scale_count = mlp_calc_scale(min_lon, min_lat, max_lon, max_lat);
+//
+//				printk("OOO_the_scale_count = %d \n", scale_count);
+//				count = judge_buf_index();
+//				printf("DFDFDFDF \n");
+//				gps_map_info.map_ratio[count].m_coord_draw = m_draw_coord;
+//				printk("UUU_m_coord_draw[%d].lon = %f ,lat = %f \n", count, gps_map_info.map_ratio[count].m_coord_draw.longitude, gps_map_info.map_ratio[count].m_coord_draw.latitude);
+//			}
+//			map_draw(scale_count);
+//			map_status = MAP_STATUS;
+//			//				ui_view_paint2(MAP_VIEW, 0, NULL);
+//		}
+//		else
+//		{
+//			// do something
+//			map_status = TRK_STATUS;
+//		}
+//	}
+//
+//	else if ((map_data_ready() & 0x02) && map_status == TRK_STATUS)
+//	{
+//		dash_trk++;
+//		if ((m_mode & NAV_MODE) || (m_mode & RET_MODE))
+//		{
+//			gfx_point_t start, end, cur;
+//			gfx_color_t start_color, end_color;
+//			mlp_ratio_cal(m_draw_coord, scale_count); // 计算一下比例尺比例尺
+//			printk("YYY_gps_map_info.map_ratio[%d].m_coord_min_track_arry.lon = %f ,lat = %f \n", count, gps_map_info.map_ratio[count].m_coord_min_track_arry.longitude, gps_map_info.map_ratio[count].m_coord_min_track_arry.latitude);
+//			m_coord_min = gps_map_info.map_ratio[count].m_coord_min_track_arry;
+//
+//			printk("POJBUFCTRUCTYU_the_m_draw_coord.longitude = %f,m_draw_coord.latitude = %f \n", m_draw_coord.longitude, m_draw_coord.latitude);
+//
+//			if (m_mode == NAV_MODE)
+//			{
+//				printf("uoiuopup \n");
+//				m_cur_coord = m_draw_coord;
+//			}
+//			map_coord_get_pos(m_cur_coord, &cur);
+//			printk("LL_the_cur.x = %d,y = %d \n", cur.x, cur.y);
+//			cur_point_x = cur.x;
+//			cur_point_y = (m_rect.top + m_rect.height) - cur.y;
+//			map_trk_get_pos(&start, &end);
+//			if (revert_pos)
+//			{
+//				start_color = GFX_RGB(0, 255, 0);
+//				end_color = GFX_RGB(255, 0, 0);
+//			}
+//			else
+//			{
+//				start_color = GFX_RGB(255, 0, 0);
+//				end_color = GFX_RGB(0, 255, 0);
+//			}
+//			gfx_color_set(start_color);
+//			gfx_fill_circle(start.x, start.y, 6, gps_map_info.map_ratio[count].buff);
+//			gfx_color_set(end_color);
+//			gfx_fill_circle(end.x, end.y, 6, gps_map_info.map_ratio[count].buff);
+//			gfx_draw_dash_line(cur_point_x, cur_point_y, start.x, start.y, start_color, 4, 12, gps_map_info.map_ratio[count].buff);
+//			gfx_draw_dash_line(cur_point_x, cur_point_y, end.x, end.y, end_color, 4, 12, gps_map_info.map_ratio[count].buff);
+//			// 记录上一次三个点的坐标
+//			point1.x = cur_point_x;
+//			point1.y = cur_point_y;
+//			point2 = start;
+//			point3 = end;
+//			printk("BBB_the_point1.x = %d ,y = %d \n", point1.x, point1.y);
+//			printk("BBB_the_point2.x = %d ,y = %d \n", point2.x, point2.y);
+//			printk("BBB_the_point2.x = %d ,y = %d \n", point3.x, point3.y);
+//			ui_view_paint2(MAP_VIEW, 0, NULL);
+//		}
+//		printk("HHH_dash_trk = %d \n", dash_trk);
+//		if (dash_trk >= 2)
+//		{
+//			map_status = FLUSH_STATUS;
+//		}
+//		ui_view_paint2(MAP_VIEW, 0, NULL);
+//
+//		//************计算当前轨迹是否偏航***********************************************
+//		if(m_mode == NAV_MODE && gps_timer_cnt >= REDRAW_TIME)
+//		{
+//			int32_t lonx = (int32_t)(m_cur_coord.longitude * 100000);
+//			int32_t laty = (int32_t)(m_cur_coord.latitude * 100000);
+//			extern int navi_trackjudge(int32_t lonx, int32_t laty,int32_t trackpoints[],int track_points);
+//			printk("MMM_the_lonx = %d ,laty = %d \n", lonx,laty);
+//			out_track_flag = navi_trackjudge(lonx,laty,trackpoints,trackpoints_num);
+//			printk("VVV_the_out_track_flag = %d \n",out_track_flag);
+//
+//			//************用于弹出轨迹偏航提醒***********************************************
+//			static lv_style_t style_shadow;
+//			lv_style_init(&style_shadow);
+//			lv_style_set_shadow_width(&style_shadow, 1);
+//			lv_obj_add_style(canvas, &style_shadow, 0);
+//			lv_obj_add_event_cb(canvas, _canvas_evt_handler_2, LV_EVENT_STYLE_CHANGED, canvas_data);
+//			lv_obj_remove_style(canvas, &style_shadow, 0);
+//		}
+//	}
+//
+//	if (map_status == FLUSH_STATUS)
+//	{
+//
+//		gfx_point_t cur;
+//		//            gfx_color_t color;
+//		printk("NNNN_the_m_coord_min.lon = %f ,lat = %f \n", m_coord_min.longitude, m_coord_min.latitude);
+////		m_coord_min = gps_map_info.map_ratio[count].m_coord_min_track_arry;
+//		printk("*SOHDHIU_cur_coord.lat = %f , lon = %f \n", m_cur_coord.latitude, m_cur_coord.longitude);
+//		printk("www_gps_map_info.map_ratio[%d].m_coord_min_track_arry.lon = %f ,lat = %f \n", count, gps_map_info.map_ratio[count].m_coord_min_track_arry.longitude, gps_map_info.map_ratio[count].m_coord_min_track_arry.latitude);
+//		map_coord_get_pos(m_cur_coord, &cur);
+//		printk("JJJ_x = %d ,y = %d \n", cur.x, cur.y);
+//		//			data->distance = lv_label_create(lv_scr_act());
+//		//			lv_label_set_text_fmt(data->distance, "%.1fkm",total_dist);
+//		//			lv_obj_align(data->distance, LV_ALIGN_CENTER, 0, 180);
+//
+//		switch ((m_mode & (~VIW_MODE)))
+//		{
+//		case POS_MODE:
+//			break;
+//		case NAV_MODE:
+//			//						lv_label_set_text_fmt(data->distance, "%.1fkm",total_dist);
+//			//						lv_obj_clear_flag(data->distance, LV_OBJ_FLAG_HIDDEN);
+//			break;
+//		case REC_MODE:
+//			//						lv_label_set_text_fmt(data->distance, "%.1fkm",total_dist);
+//			//						lv_obj_clear_flag(data->distance, LV_OBJ_FLAG_HIDDEN);
+//			break;
+//		case RET_MODE:
+//			//						lv_label_set_text_fmt(data->distance, "%.1fkm",total_dist);
+//			//						lv_obj_clear_flag(data->distance, LV_OBJ_FLAG_HIDDEN);
+//			break;
+//		default:
+//			//						lv_label_set_text_fmt(data->distance, "%.1fkm",total_dist);
+//			//						lv_obj_add_flag(data->distance, LV_OBJ_FLAG_HIDDEN);
+//			break;
+//		}
+//
+//		// 假设定到位了
+//		gps_fixed = 1;
+//
+//		point_x = cur.x - 23;
+//		point_y = (m_rect.top + m_rect.height) - cur.y - 25;
+//
+//		//			point_x = point3.x-23;
+//		//			point_y = (m_rect.top + m_rect.height)-point3.y-25;
+//
+//		// 如果在300*300的显示范围外，则需要重新刷新该界面
+//		printk("DDD_point_x = %d ,point_y = %d \n", point_x, point_y);
+//		if(point_x <=100 || point_x >= 500 || point_y <= 100 || point_y >= 500)
+//		{
+//			printf("LLLLL \n");
+//			out_of_range = 1;
+//			record_no_draw_flag = 0;
+//			zoom_in_out = 0;
+//			map_status = IDLE_STATUS;
+//			redraw_flag = 1;
+//			ui_view_paint2(MAP_VIEW, 0, NULL);
+//			return 0;
+//		}
+//
+//		map_status = FINISH_STATUS;
+//		if (gps_fixed)
+//		{
+//			// 如果定位成功，则需展示成功的绿色图标
+//			// lv_obj_add_flag(data->btn[BTN_GPS_FAIL], LV_OBJ_FLAG_HIDDEN);
+//			// lv_obj_clear_flag(data->btn[BTN_GPS_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//		}
+//		else
+//		{
+//			// 如果定位失败，则需展示失败的红色图标
+//			// lv_obj_add_flag(data->btn[BTN_GPS_SUCCESS], LV_OBJ_FLAG_HIDDEN);
+//			// lv_obj_clear_flag(data->btn[BTN_GPS_FAIL], LV_OBJ_FLAG_HIDDEN);
+//		}
+//
+//		cur_show_flag = 1;
+//		count_last = count;
+//
+//		if (m_mode == NAV_MODE)
+//		{
+//			printf("ttttttt \n");
+//			record_no_draw_flag = 1;
+//			zoom_in_out = 99;
+//			nav_background = 0;
+//			map_draw(scale_count);
+//		}
+//
+//		// 刷新地图,显示当前点
+//		ui_view_paint2(MAP_VIEW, 0, NULL);
+//		coord_scale(canvas_data);
+//
+//		printf("SREY \n");
+//		// 将当前画布数据保存到全局变量img中
+//		canvas_data->last_img = simple_img_create(lv_scr_act());
+//		simple_img_set_src(canvas_data->last_img, canvas_data->cbuf[count]);
+//
+//		int xxx = lv_obj_get_index(canvas_data->last_img);
+//		int xxx1 = lv_obj_get_index(canvas);
+//		printk("BBBB_the_xxx = %d \n", xxx);
+//		printk("BBBB_the_xxx1 = %d \n", xxx1);
+//
+//		// 用于展示轨迹指针
+//		static lv_style_t style_shadow;
+//		lv_style_init(&style_shadow);
+//		lv_style_set_shadow_width(&style_shadow, 1);
+//		lv_obj_add_style(canvas, &style_shadow, 0);
+//		lv_obj_add_event_cb(canvas, _canvas_evt_handler_1, LV_EVENT_STYLE_CHANGED, canvas_data);
+//		lv_obj_remove_style(canvas, &style_shadow, 0);
+//
+//		// 设置到第4，还有一个指向图标不能被覆盖
+//		lv_obj_move_to_index(canvas_data->last_img, 4);
+//		lv_obj_move_to_index(canvas_data->btn[BTN_MAP_POINT], 5);
+//	}
+//	if (cur_show_flag)
+//	{
+//		cur_show_flag = 0;
+//		printf("UUUUsss \n");
+//		complete_flag = 1;
+//	}
+//
+//#endif
+//
+//	//*****************************************************************************
+//	return 0;
+//}
+//
+//int _map_view_handler(uint16_t view_id, uint8_t msg_id, void *msg_data)
+//{
+//	view_data_t *view_data = msg_data;
+//
+//	switch (msg_id)
+//	{
+//	case MSG_VIEW_PRELOAD:
+//		return _map_view_preload(view_data);
+//	case MSG_VIEW_LAYOUT:
+//		sys_wake_lock(FULL_WAKE_LOCK);
+//		return _map_view_layout(view_data);
+//	case MSG_VIEW_DELETE:
+//		sys_wake_unlock(FULL_WAKE_LOCK);
+//		return _map_view_delete(view_data);
+//	case MSG_VIEW_FOCUS:
+//		return _map_view_focus_changed(view_data, 1);
+//	case MSG_VIEW_DEFOCUS:
+//		return _map_view_focus_changed(view_data, 0);
+//	case MSG_VIEW_UPDATE:
+//		return _map_view_updated(view_data);
+//	case MSG_VIEW_PAINT:
+//		return _map_view_paint(view_data);
+//	default:
+//		return 0;
+//	}
+//	return 0;
+//}
+//
+//void map_ui_enter(void)
+//{
+//	view_stack_push_view(MAP_VIEW, NULL);
+//}
+//
+//VIEW_DEFINE(map_view, _map_view_handler, NULL,
+//			NULL, MAP_VIEW, NORMAL_ORDER, UI_VIEW_LVGL, DEF_UI_WIDTH, DEF_UI_HEIGHT);
+
+
+
+//把宏打开也能编译通过
+#if 0
+
+
+#include "mlpfile.h"
+#include "map_api.h"
+#include "map_view.h"
+#include "trk_api.h"
+#include "lvgl.h"
+#include "lv_event.h"
+
+
+
+
+extern void map_parse_gpx(void);
+extern void map_draw(int scale);
+extern void map_draw_track(mlp_get_coord_fun_t coord_callback, gfx_color_t color, uint16_t width);
+extern void map_trk_get_pos(gfx_point_t *start, gfx_point_t *end);
+extern uint8_t map_data_ready(void);
+
+
+
+//当前地图功能模式
+static page_mode_t m_mode = POS_MODE;
+static draw_status_t map_status;
+
+static uint16_t  trk_idx;
+
+uint8_t map_mode = NAV_MODE;
+static uint8_t m_data_ready = 0;
+static bool m_is_busy = false;
+
+static gfx_color_t g_color;
+static int16_t g_width;
+static mlp_get_coord_fun_t g_fun;
+static gfx_point_t g_start;
+static gfx_point_t g_end;
+int scale_count = 18;//13
+//一个时当前经纬度
+static utl_geo_coord_t m_cur_coord = {1.539800, 42.4950};
+//一个是地图中心经纬度
+extern utl_geo_coord_t m_draw_coord;
+
+#define NUM_CANVASES 4
+
+static bool gps_flag;
+//static char dist_buffer[32];
+
+int count = 0;
+
+int zoom_in_out = 0;
+int zoom_flag = 0;
+
+//只有在第一次，或者从导航、记录、返航模式切换出来时，才能为1
+int redraw_flag = 1;
+
+
+enum {
+    BMP_MAP_BG = 0,            //界面背景
+
+    NUM_MAP_BG_IMGS,
+};
+
+enum {
+    TXT_MAP_RECORD = 0,            //文本-记录轨迹
+    TXT_MAP_IMPORT,                //文本-导入轨迹
+
+    TXT_MAP_CURRENT,            //文本-当前
+    TXT_MAP_REMIND_TIPS,        //文本-达到缩放极限
+    TXT_MAP_END_RECORD,            //文本-结束记录
+    TXT_MAP_RETURN_TRAIL,        //文本-循迹返航
+    TXT_MAP_START_POINT,        //文本-起点
+    TXT_MAP_END_POINT,            //文本-终点
+
+    TXT_MAP_RECORDING,            //文本-记录中
+    TXT_MAP_RETURNING,            //文本-返航中
+    TXT_MAP_NAVIGATING,            //文本-导航中
+    TXT_MAP_CHANGE_POINT,        //文本-切换起点
+    TXT_MAP_SAVE_TRAIL_SUCCESS,    //文本-保存轨迹成功
+    TXT_MAP_SAVE_TRAIL_FAIL,    //文本-保存失败
+    TXT_MAP_20M,                //文本-20m
+    TXT_MAP_50M,                //文本-50m
+    TXT_MAP_100M,                //文本-100m
+    TXT_MAP_200M,                //文本-200m
+    TXT_MAP_500M,                //文本-500m
+    TXT_MAP_1KM,                //文本-1km
+    TXT_END_RETURN,                //文本-结束返航
+
+    NUM_TXTS,
+};
+
+enum {
+    BTN_BIGGER = 0,            //按钮-放大
+    BTN_SMALLER = 1,        //按钮-缩小
+    BTN_MAP_MENU,            //按钮-地图菜单
+    BTN_MENU_BACKGROUND,    //图片-选项背景
+    BTN_RECORD,                //按钮-记录轨迹
+    BTN_IMPORT,                //按钮-导入轨迹
+
+    BTN_START_POINT,        //图片-起点
+    BTN_END_POINT,            //图片-终点
+    BTN_GPS_FAIL,            //图片-GPS定位失败
+    BTN_GPS_SUCCESS,        //图片-GPS定位成功
+    BTN_CURRENT,            //图片-当前
+    BTN_REMIND_TIPS,        //图片-提醒背景
+    BTN_MAP_MENU_RECORD,    //按钮-记录菜单
+    BTN_END_RECOORD,        //按钮-结束记录
+    BTN_RETURN_TRAIL,        //按钮-循迹返航
+
+    BTN_MAP_MENU_NAVIGATIO, //按钮-导航菜单
+    BTN_CHANGE_POINT,        //按钮-切换起点
+    BTN_MAP_SIZE,            //图片-尺寸
+    BTN_MAP_GPS,            //按钮-GPS定位
+
+    BTN_MAP_MENU_RETURN,    //按钮-循迹菜单
+    BTN_MAP_END_RETURN,        //按钮-结束返航
+
+    NUM_MAP_BTN,            //图片总数
+};
+
+
+typedef struct map_view_data {
+    /* lvgl object */
+    lv_obj_t* distance;   //距离
+    lv_obj_t* time;
+    lv_obj_t* obj_sw_bg[NUM_MAP_BG_IMGS];
+    lv_obj_t* lbl[NUM_TXTS];
+    lv_obj_t* btn[NUM_MAP_BTN];
+
+    //uint8_t *cbuf;      //刷屏数据
+    //lv_obj_t *canvas;    //画布
+    uint8_t *cbuf[NUM_CANVASES];          //刷屏数组
+    lv_obj_t* canvas[NUM_CANVASES];      //画布数组
+    lv_obj_t *img[NUM_CANVASES];        //图片数组
+
+    // lvgl_res_string_t res_txt[NUM_TXTS];
+    lv_img_dsc_t img_dsc_btn[NUM_MAP_BTN];
+    lv_img_dsc_t img_dsc_bg[NUM_MAP_BG_IMGS];
+
+    // lvgl_res_scene_t res_scene;
+
+    lv_point_t pt_txt[NUM_TXTS];
+    lv_point_t pt_sw_btn[NUM_MAP_BTN];
+    lv_point_t pt_sw_bg[NUM_MAP_BTN];
+
+    /* lvgl resource */
+    lv_style_t small_txt_style[NUM_TXTS];
+    lv_style_t normal_txt_style[NUM_TXTS];
+//    lv_style_t style_txt[NUM_TXTS];
+
+    lv_font_t normal_font;
+    lv_font_t small_font;
+    lv_font_t font;
+} map_view_data_t;
+
+lv_obj_t *map_malloc_canvas;
+extern lv_color_t *map_malloc_buf;
+
+
+// redraw_flag变量 每次进入界面需要置1
+void _map_set_redraw_flag(void)
+{
+    redraw_flag = 1;
+}
+
+// static trk_pos_t *ptrk = NULL;
+// static bool rec_get_coord(double* lon, double* lat)
+// {
+//     if(ptrk == NULL || trk_rec_idx == 0) {
+//         return false;
+//     }
+//     if(trk_draw_idx < trk_rec_idx) {
+//         *lon = (double)ptrk[trk_draw_idx].lon / 1000000;
+//         *lat = (double)ptrk[trk_draw_idx].lat / 1000000;
+//         //log_info("%d,%f,%f\n", trk_draw_idx, *lon, *lat);
+//         trk_draw_idx++;
+//         return true;
+//     } else if(trk_draw_idx == trk_rec_idx) {
+//         *lon = m_draw_coord.longitude;
+//         *lat = m_draw_coord.latitude;
+//         printf("rec_get_coord_the_trk_draw_idx = %d,lon = %f,lat = %f\n", trk_draw_idx, *lon, *lat);
+//         trk_draw_idx++;
+//         return true;
+//     } else {
+//         return false;
+//     }
+// }
+
+//************** gps是否已经打开 ********************************************
+static bool gps_flag;
+
+//************** gps是否定位成功 ********************************************
+static bool gps_fixed = false;
+
+//************** 定位成功后刷新时间 *****************************************
+uint32_t gps_timer_cnt = 0;
+
+//************** 距离 *******************************************************
+static double total_dist = 0;
+
+//************** 轨迹文件是否解析 *******************************************
+static bool gpx_parse = false;
+
+************** 自定义可以解析的轨迹数 *************************************
+#define MAX_TRK_NUM 100
+
+************** 用于保存记录轨迹的变量 *************************************
+trk_pos_t *ptrk = NULL;
+
+************** 刷新一次，记录一次轨迹 *************************************
+static uint16_t trk_idx;
+
+************** 记录保存的总轨迹数 *****************************************
+uint16_t trk_rec_idx;
+
+//************** 正在读取绘制第几条轨迹 *************************************
+uint16_t trk_draw_idx;
+
+//************** 轨迹返航的当前轨迹索引 *************************************
+uint16_t num_of_tra = 0;
+
+//************** 切换起点终点(true -> 起绿终红 false-> 起红终绿) ***********************************************
+static bool revert_pos = true;
+
+//************** 轨迹返航时的错误颜色：红色 *********************************
+gfx_color_t error_color = GFX_RGB(255, 0, 0);
+
+// gps定到位的flag      1->定到位  	  0->未定到位
+//************** 在这里只是暂时用于模拟定位情况下创建GPX轨迹文件 *************
+int gps_position_flag = 1;
+
+
+
+//模拟记录轨迹时的GPS定位得到的坐标经纬度
+utl_geo_coord_t trk_myself[] = {
+		{1.53982115865814,42.495019111980052}, //中心点
+		{1.53973115865814,42.495119111980052}, //1
+		{1.53962115865814,42.495229111980052}, //2
+		{1.53952115865814,42.495119111980052}, //3
+		{1.53947115865814,42.495019111980052}, //4
+		{1.53937115865814,42.495019111980052}, //5
+		{1.53932115865814,42.495119111980052}, //6
+		{1.53937115865814,42.495219111980052}, //7
+		{1.53947115865814,42.495219111980052}, //2
+		{1.53952115865814,42.495119111980052}, //3
+		{1.53947115865814,42.495019111980052}, //4
+		{1.53937115865814,42.495019111980052}, //5
+		{1.53932115865814,42.495119111980052}, //6
+		{1.53937115865814,42.495219111980052}, //7
+		{1.53947115865814,42.495219111980052}, //2
+		{1.53952115865814,42.495119111980052}, //3
+		{1.53947115865814,42.495019111980052}, //4
+		{1.53937115865814,42.495019111980052}, //5
+		{1.53932115865814,42.495119111980052}, //6
+		{1.53937115865814,42.495219111980052}, //7
+
+};
+
+//模拟循迹返航的GPS定位得到的坐标经纬度
+utl_geo_coord_t trk_myself_return[] = {
+		{1.53942115865814,42.495019111980052},
+		{1.53952115865814,42.495019111980052}, //1
+		{1.53952115865814,42.495119111980052}, //2
+		{1.53947115865814,42.495119111980052}, //3
+		{1.53942115865814,42.495119111980052}, //4
+		{1.53937115865814,42.495119111980052}, //5
+		{1.53932115865814,42.495119111980052}, //6
+		{1.53942115865814,42.495019111980052},
+		{1.53952115865814,42.495019111980052}, //1
+		{1.53952115865814,42.495119111980052}, //2
+		{1.53947115865814,42.495119111980052}, //3
+		{1.54042115865814,42.495119111980052}, //4
+		{1.54037115865814,42.495119111980052}, //5
+		{1.54032115865814,42.495119111980052}, //6
+		{1.54042115865814,42.495019111980052},
+		{1.54052115865814,42.495019111980052}, //1
+		{1.54052115865814,42.495119111980052}, //2
+		{1.54047115865814,42.495119111980052}, //3
+		{1.54042115865814,42.495119111980052}, //4
+		{1.54037115865814,42.495119111980052}, //5
+		{1.54032115865814,42.495119111980052}, //6
+		{1.54042115865814,42.495019111980052},
+		{1.54052115865814,42.495019111980052}, //1
+		{1.54052115865814,42.495119111980052}, //2
+		{1.54047115865814,42.495119111980052}, //3
+		{1.54042115865814,42.495119111980052}, //4
+		{1.54037115865814,42.495119111980052}, //5
+		{1.54032115865814,42.495119111980052}, //6
+};
+
+//模拟导入轨迹后导航的GPS定位得到的坐标经纬度
+utl_geo_coord_t trk_myself_navigation[] = {
+		{1.53922100000000,42.49511900000000}, //0
+		{1.53932100000000,42.49521900000000}, //1
+		{1.53942100000000,42.49531900000000}, //2
+		{1.53952100000000,42.49541900000000}, //3
+		{1.53962100000000,42.49551900000000}, //4
+		{1.53972100000000,42.49561900000000}, //5
+		{1.53982100000000,42.49571900000000}, //6
+		{1.53992100000000,42.49581900000000}, //7
+};
+
+//************** 地图刷新周期 ************************************************
+#define REDRAW_TIME 15
+
+//返航轨迹记录
+utl_geo_coord_t m_ret_coord = {0};
+
+//导航轨迹记录
+utl_geo_coord_t m_nav_coord = {0};
+
+
+#if 1
+/***************************************************
+ *
+ *        定时器每1s触发一次
+ *
+ * *************************************************/
+void on_gps_timer(void)
+{
+	printf("**the_gps_timer_cnt = %d , gps_position_flag = %d \n",gps_timer_cnt,gps_position_flag);
+
+	//如果定到位了
+    if (gps_position_flag)
+    {
+          gfx_point_t pos;
+          bool redraw = false;
+
+		//将获取到的现在的经纬度保存到m_cur_coord(这里需要自己写，demo只是模拟的)
+        gps_timer_cnt++;
+        gps_fixed = true;
+
+		//-------------------------------------------------
+
+		//用于模拟记录轨迹与循迹返航时，当前位置的移动
+		#if 1
+		if(!(m_mode & VIW_MODE)) {
+			//如果是记录模式
+			if(m_mode & REC_MODE)
+			{
+				printf("REC_MODE_the_trk_idx = %d \n",trk_idx);
+				m_draw_coord = trk_myself[trk_idx];
+				m_cur_coord = trk_myself[trk_idx];
+				printf("REC_MODEm_cur_coord_location: %.06f,%.06f\n", m_cur_coord.latitude, m_cur_coord.longitude);
+			}
+			//如果是返航模式
+			else if(m_mode & RET_MODE)
+			{
+				printf("RET_MODE_the_trk_idx = %d \n",trk_idx);
+				m_draw_coord = trk_myself_return[trk_idx];
+				m_cur_coord = trk_myself_return[trk_idx];
+				m_ret_coord = trk_myself_return[trk_idx];
+				printf("RET_MODE_the_m_draw_coord.longitude = %.06f,m_draw_coord.latitude = %.06f \n",m_draw_coord.longitude,m_draw_coord.latitude);
+			}
+			//如果是导航模式
+			else if((m_mode & NAV_MODE) &&  gps_timer_cnt >= REDRAW_TIME)
+			{
+				printf("NAV_MODE = %d \n",trk_idx);
+				m_draw_coord = trk_myself_navigation[trk_idx];
+				m_cur_coord = trk_myself_navigation[trk_idx];
+				m_nav_coord = trk_myself_navigation[trk_idx];
+				printf("NAV_MODE_the_m_draw_coord.longitude = %.06f,m_draw_coord.latitude = %.06f \n",m_draw_coord.longitude,m_draw_coord.latitude);
+
+			}
+		}
+		#endif
+
+		printf("M_cur_coord location: %.06f,%.06f\n", m_cur_coord.latitude, m_cur_coord.longitude);
+
+        switch((m_mode & (~VIW_MODE))) {
+            case POS_MODE:
+                break;
+
+		    /*************************************************************
+		    *				        导航模式
+		    *************************************************************/
+            case NAV_MODE:
+				map_mode = NAV_MODE;
+                //  15 seconds
+                //每15s记录一次轨迹
+                if((gps_timer_cnt % REDRAW_TIME) == 0) {
+                    //如果小于可记录的最大轨迹数
+					if(trk_idx < MAX_TRK_NUM) {
+                        //将当前的GPS数据赋值给轨迹数组ptrk,每记录一次，trk_idx加1
+						ptrk[trk_idx].lat = (int32_t)(trk_myself_navigation[trk_idx].latitude * 1000000);
+	                    ptrk[trk_idx].lon = (int32_t)(trk_myself_navigation[trk_idx].longitude * 1000000);
+				 		if(trk_idx >= 1) {
+	                    utl_geo_coord_t pos1;
+	                    pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+	                    pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+//	                    total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+//						lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+//						lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+	                    }
+	                    trk_idx++;
+
+                }
+
+
+                }
+                break;
+
+			/*************************************************************
+		    *				        记录模式
+		    *************************************************************/
+            case REC_MODE:
+                //  15 seconds
+				map_mode = REC_MODE;
+                //每15s记录一次轨迹
+                if((gps_timer_cnt % REDRAW_TIME) == 0) {
+                //如果小于可记录的最大轨迹数
+				 if(trk_idx < MAX_TRK_NUM) {
+                        //将当前的GPS数据赋值给轨迹数组ptrk,每记录一次，trk_idx加1
+                        ptrk[trk_idx].lat = (int32_t)(trk_myself[trk_idx].latitude * 1000000);
+                        ptrk[trk_idx].lon = (int32_t)(trk_myself[trk_idx].longitude * 1000000);
+				 		if(trk_idx >= 1) {
+                            utl_geo_coord_t pos1;
+                            pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+                            pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+//                            total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+//                            lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+//							lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+//                            ui_text_set_text_by_id(MAP_TXT_DIST, (const char *)dist_buffer, strlen(dist_buffer), FONT_DEFAULT);
+                        }
+                        trk_idx++;
+                        //trk_rec_idx是后面画轨迹时需要用到的变量，表示一共记录了多少条轨迹
+                        trk_rec_idx = trk_idx;
+                        //num_of_tra是巡迹返航时需要用到的变量，表示一共记录了多少条轨迹，大于num_of_tra的轨迹，显示为红色
+						num_of_tra = trk_rec_idx;
+						printf("SSS_trk_rec_idx = %d ,trk_idx = %d \n",trk_rec_idx,trk_idx);
+
+                    }
+
+                }
+                break;
+
+			/*************************************************************
+		    *				        返航模式（记录轨迹模式后，才有返航模式）
+		    *************************************************************/
+            case RET_MODE:
+                //  15 seconds
+                map_mode = RET_MODE;;
+                //每15s记录一次轨迹
+                if((gps_timer_cnt % REDRAW_TIME) == 0) {
+                //如果小于可记录的最大轨迹数
+				if(trk_idx < MAX_TRK_NUM) {
+                    //将当前的GPS数据赋值给轨迹数组ptrk,每记录一次，trk_idx加1
+					ptrk[trk_idx].lat = (int32_t)(trk_myself_return[trk_idx].latitude * 1000000);
+                    ptrk[trk_idx].lon = (int32_t)(trk_myself_return[trk_idx].longitude * 1000000);
+                    if(trk_idx >= 1) {
+                    utl_geo_coord_t pos1;
+                    pos1.latitude = (double)ptrk[trk_idx - 1].lat / 1000000;
+                    pos1.longitude = (double)ptrk[trk_idx - 1].lon / 1000000;
+//                    total_dist += utl_geo_get_calc_distance(pos1, m_cur_coord);
+//                    lv_label_set_text_fmt(map_data->distance, "%.1fkm",total_dist);
+//					lv_obj_clear_flag(map_data->distance, LV_OBJ_FLAG_HIDDEN);
+                    }
+                    trk_idx++;
+                }
+
+            }
+                break;
+            default:
+                break;
+        }
+		printf("KKKK_the_map_status = %d \n",map_status);
+        //当前地图状态为初始状态或绘制完成状态
+		if(map_status == IDLE_STATUS || map_status == FINISH_STATUS)
+        {
+            //根据m_draw_coord得到当前GPS点在地图上的xy位置
+            map_coord_get_pos(m_draw_coord, &pos);
+			printf("KKKK11_the_pos.x = %d ,y = %d \n",pos.x,pos.y);
+            //只有当当前的位置相对于中心点有偏移（如果没有偏移则说明轨迹没动，则无需记录），并且到了记录轨迹的周期
+			if(((abs(pos.x - GFX_HGHT/2) > 3) || (abs(pos.y - GFX_WDTH/2) >3 )) && ((gps_timer_cnt % REDRAW_TIME) == 1) && (gps_timer_cnt >= REDRAW_TIME)) {
+                //设置刷新flag
+                redraw = true;
+//				record_no_draw_flag = 0;
+//				zoom_in_out = record_no_draw_flag == 1 ? 99 : 0;
+			}
+
+			if(redraw)
+			{
+	            map_status = IDLE_STATUS;
+				redraw_flag = 1;
+                // 刷新canvas
+                lv_obj_invalidate(map_malloc_canvas);
+            }
+        }
+    }
+    else
+    {
+        gps_fixed = false;
+
+    }
+}
+
+#endif
+
+
+
+/*******************************************
+ * @brief 结束记录按钮
+ *******************************************/
+void over_record(void)
+{
+
+    ptrk[trk_idx].lat = (int32_t)(trk_myself[trk_idx].latitude * 1000000);
+    ptrk[trk_idx].lon = (int32_t)(trk_myself[trk_idx].longitude * 1000000);
+    trk_idx++;
+    trk_rec_idx = trk_idx;
+    num_of_tra = trk_rec_idx;
+
+    // 创建GPX轨迹文件（轨迹文件名字自定义）
+    char *filename = "/sd0/MAP/track/Over.GPX";
+
+
+    printf("*the_trk_idx = %d \n", trk_idx);
+    //函数trk_write用于创建一个GPX文件，将记录轨迹的数组ptrk保存到该文件中，若非0，则代表保存成功，可以加一个【保存成功】的小提示，为0，则加一个【保存失败】的小提示
+    //注意！！如果trk_idx小于2，则保存失败，因为一条线段至少需要2个点
+    if (trk_write(filename, ptrk, trk_idx))
+    {
+
+       //实现【保存成功】Tips
+       printf("Succ \n");
+    }
+    else
+    {
+        //实现【保存失败】Tips
+        printf("Error \n");
+    }
+
+    trk_rec_idx = 0; // 轨迹数清零，防止第二次记录时弹出异常轨迹
+    trk_idx = 0;
+
+    // 线程记录轨迹按钮创建的定时器可以停止了
+    //thread_timer_stop(&test_timer);
+
+    //关闭创建的文件
+    trk_close();
+
+
+
+	//地图重刷新时重置变量
+	redraw_flag = 1;
+	map_status = IDLE_STATUS;
+	m_mode = POS_MODE;
+
+    //刷新画布
+	lv_obj_invalidate(map_malloc_canvas);
+
+
+}
+
+
+
+lv_point_t m_down_pos;
+// 防止多次触发地图绘图，故当且仅当两个flag都为1时，才会触发刷新，这几个flag曹工看看是否需要保留，他们能保证每次滑动只会刷新一次，避免误触？
+int touch_pressed = 0;
+int diff_flag = 0;
+
+//当前地图是否绘制完成
+extern bool map_draw_is_busy(void);
+
+/*******************************************
+ * @brief 拖动触摸回调
+ *
+ * 其实就是获取按下屏幕与离开屏幕的位差
+ *******************************************/
+//这个曹工需要自己改下，流程大概就像下面的这样，应该比较清楚
+void canvas_evt_handler(lv_obj_t *obj, lv_event_t event)
+{
+	lv_point_t   m_up_pos;
+
+#if 0
+	if (event == LV_EVENT_PRESSED/*  && touch_pressed == 0 */)
+	{
+		lv_indev_t* indev = lv_indev_get_act(); //获取输入设备
+		if (indev == NULL)  return;
+        //  获取按下时对于屏幕的xy坐标
+		lv_indev_get_point(indev, &m_down_pos);
+		// touch_pressed = 1;
+	}
+	else if (event == LV_EVENT_PRESSING)
+	{
+		lv_indev_t* indev = lv_indev_get_act(); //获取输入设备
+		if (indev == NULL)  return;
+        //  获取抬起时对于屏幕的xy坐标
+		lv_indev_get_point(indev, &m_up_pos);
+
+        //在XY轴上的位移
+		int ret1 = abs(m_up_pos.x - m_down_pos.x);
+		int ret2 = abs(m_up_pos.y - m_down_pos.y);
+		printf("FF_the_ret1 = %d ,ret2 = %d \n",ret1,ret2);
+        //只有位移大于一个设定值，才让他更新地图位置
+		if(abs(m_up_pos.x - m_down_pos.x) > 30 || abs(m_up_pos.y - m_down_pos.y) > 30)
+		{
+			diff_flag = 1;
+		}
+
+        //只有当按下flag|抬起flag|地图展示完成|需要更新位置flag都满足，才会更新地图位置
+		if(!map_draw_is_busy() && diff_flag)
+		{
+			diff_flag = 0;
+            //调用mlp_move_rect函数，传入XY轴方向上的位移，以及当前地图的中心点，计算出更新后的地图的中心点
+			mlp_move_rect(m_up_pos.x - m_down_pos.x, m_up_pos.y - m_down_pos.y, &m_draw_coord);
+
+			//只是针对于地图文件而言的
+			map_draw(scale_count);
+
+			map_status = MAP_STATUS;
+
+            rt_memcpy(&m_down_pos, &m_up_pos, sizeof(lv_point_t));
+		}
+	}
+    else if (event == LV_EVENT_SHORT_CLICKED)
+    {
+        lv_event_send(lv_obj_get_parent(obj), event, NULL);
+    }
+#endif
+
+}
+
+/*******************************************
+ * @brief 回到当前定位按钮
+ *******************************************/
+void return_cur_coord(void)
+{
+    //将当前点赋值给地图中心点，即即将要绘制的地图中心点就是当前点
+    m_draw_coord = m_cur_coord;
+    //设置地图状态，需要在刷新的时候，能够触发line：648的map_draw重新绘制
+    map_status = IDLE_STATUS;
+    redraw_flag = 1;
+
+    // 刷新canvas
+    lv_obj_invalidate(map_malloc_canvas);
+}
+
+//************* 解析出来的轨迹点数(在库里面，要保留) **************************
+extern int trk_num;
+
+//************* 保存解析出来的轨迹 **************************
+int32_t* trk_point_array = NULL;
+
+
+// 测试用当前角度
+uint16_t cur_show_angle = 0;
+/*************************************************************************************
+ *
+ *     每次重绘都是触发的paint，故相关的流程也写在函数里面
+ *
+ *************************************************************************************/
+int _map_view_paint(void)
+{
+#if 1
+    gps_flag = true;
+    gps_fixed = false;
+
+    // //保持屏幕常亮，避免进入低功耗
+    // sys_wake_lock(FULL_WAKE_LOCK);
+
+    printf("_map_view_paint \n");
+
+
+    //当前点一般就是地图绘制的中心点
+    //m_cur_coord = m_draw_coord;
+    printf("Paint:rk_m_draw_coord.lon = %0.6f,lat = %.06f \n",m_draw_coord.longitude,m_draw_coord.latitude);
+    printf("Paint:rk_m_cur_coord.lon = %0.6f,lat = %.06f \n",m_cur_coord.longitude,m_cur_coord.latitude);
+
+    if(map_status == IDLE_STATUS)
+    {
+        //如果当前是导航模式，并定到位了，则先发送【轨迹文件解析消息】
+        if(m_mode & NAV_MODE && gpx_parse == true) {
+            gpx_parse = false;
+            printf("**TTTTTT \n");
+            //发送轨迹文件解析消息
+            map_parse_gpx();
+            //map_status -> 是后面逻辑控制的一个较为重要的变量，可以重点关注下
+            map_status = PARSE_STATUS;
+        }
+        else{
+
+            printf("**SSSSSSS \n");
+            //如果是首次进入界面，则先发送【地图绘制消息】
+            if(redraw_flag)
+            {
+                printf("*SOIHDOSI \n");
+                redraw_flag = 0;
+                //发送地图绘制消息
+                map_draw(scale_count);
+                //map_status = MAP_STATUS;
+            }
+            map_status = MAP_STATUS;
+        }
+    }
+
+    //后续加了其他的功能，可以看这个打印，这几个变量都挺重要的
+    printf("**the_map_status = %d m_mode = %d m_data_ready = 0x%x \n",map_status,m_mode,map_data_ready());
+
+    //当ready & 0x01 ，且当前地图状态为'地图'，则代表地图已经绘制结束了，此时可以进入其他的判断
+    if ((map_data_ready() & 0x01) && map_status == MAP_STATUS)
+    {
+        printf("**GYSGYDGISGDIU \n");
+        // log_info("%s-->%d:mode=%d\n", __FUNCTION__, __LINE__, m_mode);
+        //此时判断地图功能模式，如果是导肮|记录|返航模式中的任意一种，则调用map_draw_track，来发送【绘制轨迹消息】，第一个参数就是读取轨迹时会回调的读取轨迹的函数
+        switch ((m_mode & (~VIW_MODE)))
+        {
+        case NAV_MODE:
+            map_draw_track(trk_get_coordinate, GFX_RGB(255, 192, 0), 5);
+            map_status = TRK_STATUS;
+            break;
+        case REC_MODE:
+            trk_draw_idx = 0;
+            map_draw_track(rec_get_coord, GFX_RGB(18, 192, 108), 8);
+            map_status = TRK_STATUS;
+            break;
+        case RET_MODE:
+            trk_draw_idx = 0;
+            map_draw_track(rec_get_coord, GFX_RGB(18, 192, 108), 8);
+            map_status = TRK_STATUS;
+            break;
+        case POS_MODE:
+        default:
+            map_status = FLUSH_STATUS;
+            break;
+        }
+    }
+    //如果当前地图处于解析状态
+    else if ((map_data_ready() & 0x04) && map_status == PARSE_STATUS)
+    {
+        //当前地图的功能模式为导航模式
+        if (m_mode & NAV_MODE)
+        {
+            double min_lat, min_lon, max_lat, max_lon;
+            //trk_get_border用于获取到已经从GPX轨迹文件中读取到的所有轨迹点的最大最小值
+            if (trk_get_border(&min_lon, &min_lat, &max_lon, &max_lat))
+            {
+                //取中心点，作为要绘制的地图的中心点
+                m_draw_coord.latitude = (min_lat + max_lat) / 2;
+                m_draw_coord.longitude = (min_lon + max_lon) / 2;
+                //通过mlp_calc_scale函数，计算出GPX轨迹文件的轨迹，它的比例尺
+                scale_count = mlp_calc_scale(min_lon, min_lat, max_lon, max_lat,GFX_WDTH);
+                //打印出需要根据解析出来的轨迹，重新绘制地图的中心点与比例尺
+                printf("Trk_m_draw_coord.lon = %0.6f,lat = %.06f \n",m_draw_coord.longitude,m_draw_coord.latitude);
+                printf("Trk_scale_count \n",scale_count);
+            }
+            //将比例尺传入map_draw，重新发送【地图绘制消息】
+            map_draw(scale_count);
+            map_status = MAP_STATUS;
+        }
+        else
+        {
+            // do something
+            map_status = TRK_STATUS;
+        }
+    }
+    //ready & 0x02 ，且当前地图状态为轨迹，则代表轨迹已经绘制完成
+    else if ((map_data_ready() & 0x02) && map_status == TRK_STATUS)
+    {
+        //如果时导航|返航模式
+        if ((m_mode & NAV_MODE) || (m_mode & RET_MODE))
+        {
+            gfx_point_t start, end, cur,cur_pos;
+            gfx_color_t start_color, end_color;
+            //通过当前经纬度m_cur_coord，获取到当前点在屏幕上的位置xy
+            map_coord_get_pos(m_cur_coord, &cur);
+            cur_pos.x = cur.x;
+            cur_pos.y = GFX_HGHT - cur.y;
+            //通过函数map_trk_get_pos，获取之前绘制轨迹时的得到的轨迹的起点与终点
+            map_trk_get_pos(&start, &end);
+            //这里是和切换起点终点相关，主要是设置两个点的圆圈颜色
+            if (revert_pos)
+            {
+                start_color = GFX_RGB(0, 255, 0);
+                end_color = GFX_RGB(255, 0, 0);
+            }
+            else    //现在走的是下面这个
+            {
+                start_color = GFX_RGB(255, 0, 0);
+                end_color = GFX_RGB(0, 255, 0);
+            }
+
+            gfx_color_set(start_color);
+            //画起点的小圆圈
+            gfx_fill_circle(start.x, start.y, 6);
+            gfx_color_set(end_color);
+            //画终点的小圆圈
+            gfx_fill_circle(end.x, end.y, 6);
+            //画出起点到当前点的虚线，绿色
+            gfx_draw_dash_line(cur_pos.x, cur_pos.y, start.x, start.y, start_color, 4, 12);
+            //画出终点到当前点的虚线，红色
+            gfx_draw_dash_line(cur_pos.x, cur_pos.y, end.x, end.y, end_color, 4, 12);
+        }
+
+        map_status = FLUSH_STATUS;
+
+        // 刷新canvas
+        lv_obj_invalidate(map_malloc_canvas);
+    }
+    if (map_status == FLUSH_STATUS)
+    {
+
+        gfx_point_t cur;
+        gfx_color_t color;
+        printf("*SOHDHIU_cur_coord.lat =  %0.6f , lon =  %0.6f \n", m_cur_coord.latitude, m_cur_coord.longitude);
+        //通过当前经纬度m_cur_coord，获取到当前点在屏幕上的位置xy
+        //函数内部有一个m_coord_min，即地图的最小经纬度范围，用于取其和m_cur_coord，经过计算得到当前点的xy位置
+        //所以如果m_coord_min.lon与lat不是当前的地图的经纬度范围（为什么可能会不是呢？因为map_draw中mlp_ratio_cal会重新计算m_coord_min，
+        //如果已经重新计算了，而UI刷新这里用的是重新计算过的m_coord_min，则会导致计算不正确，当前点位置有问题)
+        map_coord_get_pos(m_cur_coord, &cur);
+
+        // 假设定到位了
+        gps_fixed = 1;
+        //定到位了，则当前位置的小圆圈显示为白色
+        if (gps_fixed)
+        {
+            color = GFX_RGB(255, 255, 255);
+        }
+        else//否则为红色
+        {
+            color = GFX_RGB(255, 0, 0);
+        }
+        gfx_color_set(color);
+        //计算当前点的y坐标
+        int32_t y_pos = GFX_HGHT - cur.y;
+        //画出当前点
+        gfx_fill_circle(cur.x, y_pos, 6);
+
+        map_status = FINISH_STATUS;
+
+        //********************* 旋转角度处理部分 ***********************
+        if (0 != trk_num)
+        {
+            if(trk_point_array == NULL)
+            {
+                //printf("FRTYFVIOCYTF \n");
+                trk_point_array = trk_get_trk_array(trk_num);
+            }
+            for(int i = 0; i < trk_num * 2 ; i++)
+            {
+                printf("BB_the_trk_pointarray[%d] = %d \n",i,trk_point_array[i]);
+            }
+            double angle = map_nav_angle(trk_point_array,m_cur_coord);
+            cur_show_angle = (90 - angle) * 10;
+            printf("NNN_the_angle = %.02f \n",angle);
+        }
+
+        //********************* OVER ***********************
+
+
+        // 刷新canvas
+        lv_obj_invalidate(map_malloc_canvas);
+    }
+
+#endif
+    return 0;
+}
+//*****************************************************************************
+
+static bool record_finished = false;
+//轨迹数可以自定义
+#define MAX_TRK_NUM     100
+
+void map_set_page_mode(uint8_t mode)
+{
+    m_mode = mode;
+    gps_timer_cnt = 0;
+    total_dist = 0;
+    record_finished = false;
+    if(m_mode & NAV_MODE || m_mode & REC_MODE) {
+        if(mode == NAV_MODE) {
+            gpx_parse = true;
+        }
+        if(ptrk == NULL) {
+            ptrk = (trk_pos_t *)rt_malloc(sizeof(trk_pos_t) * MAX_TRK_NUM);
+            if(ptrk == NULL) {
+                printf("zalloc track buffer failed!\r\n");
+            }
+        }
+        trk_idx = 0;
+//        get_sys_time(&start_time);
+    }
+    // 切换模式默认设置正确起点，终点
+    revert_pos = false;
+}
+
+void map_test_open_track_file(void)
+{
+    //要打开的GPX文件路径
+    char trk_path[40] = "/sd0/MAP/track/22222222.GPX";
+
+    //打开对应的GPX文件
+    extern int8_t xml_lib_open_document_by_name(char* file_name);
+    if (!xml_lib_open_document_by_name(trk_path)) {
+        printf("open_document_by_name_fail \n");
+        return;
+    }
+    printf("open_document_by_name_seccess \n");
+
+    map_status = IDLE_STATUS;
+    redraw_flag = 1;
+    //设置当前的地图模式
+    map_set_page_mode(2);
+}
+
+// /***************************************************
+// *
+// *	功能描述：返回倾斜角度
+// *
+// *		coord_1：上一个经纬度
+// *		coord_2：当前经纬度
+// *
+// ***************************************************/
+// double slope_to_angle(utl_geo_coord_t coord_1,utl_geo_coord_t coord_2) {
+
+// 	//定义2个坐标
+// 	gfx_point_t pos_1 = {0};
+// 	gfx_point_t pos_2 = {0};
+
+// 	//通过经纬度获取到当前位置
+// 	map_coord_get_pos(coord_1, &pos_1);
+// 	map_coord_get_pos(coord_2, &pos_2);
+
+// 	printf("Pos1:x = %d ,y = %d \n",pos_1.x,pos_1.y);
+// 	printf("Pos2:x = %d ,y = %d \n",pos_2.x,pos_2.y);
+
+// 	// 计算斜率
+//     double slope = (double)(pos_2.y - pos_1.y) / (double)(pos_2.x - pos_1.x);
+// 	printf("Slope:x = %.02f \n",slope);
+
+// 	//计算倾斜角度
+//     double angle = atan(slope) * (180.0 / M_PI);
+// 	printf("Angle:x = %.02f \n",angle);
+
+//     return angle;
+// }
+
+#endif
+

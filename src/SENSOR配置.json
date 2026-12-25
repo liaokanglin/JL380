@@ -1,0 +1,3130 @@
+{
+ "fields": [
+  {
+   "__config__": {
+    "layout": "rowFormItem",
+    "tag": "group",
+    "tagIcon": "row",
+    "componentName": "VIDEO0配置",
+    "enableUuid": "TCFG_VIDEO0_ENABLE",
+    "showComponentName": true,
+    "dataType": [
+     "8",
+     "1"
+    ],
+    "template": "",
+    "span": 24,
+    "formId": 660,
+    "renderKey": "6601678622212458",
+    "children": [
+     {
+      "__config__": {
+       "layout": "rowFormItem",
+       "tag": "group",
+       "tagIcon": "row",
+       "componentName": "CAMERA配置",
+       "enableUuid": "",
+       "showComponentName": true,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "status": "",
+       "gutter": 0,
+       "template": "",
+       "hideAddTemplate": false,
+       "span": 24,
+       "formId": 166,
+       "renderKey": "1661780128083131",
+       "children": [
+        {
+         "__config__": {
+          "label": "SPI",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 6,
+          "showLabel": true,
+          "labelWidth": "60",
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "-1"
+          ],
+          "formId": 167,
+          "renderKey": "1671780128083131",
+          "eventField": [],
+          "originValue": 0,
+          "saveWay": "macro",
+          "uuid": "TCFG_CAMERA_SPI_ENABLE"
+         },
+         "style": {
+          "width": ""
+         },
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "id": "id_1780128083131_2",
+         "__vModel__": "field167"
+        },
+        {
+         "__config__": {
+          "label": "DVP",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 1,
+          "span": 6,
+          "showLabel": true,
+          "labelWidth": "60",
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "-1"
+          ],
+          "formId": 168,
+          "renderKey": "1681780128083131",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_CAMERA_DVP_ENABLE"
+         },
+         "style": {
+          "width": ""
+         },
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "id": "id_1780128083131_3",
+         "__vModel__": "field168"
+        },
+        {
+         "__config__": {
+          "layout": "rowFormItem",
+          "tag": "group",
+          "tagIcon": "row",
+          "componentName": "SPI类型的CAMERA接口配置",
+          "enableUuid": "",
+          "showComponentName": true,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "status": "",
+          "gutter": 0,
+          "template": "",
+          "hideAddTemplate": true,
+          "span": 24,
+          "formId": 169,
+          "renderKey": "1691780128083131",
+          "children": [
+           {
+            "__config__": {
+             "label": "CAM_VCC",
+             "showLabel": true,
+             "labelWidth": "130",
+             "tag": "el-select",
+             "tagIcon": "select",
+             "layout": "colFormItem",
+             "span": 12,
+             "required": false,
+             "defaultValue": "IO_PORT_LDO28",
+             "regList": [],
+             "changeTag": true,
+             "status": "",
+             "dataType": [
+              "macro"
+             ],
+             "formId": 170,
+             "renderKey": "1701780128083131",
+             "eventField": [
+              "device",
+              "gpio"
+             ],
+             "saveWay": "macro",
+             "uuid": "TCFG_CAMERA_SPI_VCC",
+             "emptyValue": "NO_CONFIG_PORT",
+             "originValue": "IO_PORT_LDO28",
+             "formItemWidth": ""
+            },
+            "__slot__": {
+             "options": []
+            },
+            "placeholder": "请选择CAM_VCC",
+            "style": {
+             "width": "100%"
+            },
+            "searchSource": true,
+            "clearable": true,
+            "disabled": false,
+            "filterable": false,
+            "multiple": false,
+            "id": "id_1780128083131_5",
+            "__vModel__": "field170"
+           },
+           {
+            "__config__": {
+             "label": "PWDN",
+             "showLabel": true,
+             "labelWidth": "130",
+             "tag": "el-select",
+             "tagIcon": "select",
+             "layout": "colFormItem",
+             "span": 12,
+             "required": false,
+             "defaultValue": "IO_PORTH_06",
+             "regList": [],
+             "changeTag": true,
+             "status": "",
+             "dataType": [
+              "macro"
+             ],
+             "formId": 171,
+             "renderKey": "1711780128083131",
+             "eventField": [
+              "device",
+              "gpio"
+             ],
+             "saveWay": "macro",
+             "uuid": "TCFG_CAMERA_SPI_PWDN",
+             "emptyValue": "NO_CONFIG_PORT",
+             "originValue": "IO_PORTH_06",
+             "formItemWidth": ""
+            },
+            "__slot__": {
+             "options": []
+            },
+            "placeholder": "请选择PWDN",
+            "style": {
+             "width": "100%"
+            },
+            "searchSource": true,
+            "clearable": true,
+            "disabled": false,
+            "filterable": false,
+            "multiple": false,
+            "id": "id_1780128083131_6",
+            "__vModel__": "field171"
+           },
+           {
+            "__config__": {
+             "layout": "rowFormItem",
+             "tag": "group",
+             "tagIcon": "row",
+             "componentName": "row_345",
+             "enableUuid": "",
+             "showComponentName": false,
+             "dataType": [
+              "8",
+              "1"
+             ],
+             "template": "",
+             "span": 24,
+             "formId": 345,
+             "renderKey": "3451780922288933",
+             "children": [
+              {
+               "__config__": {
+                "label": "MCLK",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_00",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 172,
+                "renderKey": "1721780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_SPI_MCLK",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_00",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择MCLK",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_7",
+               "__vModel__": "field172"
+              },
+              {
+               "__config__": {
+                "label": "PCLK",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_01",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 173,
+                "renderKey": "1731780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_SPI_PCLK",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_01",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择PCLK",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_8",
+               "__vModel__": "field173"
+              },
+              {
+               "__config__": {
+                "label": "SCL",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_04",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 174,
+                "renderKey": "1741780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_SPI_SCL",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_04",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择SCL",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_9",
+               "__vModel__": "field174"
+              },
+              {
+               "__config__": {
+                "label": "SDA",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_05",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 175,
+                "renderKey": "1751780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_SPI_SDA",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_05",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择SDA",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_10",
+               "__vModel__": "field175"
+              }
+             ],
+             "eventField": []
+            },
+            "type": "default",
+            "justify": "start",
+            "align": "top",
+            "style": {
+             "height": "60px",
+             "paddingLeft": "0px"
+            },
+            "id": "id_1780922288933_0"
+           },
+           {
+            "__config__": {
+             "layout": "rowFormItem",
+             "tag": "group",
+             "tagIcon": "row",
+             "componentName": "row_350",
+             "enableUuid": "",
+             "showComponentName": false,
+             "dataType": [
+              "8",
+              "1"
+             ],
+             "template": "",
+             "span": 24,
+             "formId": 350,
+             "renderKey": "3501780922300231",
+             "children": [
+              {
+               "__config__": {
+                "label": "DATA0",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_03",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 176,
+                "renderKey": "1761780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_SPI_DATA0",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_03",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择DATA0",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_11",
+               "__vModel__": "field176"
+              },
+              {
+               "__config__": {
+                "label": "DATA1",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_02",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 177,
+                "renderKey": "1771780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_SPI_DATA1",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_02",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择DATA1",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_12",
+               "__vModel__": "field177"
+              }
+             ],
+             "eventField": []
+            },
+            "type": "default",
+            "justify": "start",
+            "align": "top",
+            "style": {
+             "height": "60px",
+             "paddingLeft": "0px"
+            },
+            "id": "id_1780922300231_5"
+           }
+          ],
+          "eventField": [],
+          "saveWay": "",
+          "tip": "请查看手册配置相关引脚",
+          "diabledGroupSw": false,
+          "showResetBtn": false,
+          "expand": 2
+         },
+         "type": "default",
+         "justify": "start",
+         "align": "top",
+         "style": {
+          "height": "",
+          "paddingLeft": "0px"
+         },
+         "id": "id_1780128083131_4",
+         "show-text": false
+        },
+        {
+         "__config__": {
+          "layout": "rowFormItem",
+          "tag": "group",
+          "tagIcon": "row",
+          "componentName": "DVP类型的CAMERA接口配置",
+          "enableUuid": "",
+          "showComponentName": true,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "status": 0,
+          "gutter": 0,
+          "template": "",
+          "hideAddTemplate": false,
+          "span": 24,
+          "formId": 178,
+          "renderKey": "1781780128083131",
+          "children": [
+           {
+            "__config__": {
+             "layout": "rowFormItem",
+             "tag": "group",
+             "tagIcon": "row",
+             "componentName": "row_355",
+             "enableUuid": "",
+             "showComponentName": false,
+             "dataType": [
+              "8",
+              "1"
+             ],
+             "template": "",
+             "span": 24,
+             "formId": 355,
+             "renderKey": "3551780922429312",
+             "children": [
+              {
+               "__config__": {
+                "label": "CAM_VCC",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORT_LDO28",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 102,
+                "renderKey": "1021788507065488",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_VCC",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORT_LDO28",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择CAM_VCC",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1788507065488_1",
+               "__vModel__": "field102"
+              },
+              {
+               "__config__": {
+                "label": "PWDN",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "NO_CONFIG_PORT",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 182,
+                "renderKey": "1821780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_PWDN",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "NO_CONFIG_PORT",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择PWDN",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_17",
+               "__vModel__": "field182"
+              },
+              {
+               "__config__": {
+                "label": "RST",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTH_00",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 199,
+                "renderKey": "1991780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_RST",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTH_00",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择RST",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_34",
+               "__vModel__": "field199"
+              },
+              {
+               "__config__": {
+                "label": "XCLK",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "NO_CONFIG_PORT",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 195,
+                "renderKey": "1951780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_XCLK",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "NO_CONFIG_PORT",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择XCLK",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_30",
+               "__vModel__": "field195"
+              }
+             ],
+             "eventField": []
+            },
+            "type": "default",
+            "justify": "start",
+            "align": "top",
+            "style": {
+             "height": "60px",
+             "paddingLeft": "0px"
+            },
+            "id": "id_1780922429312_10"
+           },
+           {
+            "__config__": {
+             "layout": "rowFormItem",
+             "tag": "group",
+             "tagIcon": "row",
+             "componentName": "row_358",
+             "enableUuid": "",
+             "showComponentName": false,
+             "dataType": [
+              "8",
+              "1"
+             ],
+             "template": "",
+             "span": 24,
+             "formId": 358,
+             "renderKey": "3581780922853102",
+             "children": [
+              {
+               "__config__": {
+                "label": "SCL",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTD_11",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 194,
+                "renderKey": "1941780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_SCL",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTD_11",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择SCL",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_29",
+               "__vModel__": "field194"
+              },
+              {
+               "__config__": {
+                "label": "SDA",
+                "showLabel": true,
+                "labelWidth": "130",
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 12,
+                "required": false,
+                "defaultValue": "IO_PORTD_10",
+                "regList": [],
+                "changeTag": true,
+                "status": "",
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 193,
+                "renderKey": "1931780128083131",
+                "eventField": [
+                 "device",
+                 "gpio"
+                ],
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_SDA",
+                "emptyValue": "NO_CONFIG_PORT",
+                "originValue": "IO_PORTD_10",
+                "formItemWidth": ""
+               },
+               "__slot__": {
+                "options": []
+               },
+               "placeholder": "请选择SDA",
+               "style": {
+                "width": "100%"
+               },
+               "searchSource": true,
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780128083131_28",
+               "__vModel__": "field193"
+              }
+             ],
+             "eventField": []
+            },
+            "type": "default",
+            "justify": "start",
+            "align": "top",
+            "style": {
+             "height": "60px",
+             "paddingLeft": "0px"
+            },
+            "id": "id_1780922853102_13"
+           },
+           {
+            "__config__": {
+             "layout": "rowFormItem",
+             "tag": "group",
+             "tagIcon": "row",
+             "componentName": "row_362",
+             "enableUuid": "",
+             "showComponentName": false,
+             "dataType": [
+              "8",
+              "1"
+             ],
+             "template": "",
+             "span": 24,
+             "formId": 362,
+             "renderKey": "3621780922956638",
+             "children": [
+              {
+               "__config__": {
+                "label": "GROUP",
+                "showLabel": true,
+                "labelWidth": 130,
+                "tag": "el-select",
+                "tagIcon": "select",
+                "layout": "colFormItem",
+                "span": 24,
+                "required": false,
+                "regList": [],
+                "changeTag": true,
+                "searchSource": false,
+                "dataType": [
+                 "macro"
+                ],
+                "formId": 365,
+                "renderKey": "3651780922964977",
+                "saveWay": "macro",
+                "uuid": "TCFG_CAMERA_DVP_GROUP",
+                "eventField": [],
+                "emptyValue": "0",
+                "defaultValue": "DVP_GROUP_C",
+                "originValue": "DVP_GROUP_C",
+                "tip": "PCK、VSYNC、HSYNC、DATA的分组GPIO固定",
+                "tipAlways": true
+               },
+               "__slot__": {
+                "options": [
+                 {
+                  "label": "A组",
+                  "value": "DVP_GROUP_A",
+                  "hide": false,
+                  "disabled": false
+                 },
+                 {
+                  "label": "B组",
+                  "value": "DVP_GROUP_B",
+                  "hide": false,
+                  "disabled": false
+                 },
+                 {
+                  "label": "C组",
+                  "value": "DVP_GROUP_C",
+                  "hide": false,
+                  "disabled": false
+                 },
+                 {
+                  "label": "D组",
+                  "value": "DVP_GROUP_D",
+                  "hide": false,
+                  "disabled": false
+                 }
+                ]
+               },
+               "placeholder": "请选择GROUP",
+               "style": {
+                "width": "30%"
+               },
+               "clearable": true,
+               "disabled": false,
+               "filterable": false,
+               "multiple": false,
+               "id": "id_1780922964977_20",
+               "__vModel__": "field365",
+               "searchSource": false
+              }
+             ],
+             "eventField": []
+            },
+            "type": "default",
+            "justify": "start",
+            "align": "top",
+            "style": {
+             "height": "60px",
+             "paddingLeft": "0px"
+            },
+            "id": "id_1780922956638_17"
+           }
+          ],
+          "eventField": [],
+          "saveWay": "",
+          "tip": "请查看手册配置相关引脚",
+          "expand": 2
+         },
+         "type": "default",
+         "justify": "start",
+         "align": "top",
+         "style": {
+          "height": "",
+          "paddingLeft": "0px"
+         },
+         "id": "id_1780128083131_13"
+        }
+       ],
+       "tipAlways": false,
+       "tip": "",
+       "eventField": [],
+       "expand": 2
+      },
+      "type": "default",
+      "justify": "start",
+      "align": "top",
+      "style": {
+       "height": "0px",
+       "paddingLeft": "0px"
+      },
+      "id": "id_1780128083131_1"
+     }
+    ],
+    "eventField": [],
+    "disable": false,
+    "expand": 2
+   },
+   "type": "default",
+   "justify": "start",
+   "align": "top",
+   "style": {
+    "height": "70px",
+    "paddingLeft": "0px"
+   },
+   "id": "id_1678622212458_0",
+   "show-text": false
+  },
+  {
+   "__config__": {
+    "layout": "rowFormItem",
+    "tag": "group",
+    "tagIcon": "row",
+    "componentName": "视频配置",
+    "enableUuid": "",
+    "showComponentName": true,
+    "dataType": [
+     "8",
+     "1"
+    ],
+    "template": "",
+    "span": 24,
+    "formId": 702,
+    "renderKey": "7021793100000000",
+    "children": [
+     {
+      "__config__": {
+       "label": "视频表盘",
+       "tag": "el-switch",
+       "tagIcon": "switch",
+       "defaultValue": 0,
+       "span": 12,
+       "showLabel": true,
+       "labelWidth": 130,
+       "layout": "colFormItem",
+       "required": false,
+       "regList": [],
+       "changeTag": true,
+       "status": 0,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "formId": 703,
+       "renderKey": "7031793100000000",
+       "eventField": [],
+       "saveWay": "macro",
+       "uuid": "TCFG_VIDEO_DIAL_ENABLE",
+       "originValue": 0,
+       "tip": "视频表盘（依赖视频/UI 资源）"
+      },
+      "style": {},
+      "disabled": false,
+      "active-text": "",
+      "inactive-text": "",
+      "active-color": null,
+      "inactive-color": null,
+      "active-value": 1,
+      "inactive-value": 0,
+      "__vModel__": "field703",
+      "id": "id_1793100000000_43"
+     }
+    ],
+    "eventField": [],
+    "disable": false,
+    "expand": 2
+   },
+   "type": "default",
+   "justify": "start",
+   "align": "top",
+   "style": {
+    "height": "60px",
+    "paddingLeft": "0px"
+   },
+   "id": "id_1793100000000_42"
+  },
+  {
+   "__config__": {
+    "layout": "rowFormItem",
+    "tag": "group",
+    "tagIcon": "row",
+    "componentName": "运动健康配置",
+    "enableUuid": "",
+    "showComponentName": true,
+    "dataType": [
+     "8",
+     "1"
+    ],
+    "template": "",
+    "span": 24,
+    "formId": 661,
+    "renderKey": "6611793100000000",
+    "children": [
+     {
+      "__config__": {
+       "label": "运动健康总开关",
+       "tag": "el-switch",
+       "tagIcon": "switch",
+       "defaultValue": 0,
+       "span": 10,
+       "showLabel": true,
+       "labelWidth": 130,
+       "layout": "colFormItem",
+       "required": false,
+       "regList": [],
+       "changeTag": true,
+       "status": 0,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "formId": 662,
+       "renderKey": "6621793100000000",
+       "eventField": [],
+       "saveWay": "macro",
+       "uuid": "TCFG_SPORT_HEALTH_MANAGER_ENABLE",
+       "originValue": 0,
+       "tip": "关闭后运动健康数据模块、算法、sensor 全部不编译"
+      },
+      "style": {},
+      "disabled": false,
+      "active-text": "",
+      "inactive-text": "",
+      "active-color": null,
+      "inactive-color": null,
+      "active-value": 1,
+      "inactive-value": 0,
+      "__vModel__": "field662",
+      "id": "id_1793100000000_2"
+     },
+     {
+      "__config__": {
+       "layout": "rowFormItem",
+       "tag": "group",
+       "tagIcon": "row",
+       "componentName": "Gsensor配置",
+       "enableUuid": "",
+       "showComponentName": true,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "template": "",
+       "span": 24,
+       "formId": 663,
+       "renderKey": "6631793100000000",
+       "children": [
+        {
+         "__config__": {
+          "label": "传感器使能",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 664,
+          "renderKey": "6641793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_CONFIG_ENABLE",
+          "originValue": 0,
+          "tip": "Gsensor 总使能；关闭后只关取数/算法，模块仍可运行"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field664",
+         "id": "id_1793100000000_4"
+        },
+        {
+         "__config__": {
+          "label": "驱动运行位置",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 665,
+          "renderKey": "6651793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_RUN_CORE",
+          "eventField": [],
+          "emptyValue": "0",
+          "defaultValue": 0,
+          "originValue": 0,
+          "tip": "0=小核(PMC)、1=大核(MSYS 直连)"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "小核(PMC)",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "大核(MSYS)",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择驱动运行位置",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_5",
+         "__vModel__": "field665",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "算法运行位置",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 666,
+          "renderKey": "6661793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_ALGO_RUN_CORE",
+          "eventField": [],
+          "emptyValue": "0",
+          "defaultValue": 0,
+          "originValue": 0,
+          "tip": "0=小核(PMC)、1=大核(MSYS)；阶段一仅允许与驱动同核"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "小核(PMC)",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "大核(MSYS)",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择算法运行位置",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_6",
+         "__vModel__": "field666",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "传感器i2c组别",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 667,
+          "renderKey": "6671793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_IIC_CH",
+          "eventField": [],
+          "emptyValue": "6",
+          "defaultValue": 6,
+          "originValue": 6,
+          "tip": "0..5=硬件IIC0..5、6=PMC IIC0、7=PMC IIC1；须与 Hrsensor 相同"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "IIC_HW_0",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_1",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_2",
+            "value": 2,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_3",
+            "value": 3,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_4",
+            "value": 4,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_5",
+            "value": 5,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_PMC_0",
+            "value": 6,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_PMC_1",
+            "value": 7,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择传感器i2c组别",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_7",
+         "__vModel__": "field667",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "传感器io中断",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "macro"
+          ],
+          "formId": 668,
+          "renderKey": "6681793100000000",
+          "eventField": [
+           "device",
+           "gpio"
+          ],
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_INT_PIN",
+          "emptyValue": "NO_CONFIG_PORT",
+          "defaultValue": "NO_CONFIG_PORT",
+          "originValue": "NO_CONFIG_PORT",
+          "tip": "gsensor 当前用 FIFO 轮询，不使用中断；保留配置位",
+          "formItemWidth": ""
+         },
+         "__slot__": {
+          "options": []
+         },
+         "placeholder": "请选择传感器io中断",
+         "style": {
+          "width": "75%"
+         },
+         "searchSource": true,
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_8",
+         "__vModel__": "field668"
+        },
+        {
+         "__config__": {
+          "label": "传感器供电IO",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "macro"
+          ],
+          "formId": 669,
+          "renderKey": "6691793100000000",
+          "eventField": [
+           "device",
+           "gpio"
+          ],
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_PIN_PWR",
+          "emptyValue": "NO_CONFIG_PORT",
+          "defaultValue": "NO_CONFIG_PORT",
+          "originValue": "NO_CONFIG_PORT",
+          "tip": "NO_CONFIG_PORT=不控电；配置后初始化阶段拉有效电平",
+          "formItemWidth": ""
+         },
+         "__slot__": {
+          "options": []
+         },
+         "placeholder": "请选择传感器供电IO",
+         "style": {
+          "width": "75%"
+         },
+         "searchSource": true,
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_9",
+         "__vModel__": "field669"
+        },
+        {
+         "__config__": {
+          "label": "供电有效电平",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 670,
+          "renderKey": "6701793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_PWR_LEVEL",
+          "eventField": [],
+          "emptyValue": "1",
+          "defaultValue": 1,
+          "originValue": 1,
+          "tip": "0=低电平有效、1=高电平有效"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "低电平有效",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "高电平有效",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择供电有效电平",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_10",
+         "__vModel__": "field670",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "传感器睡眠",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 671,
+          "renderKey": "6711793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_SLEEP_ENABLE",
+          "originValue": 0,
+          "tip": "依赖 sc7a20 的 AOI 唤醒寄存器；无中断IO也可工作"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field671",
+         "id": "id_1793100000000_11"
+        },
+        {
+         "__config__": {
+          "label": "取数方式(0=定时器 1=IO中断)",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 1001,
+          "renderKey": "10011794400000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_SAMPLE_BY_IO_INT",
+          "originValue": 0
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field1001",
+         "id": "id_1794400000000_1"
+        },
+        {
+         "__config__": {
+          "label": "代码段位置",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 672,
+          "renderKey": "6721793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_CODE_LEVEL",
+          "eventField": [],
+          "emptyValue": "2",
+          "defaultValue": 2,
+          "originValue": 2,
+          "tip": "0=驱动/算法全RAM、1=取数/算法RAM(初始化Flash)、2=取数RAM/算法Flash、3=全Flash"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "驱动、算法均在ram运行",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "取数放ram、算法放ram",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "取数放ram、算法放flash",
+            "value": 2,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "驱动、算法均在flash运行",
+            "value": 3,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择代码段位置",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_12",
+         "__vModel__": "field672",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "驱动取数周期(ms)",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 673,
+          "renderKey": "6731793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_DRIVER_TIMER_PERIOD",
+          "eventField": [],
+          "emptyValue": "200",
+          "defaultValue": 200,
+          "originValue": 200,
+          "tip": "100/200/250；pmc 为 u8，上限 255"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "100",
+            "value": 100,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "200",
+            "value": 200,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "250",
+            "value": 250,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择驱动取数周期(ms)",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_13",
+         "__vModel__": "field673",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "算法更新周期(ms)",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "16",
+           "1"
+          ],
+          "formId": 674,
+          "renderKey": "6741793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_GSENSOR_UPDATE_PERIOD",
+          "eventField": [],
+          "emptyValue": "1000",
+          "defaultValue": 1000,
+          "originValue": 1000,
+          "tip": "200/500/1000/2000；非 1000 需同步改 pmc 秒累加逻辑"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "200",
+            "value": 200,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "500",
+            "value": 500,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "1000",
+            "value": 1000,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "2000",
+            "value": 2000,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择算法更新周期(ms)",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_14",
+         "__vModel__": "field674",
+         "searchSource": false
+        }
+       ],
+       "eventField": [],
+       "disable": false
+      },
+      "type": "default",
+      "justify": "start",
+      "align": "top",
+      "style": {
+       "height": "60px",
+       "paddingLeft": "0px"
+      },
+      "id": "id_1793100000000_3",
+      "__vModel__": "field663"
+     },
+     {
+      "__config__": {
+       "layout": "rowFormItem",
+       "tag": "group",
+       "tagIcon": "row",
+       "componentName": "Hrsensor配置",
+       "enableUuid": "",
+       "showComponentName": true,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "template": "",
+       "span": 24,
+       "formId": 675,
+       "renderKey": "6751793100000000",
+       "children": [
+        {
+         "__config__": {
+          "label": "传感器使能",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 676,
+          "renderKey": "6761793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_CONFIG_ENABLE",
+          "originValue": 0,
+          "tip": "Hrsensor 总使能；关闭后只关取数/算法，模块仍可运行"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field676",
+         "id": "id_1793100000000_16"
+        },
+        {
+         "__config__": {
+          "label": "驱动运行位置",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 677,
+          "renderKey": "6771793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_RUN_CORE",
+          "eventField": [],
+          "emptyValue": "0",
+          "defaultValue": 0,
+          "originValue": 0,
+          "tip": "Hrsensor 只能在小核(PMC)运行；选大核会编译报错"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "小核(PMC)",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "大核(MSYS)",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择驱动运行位置",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_17",
+         "__vModel__": "field677",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "算法运行位置",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 678,
+          "renderKey": "6781793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_ALGO_RUN_CORE",
+          "eventField": [],
+          "emptyValue": "0",
+          "defaultValue": 0,
+          "originValue": 0,
+          "tip": "Hrsensor 算法只能在小核(PMC)运行；选大核会编译报错"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "小核(PMC)",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "大核(MSYS)",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择算法运行位置",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_18",
+         "__vModel__": "field678",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "传感器i2c组别",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 679,
+          "renderKey": "6791793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_IIC_CH",
+          "eventField": [],
+          "emptyValue": "6",
+          "defaultValue": 6,
+          "originValue": 6,
+          "tip": "须与 Gsensor 相同（共用一条 I2C）"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "IIC_HW_0",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_1",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_2",
+            "value": 2,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_3",
+            "value": 3,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_4",
+            "value": 4,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_HW_5",
+            "value": 5,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_PMC_0",
+            "value": 6,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "IIC_PMC_1",
+            "value": 7,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择传感器i2c组别",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_19",
+         "__vModel__": "field679",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "传感器io中断",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "macro"
+          ],
+          "formId": 680,
+          "renderKey": "6801793100000000",
+          "eventField": [
+           "device",
+           "gpio"
+          ],
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_INT_PIN",
+          "emptyValue": "NO_CONFIG_PORT",
+          "defaultValue": "NO_CONFIG_PORT",
+          "originValue": "NO_CONFIG_PORT",
+          "tip": "NO_CONFIG_PORT=中断取数关闭；配置 IO 后自动打开中断取数",
+          "formItemWidth": ""
+         },
+         "__slot__": {
+          "options": []
+         },
+         "placeholder": "请选择传感器io中断",
+         "style": {
+          "width": "75%"
+         },
+         "searchSource": true,
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_20",
+         "__vModel__": "field680"
+        },
+        {
+         "__config__": {
+          "label": "传感器供电IO",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "macro"
+          ],
+          "formId": 681,
+          "renderKey": "6811793100000000",
+          "eventField": [
+           "device",
+           "gpio"
+          ],
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_PIN_PWR",
+          "emptyValue": "NO_CONFIG_PORT",
+          "defaultValue": "NO_CONFIG_PORT",
+          "originValue": "NO_CONFIG_PORT",
+          "tip": "NO_CONFIG_PORT=不控电；配置后初始化阶段拉有效电平",
+          "formItemWidth": ""
+         },
+         "__slot__": {
+          "options": []
+         },
+         "placeholder": "请选择传感器供电IO",
+         "style": {
+          "width": "75%"
+         },
+         "searchSource": true,
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_21",
+         "__vModel__": "field681"
+        },
+        {
+         "__config__": {
+          "label": "供电有效电平",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 682,
+          "renderKey": "6821793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_PWR_LEVEL",
+          "eventField": [],
+          "emptyValue": "1",
+          "defaultValue": 1,
+          "originValue": 1,
+          "tip": "0=低电平有效、1=高电平有效"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "低电平有效",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "高电平有效",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择供电有效电平",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_22",
+         "__vModel__": "field682",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "传感器睡眠",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 683,
+          "renderKey": "6831793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_SLEEP_ENABLE",
+          "originValue": 0,
+          "tip": "VC30FX 睡眠开关"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field683",
+         "id": "id_1793100000000_23"
+        },
+        {
+         "__config__": {
+          "label": "取数方式(0=定时器 1=IO中断)",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 1002,
+          "renderKey": "10021794400000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_SAMPLE_BY_IO_INT",
+          "originValue": 0
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field1002",
+         "id": "id_1794400000000_2"
+        },
+        {
+         "__config__": {
+          "label": "代码段位置",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 684,
+          "renderKey": "6841793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_HR_LEVEL",
+          "eventField": [],
+          "emptyValue": "3",
+          "defaultValue": 3,
+          "originValue": 3,
+          "tip": "仅支持 0(全RAM) / 3(全Flash)；选 1/2 会编译报错"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "驱动、算法均在ram运行",
+            "value": 0,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "取数放ram、算法放ram",
+            "value": 1,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "取数放ram、算法放flash",
+            "value": 2,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "驱动、算法均在flash运行",
+            "value": 3,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择代码段位置",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_24",
+         "__vModel__": "field684",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "驱动取数周期(ms)",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 685,
+          "renderKey": "6851793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_DRIVER_TIMER_PERIOD",
+          "eventField": [],
+          "emptyValue": "200",
+          "defaultValue": 200,
+          "originValue": 200,
+          "tip": "须与 Gsensor 相同（共用 pmc 取数定时器）"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "100",
+            "value": 100,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "200",
+            "value": 200,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "250",
+            "value": 250,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择驱动取数周期(ms)",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_25",
+         "__vModel__": "field685",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "算法更新周期(ms)",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "16",
+           "1"
+          ],
+          "formId": 686,
+          "renderKey": "6861793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_HRSENSOR_UPDATE_PERIOD",
+          "eventField": [],
+          "emptyValue": "1000",
+          "defaultValue": 1000,
+          "originValue": 1000,
+          "tip": "须与 Gsensor 相同（共用 pmc 1s 节拍）"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "200",
+            "value": 200,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "500",
+            "value": 500,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "1000",
+            "value": 1000,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "2000",
+            "value": 2000,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择算法更新周期(ms)",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_26",
+         "__vModel__": "field686",
+         "searchSource": false
+        }
+       ],
+       "eventField": [],
+       "disable": false
+      },
+      "type": "default",
+      "justify": "start",
+      "align": "top",
+      "style": {
+       "height": "60px",
+       "paddingLeft": "0px"
+      },
+      "id": "id_1793100000000_15",
+      "__vModel__": "field675"
+     },
+     {
+      "__config__": {
+       "layout": "rowFormItem",
+       "tag": "group",
+       "tagIcon": "row",
+       "componentName": "运动健康功能选项（小核）",
+       "enableUuid": "",
+       "showComponentName": true,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "template": "",
+       "span": 24,
+       "formId": 687,
+       "renderKey": "6871793100000000",
+       "children": [
+        {
+         "__config__": {
+          "label": "心率后台采样",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 688,
+          "renderKey": "6881793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SENSOR_HR_SAMPLE_ENABLE",
+          "originValue": 0,
+          "tip": "需与「心率」模块同时开"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field688",
+         "id": "id_1793100000000_28"
+        },
+        {
+         "__config__": {
+          "label": "血氧后台采样",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 689,
+          "renderKey": "6891793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SENSOR_SPO2_SAMPLE_ENABLE",
+          "originValue": 0,
+          "tip": "需与「血氧」模块同时开"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field689",
+         "id": "id_1793100000000_29"
+        },
+        {
+         "__config__": {
+          "label": "采样间隔(分钟)",
+          "showLabel": true,
+          "labelWidth": 130,
+          "tag": "el-select",
+          "tagIcon": "select",
+          "layout": "colFormItem",
+          "span": 12,
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "searchSource": false,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 690,
+          "renderKey": "6901793100000000",
+          "saveWay": "macro",
+          "uuid": "TCFG_SENSOR_SAMPLE_INTERVAL_MIN",
+          "eventField": [],
+          "emptyValue": "5",
+          "defaultValue": 5,
+          "originValue": 5,
+          "tip": "必须整除 60，且 60/间隔 <= 16（pmc 环形缓存 16 格）"
+         },
+         "__slot__": {
+          "options": [
+           {
+            "label": "5",
+            "value": 5,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "10",
+            "value": 10,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "15",
+            "value": 15,
+            "hide": false,
+            "disabled": false
+           },
+           {
+            "label": "30",
+            "value": 30,
+            "hide": false,
+            "disabled": false
+           }
+          ]
+         },
+         "placeholder": "请选择采样间隔(分钟)",
+         "style": {
+          "width": "75%"
+         },
+         "clearable": true,
+         "disabled": false,
+         "filterable": false,
+         "multiple": false,
+         "id": "id_1793100000000_30",
+         "__vModel__": "field690",
+         "searchSource": false
+        },
+        {
+         "__config__": {
+          "label": "整点数据同步",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 691,
+          "renderKey": "6911793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_PMC_SAMPLE_ENABLE",
+          "originValue": 0,
+          "tip": "原「大核整点拉取落盘」；大核向小核拉取整点采样并落盘"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field691",
+         "id": "id_1793100000000_31"
+        },
+        {
+         "__config__": {
+          "label": "关机落盘",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 692,
+          "renderKey": "6921793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_SAVE_ON_POWEROFF",
+          "originValue": 0,
+          "tip": "关机前保存 sensor 数据；总开关关闭时不生效"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field692",
+         "id": "id_1793100000000_32"
+        }
+       ],
+       "eventField": [],
+       "disable": false
+      },
+      "type": "default",
+      "justify": "start",
+      "align": "top",
+      "style": {
+       "height": "60px",
+       "paddingLeft": "0px"
+      },
+      "id": "id_1793100000000_27",
+      "__vModel__": "field687"
+     },
+     {
+      "__config__": {
+       "layout": "rowFormItem",
+       "tag": "group",
+       "tagIcon": "row",
+       "componentName": "运动健康功能选项（大核）",
+       "enableUuid": "",
+       "showComponentName": true,
+       "dataType": [
+        "8",
+        "1"
+       ],
+       "template": "",
+       "span": 24,
+       "formId": 693,
+       "renderKey": "6931793100000000",
+       "children": [
+        {
+         "__config__": {
+          "label": "运动",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 694,
+          "renderKey": "6941793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_SPORT",
+          "originValue": 0,
+          "tip": "依赖 gsensor 数据"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field694",
+         "id": "id_1793100000000_34"
+        },
+        {
+         "__config__": {
+          "label": "日常活动",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 695,
+          "renderKey": "6951793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_DAILY_ACTIVE",
+          "originValue": 0,
+          "tip": "依赖 gsensor 数据"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field695",
+         "id": "id_1793100000000_35"
+        },
+        {
+         "__config__": {
+          "label": "睡眠",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 696,
+          "renderKey": "6961793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_SLEEP",
+          "originValue": 0,
+          "tip": "依赖 gsensor 数据"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field696",
+         "id": "id_1793100000000_36"
+        },
+        {
+         "__config__": {
+          "label": "心率",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 697,
+          "renderKey": "6971793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_HEART_RATE",
+          "originValue": 0,
+          "tip": "大核模块；小核算法的输入之一"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field697",
+         "id": "id_1793100000000_37"
+        },
+        {
+         "__config__": {
+          "label": "血氧",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 698,
+          "renderKey": "6981793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_BLOOD_OXYGEN",
+          "originValue": 0,
+          "tip": "大核模块；小核算法的输入之一"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field698",
+         "id": "id_1793100000000_38"
+        },
+        {
+         "__config__": {
+          "label": "女性健康",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 699,
+          "renderKey": "6991793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_DET_MENSE",
+          "originValue": 0,
+          "tip": "独立业务模块，不直接依赖 sensor"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field699",
+         "id": "id_1793100000000_39"
+        },
+        {
+         "__config__": {
+          "label": "佩戴检测",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 700,
+          "renderKey": "7001793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_DET_WEAR",
+          "originValue": 0,
+          "tip": "小核 VC30FX wear"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field700",
+         "id": "id_1793100000000_40"
+        },
+        {
+         "__config__": {
+          "label": "抬腕亮屏",
+          "tag": "el-switch",
+          "tagIcon": "switch",
+          "defaultValue": 0,
+          "span": 10,
+          "showLabel": true,
+          "labelWidth": 130,
+          "layout": "colFormItem",
+          "required": false,
+          "regList": [],
+          "changeTag": true,
+          "status": 0,
+          "dataType": [
+           "8",
+           "1"
+          ],
+          "formId": 701,
+          "renderKey": "7011793100000000",
+          "eventField": [],
+          "saveWay": "macro",
+          "uuid": "TCFG_SPORT_HEALTH_DET_WRIST",
+          "originValue": 0,
+          "tip": "小核翻腕检测 + 大核 wrist_tilt 服务"
+         },
+         "style": {},
+         "disabled": false,
+         "active-text": "",
+         "inactive-text": "",
+         "active-color": null,
+         "inactive-color": null,
+         "active-value": 1,
+         "inactive-value": 0,
+         "__vModel__": "field701",
+         "id": "id_1793100000000_41"
+        }
+       ],
+       "eventField": [],
+       "disable": false
+      },
+      "type": "default",
+      "justify": "start",
+      "align": "top",
+      "style": {
+       "height": "60px",
+       "paddingLeft": "0px"
+      },
+      "id": "id_1793100000000_33",
+      "__vModel__": "field693"
+     }
+    ],
+    "eventField": [],
+    "disable": false
+   },
+   "type": "default",
+   "justify": "start",
+   "align": "top",
+   "style": {
+    "height": "60px",
+    "paddingLeft": "0px"
+   },
+   "id": "id_1793100000000_1"
+  }
+ ],
+ "size": "small",
+ "labelPosition": "right",
+ "labelWidth": 100,
+ "gutter": 15,
+ "disabled": false,
+ "span": 24,
+ "maxFormId": 1002,
+ "version": {
+  "code": 1,
+  "tool": "4.4.0"
+ }
+}

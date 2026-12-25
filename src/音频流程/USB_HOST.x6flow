@@ -1,0 +1,1317 @@
+{
+ "version": {
+  "code": 1,
+  "tool": "4.4.0"
+ },
+ "enable": true,
+ "name": "USB_HOST",
+ "uuid": "0x130C",
+ "childrenGroup": [
+  {
+   "id": "id_1793867471555_1",
+   "title": "默认分组",
+   "select": false,
+   "tabs": [
+    {
+     "id": "id_1793867471555_0",
+     "title": "参数组1",
+     "disable": false,
+     "selected": "A",
+     "preset": ""
+    }
+   ],
+   "curTab": "id_1793867471555_0"
+  },
+  {
+   "id": "id_1793867499296_2",
+   "title": "1",
+   "select": true,
+   "tabs": [
+    {
+     "id": "id_usb_host_duplex_standard",
+     "title": "标准",
+     "disable": false,
+     "selected": "A",
+     "preset": ""
+    }
+   ],
+   "curTab": "id_usb_host_duplex_standard"
+  }
+ ],
+ "nodeData": {
+  "cells": [
+   {
+    "position": {
+     "x": -80,
+     "y": 0
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "92aa7b43-1cdf-456b-990e-0091805ed4fe",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "num": 1,
+     "name": "ADC",
+     "group": "输入输出",
+     "type": 0,
+     "fun": 1,
+     "formFile": "../../.ADC配置.json",
+     "uuid": "0XD06D",
+     "outBit": 2,
+     "inBit": 0,
+     "bitConsistency": false,
+     "sAlias": "",
+     "dynamicPort": {
+      "iMax": 0,
+      "iMin": 0,
+      "oMax": 0,
+      "oMin": 0
+     },
+     "marco": "TCFG_ADC_NODE_ENABLE",
+     "subId": 7,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "USB_HOST_ADC",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "USB_HOST_ADC",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1671070268689_0",
+            "list": [
+             {
+              "id": "id_1671070296872_1",
+              "value": [
+               1
+              ]
+             }
+            ]
+           },
+           {
+            "id": "id_1675824280474_161",
+            "list": [
+             {
+              "id": "id_1736386659686_0",
+              "value": 2
+             },
+             {
+              "id": "id_1671073072823_3",
+              "value": 0
+             }
+            ]
+           },
+           {
+            "id": "id_1671176268890_10",
+            "list": [
+             {
+              "id": "id_1736386791672_1",
+              "value": 2
+             },
+             {
+              "id": "id_1671176268890_13",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "out",
+       "id": "3ec45fd5-03c9-4009-81ea-7371212ac929",
+       "index": 0
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "684baa10-1542-4384-887d-5049825ab565",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "92aa7b43-1cdf-456b-990e-0091805ed4fe",
+     "port": "3ec45fd5-03c9-4009-81ea-7371212ac929"
+    },
+    "target": {
+     "cell": "7a84e11a-8885-44a9-8183-403727072aee",
+     "port": "dbf2419f-efc1-4a8b-a7e5-f3d3e81614d2"
+    }
+   },
+   {
+    "position": {
+     "x": 40,
+     "y": 0
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "7a84e11a-8885-44a9-8183-403727072aee",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "Gain",
+     "group": "渲染",
+     "uuid": "0XA904",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.gain配置.json",
+     "marco": "TCFG_GAIN_NODE_ENABLE",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "nodeDoc": "\\docs\\html\\SDK\\audio_effects\\gain_manual.html",
+     "subId": 3,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "Gain3",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "Gain3",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1675825867879_66",
+            "list": [
+             {
+              "id": "id_1675825867879_47",
+              "value": 0
+             },
+             {
+              "id": "id_1666836815416_0",
+              "value": 0
+             },
+             {
+              "id": "id_1675825867883_187",
+              "value": 20
+             }
+            ]
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "dbf2419f-efc1-4a8b-a7e5-f3d3e81614d2"
+      },
+      {
+       "group": "out",
+       "index": 1,
+       "id": "791fd0c4-fae2-4969-95e5-23d31fc856d4"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "51b7f833-82cf-48d1-85c4-864d4ba813dd",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "7a84e11a-8885-44a9-8183-403727072aee",
+     "port": "791fd0c4-fae2-4969-95e5-23d31fc856d4"
+    },
+    "target": {
+     "cell": "bad7b26c-8896-4e3e-bb11-87e388bd1d6c",
+     "port": "33b19f43-b00e-4fe0-ac29-8da7c779b47c"
+    }
+   },
+   {
+    "position": {
+     "x": 160,
+     "y": 0
+    },
+    "size": {
+     "width": 160,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "bad7b26c-8896-4e3e-bb11-87e388bd1d6c",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "Channel Expander",
+     "group": "渲染",
+     "uuid": "0XDA15",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.channel_expander配置.json",
+     "marco": "TCFG_CHANNEL_EXPANDER_NODE_ENABLE",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_effects\\ChannelAdapter_manual.html",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 3,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "ChannelExpDA153",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "ChannelExpDA153",
+        "current": "",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1666765139448_1",
+            "list": [
+             {
+              "id": "id_1675923289365_0",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 1,
+       "id": "33b19f43-b00e-4fe0-ac29-8da7c779b47c"
+      },
+      {
+       "group": "out",
+       "index": 1,
+       "id": "26a73669-18e9-4f00-8182-803e041a07e5"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "d7c5a129-487f-40eb-84a0-2519639bd6c7",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "bad7b26c-8896-4e3e-bb11-87e388bd1d6c",
+     "port": "26a73669-18e9-4f00-8182-803e041a07e5"
+    },
+    "target": {
+     "cell": "12f9b592-ba4b-49a3-ac44-a144d33d47d3",
+     "port": "3458637b-17d8-40e6-8b59-ac6c6b26d7d3"
+    }
+   },
+   {
+    "position": {
+     "x": 440,
+     "y": 0
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "12f9b592-ba4b-49a3-ac44-a144d33d47d3",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "播放同步",
+     "group": "控制",
+     "uuid": "0X9B3B",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.时钟同步配置.json",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_flow\\CommonComponents\\play_sync.html",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 4,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "HOST_TX_SYNC",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "HOST_TX_SYNC",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1678246329785_3",
+            "list": [
+             {
+              "id": "id_1677140583268_0",
+              "value": 10
+             },
+             {
+              "id": "id_1677144866465_6",
+              "value": 2000
+             },
+             {
+              "id": "id_1719387029771_0",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 1,
+       "id": "3458637b-17d8-40e6-8b59-ac6c6b26d7d3"
+      },
+      {
+       "group": "out",
+       "index": 1,
+       "id": "fa9e6954-69ad-460a-a471-51c74128b69f"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "03215a05-eabf-4082-9ef8-47d6bfd5969b",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "12f9b592-ba4b-49a3-ac44-a144d33d47d3",
+     "port": "fa9e6954-69ad-460a-a471-51c74128b69f"
+    },
+    "target": {
+     "cell": "dbee53b8-cf6f-45ab-90e0-c1b6ef13bb85",
+     "port": "10b9d1eb-a77c-4378-a145-b329d578232f"
+    }
+   },
+   {
+    "position": {
+     "x": 720,
+     "y": 0
+    },
+    "size": {
+     "width": 120,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "dbee53b8-cf6f-45ab-90e0-c1b6ef13bb85",
+    "component": "node-cust",
+    "data": {
+     "name": "USB_HOST_MIC",
+     "uuid": "0x2244",
+     "group": "输入输出",
+     "fun": 1,
+     "marco": "",
+     "sAlias": "",
+     "nodeDoc": "",
+     "inBit": 0,
+     "outBit": 0,
+     "bitConsistency": 0,
+     "formFile": "../../stencil/.USB_HOST_MIC.json",
+     "subId": 1,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "HOST_MIC_TEST",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "HOST_MIC_TEST",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1725438750919_177",
+            "list": [
+             {
+              "id": "id_1725438750918_171",
+              "value": 50
+             },
+             {
+              "id": "id_1725438750918_173",
+              "value": 8
+             },
+             {
+              "id": "id_1725438750919_175",
+              "value": 0
+             }
+            ]
+           },
+           {
+            "id": "id_1725438750919_179",
+            "list": [
+             {
+              "id": "id_1725438750914_62",
+              "value": 0
+             }
+            ],
+            "expand": 1
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "path1": "E:\\watch_svn_sdk\\standard\\watch_master\\JL380N\\v0.0.1\\config\\config\\stencil\\.USB_HOST_MIC.json",
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "id": "10b9d1eb-a77c-4378-a145-b329d578232f",
+       "group": "in",
+       "index": 0
+      }
+     ]
+    }
+   },
+   {
+    "position": {
+     "x": -80,
+     "y": 320
+    },
+    "size": {
+     "width": 120,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "2b6320a0-c3b3-4920-bcf2-1e0799679ad7",
+    "component": "node-cust",
+    "data": {
+     "name": "USB_HOST_SPK",
+     "uuid": "0x3CB9",
+     "group": "输入输出",
+     "fun": 0,
+     "marco": "",
+     "sAlias": "",
+     "nodeDoc": "",
+     "inBit": 0,
+     "outBit": 0,
+     "bitConsistency": 0,
+     "subId": 1,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "",
+      "list": []
+     }
+    },
+    "path1": "E:\\watch_svn_sdk\\standard\\watch_master\\JL380N\\v0.0.1\\config\\config\\stencil\\.USB_HOST_SPK.json",
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "id": "b636e0a1-49e6-4cc1-9625-375391f381a9",
+       "group": "out",
+       "index": 1
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "c8030151-2a92-4240-a806-74415a7f5bea",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "2b6320a0-c3b3-4920-bcf2-1e0799679ad7",
+     "port": "b636e0a1-49e6-4cc1-9625-375391f381a9"
+    },
+    "target": {
+     "cell": "35a2ad7f-244e-485e-8703-bbb3e952d7a2",
+     "port": "fbce1a05-057e-482f-aa97-8abff744e929"
+    }
+   },
+   {
+    "position": {
+     "x": 120,
+     "y": 320
+    },
+    "size": {
+     "width": 160,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "35a2ad7f-244e-485e-8703-bbb3e952d7a2",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "Channel Merge",
+     "group": "渲染",
+     "uuid": "0XBF8E",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.channel_merge配置.json",
+     "marco": "TCFG_CHANNEL_MERGE_NODE_ENABLE",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_effects\\ChannelAdapter_manual.html",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "sAlias": "",
+     "dynamicPort": {
+      "iMax": 0,
+      "iMin": 0,
+      "oMax": 0,
+      "oMin": 0
+     },
+     "subId": 1,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "ChannelMerBF8E1",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "ChannelMerBF8E1",
+        "current": "",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1675825867879_27",
+            "list": [
+             {
+              "id": "id_1704936301911_1",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "fbce1a05-057e-482f-aa97-8abff744e929"
+      },
+      {
+       "group": "out",
+       "index": 0,
+       "id": "c6030299-e7f0-499f-a576-cc280b963674"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "4688b994-23f9-484a-afbe-ed66c038e25d",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "35a2ad7f-244e-485e-8703-bbb3e952d7a2",
+     "port": "c6030299-e7f0-499f-a576-cc280b963674"
+    },
+    "target": {
+     "cell": "5c71e750-f5fd-4015-8f87-2b4f25653433",
+     "port": "d5fe993c-5db0-407b-bfde-5b94b3774989"
+    }
+   },
+   {
+    "position": {
+     "x": 400,
+     "y": 320
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "5c71e750-f5fd-4015-8f87-2b4f25653433",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "播放同步",
+     "group": "控制",
+     "uuid": "0X9B3B",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.时钟同步配置.json",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_flow\\CommonComponents\\play_sync.html",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 15,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "HOST_RX_SYNC",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "HOST_RX_SYNC",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1678246329785_3",
+            "list": [
+             {
+              "id": "id_1677140583268_0",
+              "value": 10
+             },
+             {
+              "id": "id_1677144866465_6",
+              "value": 2000
+             },
+             {
+              "id": "id_1719387029771_0",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 1,
+       "id": "d5fe993c-5db0-407b-bfde-5b94b3774989"
+      },
+      {
+       "group": "out",
+       "index": 1,
+       "id": "fc8303ea-be1c-4118-8fbe-53dba0dd7f73"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "0f49d835-f3c3-4ced-a5ee-4879678db788",
+    "data": {
+     "itemId": "id_1793867499296_2"
+    },
+    "source": {
+     "cell": "5c71e750-f5fd-4015-8f87-2b4f25653433",
+     "port": "fc8303ea-be1c-4118-8fbe-53dba0dd7f73"
+    },
+    "target": {
+     "cell": "815ffa50-0750-4d4e-8eed-6ca61453a0a7",
+     "port": "663b9c5e-69db-4b3d-baf4-56fd5bb9ee04"
+    }
+   },
+   {
+    "position": {
+     "x": 720,
+     "y": 320
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "815ffa50-0750-4d4e-8eed-6ca61453a0a7",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "num": 1,
+     "name": "DAC",
+     "group": "输入输出",
+     "fun": 1,
+     "formFile": "../../stencil/.DAC.json",
+     "uuid": "0xDCCD",
+     "subId": 5,
+     "itemId": "id_1793867499296_2",
+     "configs": {
+      "name": "HOST_DAC",
+      "list": [
+       {
+        "modeId": "id_usb_host_duplex_standard",
+        "name": "HOST_DAC",
+        "current": "arg0",
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1678246329785_2",
+            "list": [
+             {
+              "id": "id_1677642341249_0",
+              "value": 50
+             },
+             {
+              "id": "id_1677642343355_1",
+              "value": 8
+             },
+             {
+              "id": "id_1677642344547_2",
+              "value": 0
+             }
+            ]
+           },
+           {
+            "id": "id_1702378606977_0",
+            "list": [
+             {
+              "id": "id_1693469084872_1",
+              "value": 0
+             },
+             {
+              "id": "id_1789647929436_0",
+              "value": 0
+             }
+            ],
+            "expand": 2
+           },
+           {
+            "id": "id_1789632368506_1",
+            "list": [
+             {
+              "id": "id_1789632368506_2",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_3",
+              "value": 1
+             },
+             {
+              "id": "id_1789632368506_4",
+              "value": 400
+             },
+             {
+              "id": "id_1789632368506_5",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_6",
+              "value": 400
+             },
+             {
+              "id": "id_1789632368506_7",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_8",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_9",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_10",
+              "value": 1
+             },
+             {
+              "id": "id_1789632368506_11",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_12",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_13",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_14",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_15",
+              "value": 0
+             },
+             {
+              "id": "id_1789632368506_16",
+              "value": 0
+             }
+            ],
+            "expand": 2
+           },
+           {
+            "id": "id_1790233015346_0",
+            "list": [
+             {
+              "id": "id_1790235918600_0",
+              "list": [],
+              "label": "el-effect-drc-advance_1",
+              "drc": {
+               "name": "arg0",
+               "enable": true,
+               "bypass": false,
+               "attacktime": 5,
+               "releasetime": 300,
+               "data": [
+                [
+                 -90,
+                 -90
+                ],
+                [
+                 0,
+                 0
+                ],
+                [
+                 20,
+                 20
+                ]
+               ],
+               "inputgain": 0,
+               "outputgain": 0,
+               "rmstime": 25,
+               "algorithm": 0,
+               "precision": 1,
+               "type": 1,
+               "inputGainType": 0,
+               "knee": false,
+               "maxKneeWidth": 0,
+               "compressAttackTime": 0,
+               "compressReleaseTime": 0,
+               "detectTime": 0
+              }
+             }
+            ],
+            "expand": 1
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ],
+        "bypass": false
+       }
+      ]
+     },
+     "nodeDoc": "\\docs\\html\\SDK\\audio_flow\\CommonComponents\\dac.html",
+     "inBit": 2,
+     "bitConsistency": 0,
+     "marco": "TCFG_DAC_NODE_ENABLE",
+     "outBit": 0
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "id": "663b9c5e-69db-4b3d-baf4-56fd5bb9ee04",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bitWidth": 16,
+ "showConfigName": false,
+ "abFlow": false
+}

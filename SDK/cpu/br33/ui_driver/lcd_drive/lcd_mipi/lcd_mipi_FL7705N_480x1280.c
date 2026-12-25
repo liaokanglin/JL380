@@ -1,0 +1,177 @@
+#ifdef SUPPORT_MS_EXTENSIONS
+#pragma bss_seg(".lcd_mipi_fl7705n_480x1280.data.bss")
+#pragma data_seg(".lcd_mipi_fl7705n_480x1280.data")
+#pragma const_seg(".lcd_mipi_fl7705n_480x1280.text.const")
+#pragma code_seg(".lcd_mipi_fl7705n_480x1280.text")
+#endif
+/*
+** 包含board的头文件，确定baord里面开关的屏驱宏
+*/
+#include "app_config.h"
+
+
+/*
+** 驱动代码的宏开关
+*/
+#if defined(TCFG_LCD_MIPI_FL7705N_480x1280_ENABLE) && TCFG_LCD_MIPI_FL7705N_480x1280_ENABLE
+
+
+/* #define LCD_DRIVE_CONFIG                    MIPI_RGB565_VDO // VIDEO_MODE */
+/* #define LCD_DRIVE_CONFIG                    MIPI_RGB666 */
+/* #define LCD_DRIVE_CONFIG                    MIPI_RGB666_LOOSELY */
+#define LCD_DRIVE_CONFIG                    MIPI_RGB888
+
+/*
+** 包含imd头文件，屏驱相关的变量和结构体都定义在imd.h
+*/
+#include "system/includes.h"
+#include "ui/ui_api.h"
+#include "ui/lcd/lcd_drive.h"
+#include "ui/lcd/lcd_conf.h"
+
+/// 特别说明: 可见区域是 480x1280 分辨率、MIPI 实际传输是 600x1280 分辨率
+
+/* 手表开发板配置参考 */
+// #define TCFG_DBI_TYPE                             CONFIG_DBI_TYPE_MIPI // 接口类型
+// #define TCFG_LCD_PIN_TE                           NO_CONFIG_PORT       // LCD TE
+// #define TCFG_MIPI_PIN_DATA_NUM                    2                // DATA数设置
+// #define TCFG_MIPI_PIN_X0                          DSI_MAP_D0_LANE  // MIPI X0
+// #define TCFG_MIPI_X0_INV                          0                // X0翻转DPDN
+// #define TCFG_MIPI_PIN_X1                          DSI_MAP_D1_LANE  // MIPI X1
+// #define TCFG_MIPI_X1_INV                          0                // X1翻转DPDN
+// #define TCFG_MIPI_PIN_X2                          DSI_MAP_CK_LANE  // MIPI X2
+// #define TCFG_MIPI_X2_INV                          0                // X2翻转DPDN
+
+#define SCR_X       0
+#define SCR_Y       0
+#define SCR_W       LCD_WIDTH
+#define SCR_H       LCD_HEIGHT
+#define LCD_W       LCD_WIDTH
+#define LCD_H       LCD_HEIGHT
+#define LCD_BLOCK_W LCD_WIDTH
+#define LCD_BLOCK_H 16
+#define BUF_NUM     2
+
+
+static const u8 lcd_mipi_fl7705n_480x1280_cmd_list_poweron[] ALIGNED(4) = {
+    _BEGIN_, 0xB9, 0xF1, 0x12, 0x87, _END_,
+    _BEGIN_, 0xB2, 0x40, 0x15, 0x78, _END_,
+    _BEGIN_, 0xB3, 0x10, 0x10, 0x28, 0x28, 0x03, 0xFF, 0x00, 0x00, 0x00, 0x00, _END_,
+    _BEGIN_, 0xB4, 0x80, _END_,
+    _BEGIN_, 0xB5, 0x0A, 0x0A, _END_,
+    _BEGIN_, 0xB6, 0x9D, 0x9D, _END_,
+    _BEGIN_, 0xB8, 0x26, 0x22, 0xF0, 0x63, _END_,
+    _BEGIN_, 0xBA, 0x31, 0x81, 0x05, 0xF9, 0x0E, 0x0E, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x25, 0x00, 0x91, 0x0A, 0x00, 0x00, 0x01, 0x4F, 0x01, 0x00, 0x00, 0x37, _END_,
+    _BEGIN_, 0xBC, 0x47, _END_,
+    _BEGIN_, 0xBF, 0x02, 0x10, 0x00, 0x80, 0x04, _END_,
+    _BEGIN_, 0xC0, 0x73, 0x73, 0x50, 0x50, 0x00, 0x00, 0x12, 0x73, 0x00, _END_,
+    _BEGIN_, 0xC1, 0x57, 0x00, 0x32, 0x32, 0x77, 0xE4, 0x77, 0x77, 0xCC, 0xCC, 0xFF, 0xFF, 0x11, 0x11, 0x00, 0x00, 0x32, _END_,
+    _BEGIN_, 0xC7, 0x10, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0xED, 0xC5, 0x00, 0xA5, _END_,
+    _BEGIN_, 0xC8, 0x10, 0x40, 0x1E, 0x03, _END_,
+    _BEGIN_, 0xCC, 0x0B, _END_,
+    _BEGIN_, 0xE0, 0x00, 0x00, 0x00, 0x1B, 0x25, 0x3F, 0x24, 0x1C, 0x05, 0x0A, 0x0C, 0x0E, 0x10, 0x0E, 0x11, 0x11, 0x17, 0x00, 0x00, 0x00, 0x1B, 0x25, 0x3F, 0x24, 0x1C, 0x05, 0x0A, 0x0C, 0x0E, 0x10, 0x0E, 0x11, 0x11, 0x17, _END_,
+    _BEGIN_, 0xE1, 0x11, 0x11, 0x91, 0x00, 0x00, 0x00, 0x00, _END_,
+    _BEGIN_, 0xE3, 0x07, 0x07, 0x0B, 0x0B, 0x0B, 0x0B, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x84, 0xC0, 0x10, _END_,
+    _BEGIN_, 0xE9, 0xC8, 0x10, 0x07, 0x05, 0x02, 0x80, 0x81, 0x12, 0x31, 0x23, 0x4F, 0x86, 0x80, 0x81, 0x47, 0x16, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x48, 0x18, 0xFA, 0xB3, 0x17, 0x58, 0x88, 0x88, 0x88, 0x88, 0x88, 0x48, 0x08, 0xFA, 0xB2, 0x06, 0x48, 0x88, 0x88, 0x88, 0x88, 0x88, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, _END_,
+    _BEGIN_, 0xEA, 0x96, 0x12, 0x01, 0x01, 0x02, 0x96, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4F, 0x08, 0x8A, 0xB4, 0x60, 0x28, 0x88, 0x88, 0x88, 0x88, 0x88, 0x4F, 0x18, 0x8A, 0xB5, 0x71, 0x38, 0x88, 0x88, 0x88, 0x88, 0x88, 0x23, 0x00, 0x00, 0x00, 0xB2, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x80, 0x81, 0x00, 0x00, 0x00, 0x00, _END_,
+    _BEGIN_, 0xEF, 0xFF, 0xFF, 0x01, _END_,
+    _BEGIN_, 0x11, _END_,
+    _BEGIN_, REGFLAG_DELAY, 120, _END_,
+    _BEGIN_, 0x29, _END_,
+    _BEGIN_, REGFLAG_DELAY, 10, _END_,
+};
+
+static struct dbi_param mipi_fl7705_480x1280_param = {
+    .scr_x    = SCR_X,
+    .scr_y    = SCR_Y,
+    .scr_w    = SCR_W,
+    .scr_h    = SCR_H,
+    .in_width  = SCR_W,
+    .in_height = SCR_H,
+
+    .lcd_width  = LCD_W,
+    .lcd_height = LCD_H,
+
+    .in_format = DBI_INPUT_FORMAT_RGB565,
+    .lcd_type = LCD_TYPE_MIPI,
+
+    .buffer_num = 2,
+    .buffer_size = LCD_BLOCK_W * LCD_BLOCK_H * 2,
+
+    /* .fps = 60, // 画面显示不正常, 带宽不够, 持续报ud_err_pnd ov_err_pnd */
+    /* .fps = 55, // 画面显示正常,带宽不够, 开始报ud_err_pnd ov_err_pnd */
+    .fps = 50, // 正常
+    /* .fps = 45, // 正常 */
+
+    .mipi = {
+        .frame_timeout_ms = 33,
+        /* .packet_category = BOTH_DCS_PACKET_AND_GENERIC_PACKET_MANUAL, */
+
+        .virtual_channel = 0,
+        .display_mode = DSI_VIDEO_MODE,
+        .color_code = OUT_FORMAT_CC(LCD_DRIVE_CONFIG),
+        .color_sort = OUT_FORMAT_CS(LCD_DRIVE_CONFIG),
+        .sync_mode = DSI_SYNC_EVENT,
+        .clk_mode = DSI_CK_HS_LPDT,
+
+        .bllp0_en = 1,
+        .bllp1_en = 0,
+        .bllp2_en = 1,
+        .eotp_en = 1,
+
+        .hsync = 92,
+        .hbp = 110,
+        .hact = 600,
+        .hfp = 110,
+
+        .vsync = 6,
+        .vbp = 13,
+        .vact = 1280,
+        .vfp = 13,
+    },
+
+    .debug_mode_en = false,
+    .debug_mode_color = 0xff0000,
+};
+
+/*
+** lcd背光控制
+** 考虑到手表应用lcd背光控制需要更灵活自由，可能需要pwm调光，随时亮灭等
+** 因此内部不操作lcd背光，全部由外部自行控制
+*/
+
+
+/*
+** 设置lcd进入睡眠
+*/
+static void lcd_entersleep(void)
+{
+    //TODO
+}
+
+/*
+** 设置lcd退出睡眠
+*/
+static void lcd_exitsleep(void)
+{
+    //TODO
+}
+
+
+REGISTER_LCD_DEVICE(mipi_fl7705_480x1280) = {
+    .logo = "mipi_fl7705n_480x1280",
+
+    .lcd_cmd = (void *) &lcd_mipi_fl7705n_480x1280_cmd_list_poweron,
+    .cmd_cnt = sizeof(lcd_mipi_fl7705n_480x1280_cmd_list_poweron) / sizeof(lcd_mipi_fl7705n_480x1280_cmd_list_poweron[0]),
+    .param  = (void *) &mipi_fl7705_480x1280_param,
+
+    .reset          = NULL,// 没有特殊的复位操作，用内部普通复位函数即可
+    .backlight_ctrl = NULL,
+    .entersleep     = NULL,//lcd_entersleep,
+    .exitsleep      = NULL,//lcd_exitsleep,
+};
+
+
+
+#endif
+

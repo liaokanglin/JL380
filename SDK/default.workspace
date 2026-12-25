@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_workspace_file>
+	<Workspace title="Workspace">
+		<Project filename="JL380N.cbp" />
+		<Project filename="apps/common/ui/lvgl_v9/lvgl_v9.cbp" />
+		<Project filename="apps/common/net/lib/mbedtls_3_4_0/mbedtls_3_4_0.cbp" />
+		<Project filename="apps/common/net/lib/lwip_2_2_0/lwip_2_2_0.cbp" />
+	</Workspace>
+</CodeBlocks_workspace_file>

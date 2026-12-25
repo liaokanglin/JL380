@@ -1,0 +1,282 @@
+objs/examples/styles/lv_example_style_19.c.o: \
+  examples/styles/lv_example_style_19.c examples/styles/../lv_examples.h \
+  examples/../lvgl.h lv_version.h src/lv_init.h src/lv_conf_internal.h \
+  src/lv_conf_kconfig.h lv_conf.h src/misc/lv_types.h \
+  ../../c++/include\stdint.h ../../c++/include\__config \
+  ../../c++/include\stddef.h ../../c++/include\stdbool.h \
+  ../../c++/include\inttypes.h ../../c++/include\limits.h \
+  src/stdlib/lv_mem.h src/stdlib/lv_string.h src/stdlib/lv_sprintf.h \
+  src/misc/lv_log.h src/misc/lv_timer.h src/misc/../tick/lv_tick.h \
+  src/misc/lv_ll.h src/misc/lv_timer_private.h src/misc/lv_ext_data.h \
+  src/misc/lv_math.h src/misc/lv_array.h src/misc/lv_async.h \
+  src/misc/lv_anim_timeline.h src/misc/lv_anim.h \
+  src/misc/lv_profiler_builtin.h src/misc/lv_rb.h src/misc/lv_assert.h \
+  src/misc/lv_utils.h src/misc/../draw/lv_draw_buf.h \
+  src/draw/../misc/lv_area.h src/draw/../misc/lv_color.h \
+  src/misc/lv_palette.h src/misc/lv_color.h src/misc/lv_color_op.h \
+  src/draw/lv_image_dsc.h src/misc/lv_iter.h src/misc/lv_circle_buf.h \
+  src/misc/lv_tree.h src/misc/cache/lv_cache.h \
+  src/misc/cache/lv_cache_entry.h src/misc/cache/class/lv_cache_class.h \
+  src/misc/cache/class/lv_cache_lru_rb.h \
+  src/misc/cache/class/../lv_cache_private.h \
+  src/misc/cache/../../osal/lv_os_private.h \
+  src/misc/cache/../../osal/lv_os.h \
+  src/misc/cache/../../osal/lv_os_none.h \
+  src/misc/cache/class/lv_cache_lru_ll.h \
+  src/misc/cache/class/lv_cache_sc_da.h \
+  src/misc/cache/instance/lv_cache_instance.h \
+  src/misc/cache/instance/lv_image_header_cache.h \
+  src/misc/cache/instance/lv_image_cache.h src/core/lv_obj.h \
+  src/core/../misc/lv_style.h src/misc/../font/lv_font.h \
+  src/font/lv_symbol_def.h src/misc/lv_text.h src/misc/lv_bidi.h \
+  src/misc/lv_grad.h src/misc/../layouts/lv_layout.h \
+  src/misc/../layouts/flex/lv_flex.h src/misc/../layouts/grid/lv_grid.h \
+  src/misc/lv_style_gen.h src/core/lv_obj_tree.h \
+  src/core/../display/lv_display.h \
+  src/core/../display/../misc/lv_event.h src/core/lv_obj_pos.h \
+  src/core/lv_obj_scroll.h src/core/lv_obj_style.h \
+  src/core/lv_obj_style_gen.h src/core/../core/lv_obj_style.h \
+  src/core/lv_obj_draw.h src/core/../draw/lv_draw_rect.h \
+  src/draw/lv_draw.h src/draw/../misc/lv_profiler.h \
+  src/draw/../misc/lv_matrix.h src/draw/lv_image_decoder.h \
+  src/draw/../misc/lv_fs.h src/core/../draw/lv_draw_label.h \
+  src/core/../draw/lv_draw_image.h src/core/../draw/lv_draw_line.h \
+  ../../c++/include\float.h src/core/../draw/lv_draw_arc.h \
+  src/core/../draw/lv_draw_triangle.h src/core/../draw/lv_draw_blur.h \
+  src/core/lv_obj_class.h src/core/lv_obj_property.h \
+  src/core/lv_obj_event.h src/core/../indev/lv_indev.h \
+  src/core/../indev/../core/lv_group.h src/core/lv_refr.h \
+  src/core/lv_observer.h src/core/lv_observer_private.h \
+  src/indev/lv_indev_gesture.h src/indev/lv_gridnav.h \
+  src/font/binfont_loader/lv_binfont_loader.h \
+  src/font/fmt_txt/lv_font_fmt_txt.h src/font/imgfont/lv_imgfont.h \
+  src/font/font_manager/lv_font_manager.h \
+  src/widgets/animimage/lv_animimage.h \
+  src/widgets/animimage/../image/lv_image.h src/widgets/arc/lv_arc.h \
+  src/widgets/arclabel/lv_arclabel.h src/widgets/bar/lv_bar.h \
+  src/widgets/bar/../label/lv_label.h src/widgets/button/lv_button.h \
+  src/widgets/buttonmatrix/lv_buttonmatrix.h \
+  src/widgets/calendar/lv_calendar.h \
+  src/widgets/calendar/lv_calendar_header_arrow.h \
+  src/widgets/calendar/lv_calendar_header_dropdown.h \
+  src/widgets/calendar/lv_calendar_chinese.h \
+  src/widgets/calendar/lv_calendar_private.h \
+  src/widgets/calendar/../../core/lv_obj_private.h \
+  src/widgets/canvas/lv_canvas.h src/widgets/chart/lv_chart.h \
+  src/widgets/checkbox/lv_checkbox.h src/widgets/dropdown/lv_dropdown.h \
+  src/widgets/gif/lv_gif.h src/widgets/imagebutton/lv_imagebutton.h \
+  src/widgets/keyboard/lv_keyboard.h src/widgets/led/lv_led.h \
+  src/widgets/line/lv_line.h src/widgets/list/lv_list.h \
+  src/widgets/lottie/lv_lottie.h src/widgets/menu/lv_menu.h \
+  src/widgets/msgbox/lv_msgbox.h src/widgets/roller/lv_roller.h \
+  src/widgets/scale/lv_scale.h src/widgets/slider/lv_slider.h \
+  src/widgets/span/lv_span.h src/widgets/spinbox/lv_spinbox.h \
+  src/widgets/spinbox/../textarea/lv_textarea.h \
+  src/widgets/spinner/lv_spinner.h src/widgets/switch/lv_switch.h \
+  src/widgets/table/lv_table.h src/widgets/tabview/lv_tabview.h \
+  src/widgets/tileview/lv_tileview.h src/widgets/win/lv_win.h \
+  src/widgets/3dtexture/lv_3dtexture.h src/widgets/ime/lv_ime_pinyin.h \
+  src/debugging/sysmon/lv_sysmon.h src/debugging/monkey/lv_monkey.h \
+  src/debugging/test/lv_test.h src/others/fragment/lv_fragment.h \
+  src/others/file_explorer/lv_file_explorer.h \
+  src/others/translation/lv_translation.h src/libs/barcode/lv_barcode.h \
+  src/libs/bin_decoder/lv_bin_decoder.h src/libs/bmp/lv_bmp.h \
+  src/libs/rle/lv_rle.h src/libs/fsdrv/lv_fsdrv.h \
+  src/libs/lodepng/lv_lodepng.h src/libs/libpng/lv_libpng.h \
+  src/libs/libwebp/lv_libwebp.h src/libs/gltf/gltf_data/lv_gltf_model.h \
+  src/libs/gltf/gltf_view/lv_gltf.h src/libs/gstreamer/lv_gstreamer.h \
+  src/libs/qrcode/lv_qrcode.h src/libs/tjpgd/lv_tjpgd.h \
+  src/libs/libjpeg_turbo/lv_libjpeg_turbo.h \
+  src/libs/freetype/lv_freetype.h src/libs/rlottie/lv_rlottie.h \
+  src/libs/ffmpeg/lv_ffmpeg.h src/libs/tiny_ttf/lv_tiny_ttf.h \
+  src/libs/svg/lv_svg.h src/libs/svg/lv_svg_render.h \
+  src/draw/lv_draw_private.h src/draw/lv_draw_vector.h \
+  src/draw/sw/lv_draw_sw_utils.h src/draw/eve/lv_draw_eve_target.h \
+  src/draw/snapshot/lv_snapshot.h src/themes/lv_theme.h \
+  src/themes/default/lv_theme_default.h src/themes/default/../lv_theme.h \
+  src/themes/mono/lv_theme_mono.h src/themes/mono/../lv_theme.h \
+  src/themes/simple/lv_theme_simple.h src/themes/simple/../lv_theme.h \
+  src/drivers/lv_drivers.h src/drivers/sdl/lv_sdl_window.h \
+  src/drivers/sdl/lv_sdl_mouse.h src/drivers/sdl/lv_sdl_mousewheel.h \
+  src/drivers/sdl/lv_sdl_keyboard.h src/drivers/x11/lv_x11.h \
+  src/drivers/display/drm/lv_linux_drm.h \
+  src/drivers/display/fb/lv_linux_fbdev.h \
+  src/drivers/display/tft_espi/lv_tft_espi.h \
+  src/drivers/display/lovyan_gfx/lv_lovyan_gfx.h \
+  src/drivers/display/lcd/lv_lcd_generic_mipi.h \
+  src/drivers/display/ili9341/lv_ili9341.h \
+  src/drivers/display/st7735/lv_st7735.h \
+  src/drivers/display/st7789/lv_st7789.h \
+  src/drivers/display/st7796/lv_st7796.h \
+  src/drivers/display/nv3007/lv_nv3007.h \
+  src/drivers/display/renesas_glcdc/lv_renesas_glcdc.h \
+  src/drivers/display/st_ltdc/lv_st_ltdc.h \
+  src/drivers/display/ft81x/lv_ft81x.h \
+  src/drivers/draw/eve/lv_draw_eve_display.h \
+  src/drivers/draw/eve/lv_draw_eve_display_defines.h \
+  src/drivers/nuttx/lv_nuttx_entry.h src/drivers/nuttx/lv_nuttx_fbdev.h \
+  src/drivers/nuttx/lv_nuttx_touchscreen.h \
+  src/drivers/nuttx/lv_nuttx_lcd.h src/drivers/nuttx/lv_nuttx_libuv.h \
+  src/drivers/evdev/lv_evdev.h src/drivers/libinput/lv_libinput.h \
+  src/drivers/windows/lv_windows_input.h \
+  src/drivers/windows/lv_windows_display.h \
+  src/drivers/opengles/lv_opengles_window.h \
+  src/drivers/opengles/lv_opengles_texture.h \
+  src/drivers/opengles/lv_opengles_driver.h \
+  src/drivers/opengles/lv_opengles_glfw.h \
+  src/drivers/opengles/lv_opengles_egl.h src/drivers/qnx/lv_qnx.h \
+  src/drivers/wayland/lv_wayland.h src/drivers/uefi/lv_uefi_context.h \
+  src/drivers/uefi/lv_uefi_indev.h src/drivers/uefi/lv_uefi_display.h \
+  src/lv_api_map_v8.h src/lv_api_map_v9_0.h src/lv_api_map_v9_1.h \
+  src/lv_api_map_v9_2.h src/lv_api_map_v9_3.h src/lv_api_map_v9_4.h \
+  src/jieli/lv_jieli.h src/jieli/extra/jl_extra.h \
+  src/jieli/extra/widgets/jl_widgets.h \
+  src/jieli/extra/widgets/textprogress/lv_textprogress.h \
+  src/jieli/extra/widgets/imglist/lv_imglist.h \
+  src/jieli/extra/widgets/arcmenu/lv_arcmenu.h \
+  src/jieli/extra/widgets/curvemenu/lv_curvemenu.h \
+  src/jieli/extra/widgets/gearmenu/lv_gearmenu.h \
+  src/jieli/extra/widgets/gridmenu/lv_gridmenu.h \
+  src/jieli/extra/widgets/imagemask/lv_imagemask.h \
+  src/jieli/extra/widgets/kaleidoscopemenu/lv_kaleidoscopemenu.h \
+  src/jieli/extra/widgets/listmenu/lv_listmenu.h \
+  src/jieli/extra/widgets/polygonmenu/lv_polygonmenu.h \
+  ../../c++/include\math.h src/jieli/extra/widgets/jlgif/lv_jlgif.h \
+  src/jieli/extra/widgets/album/lv_album.h \
+  src/jieli/extra/widgets/spectrum/lv_spectrum.h \
+  src/jieli/extra/libs/jl_libs.h \
+  src/jieli/extra/libs/jl_bin/lv_font_loader_jl_bin.h lvgl.h \
+  src/jieli/extra/libs/jl_bin/lv_jl_bin.h \
+  src/jieli/extra/libs/jl_etc2/jl_etc2.h \
+  src/jieli/extra/libs/jl_rle/jl_rle.h \
+  src/jieli/extra/libs/jl_c3/jl_c3.h src/jieli/extra/others/jl_others.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_global.h \
+  src/jieli/extra/others/anim_effect/../../../../../lvgl.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_attention.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_bounce.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_fade.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_back.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_sliding.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_rotate.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_zooming.h \
+  src/jieli/extra/others/anim_effect/lv_anim_effect_specials.h \
+  src/jieli/common/jl_common.h src/jieli/common/gui/jl_gui.h \
+  src/jieli/common/gui/scr/gui_scr.h \
+  src/jieli/common/gui/scr/gui_scr_stack.h \
+  src/jieli/common/gui/dyn/gui_parse_dyn.h \
+  src/jieli/common/gui/dyn/../../../../lvgl.h src/../lvgl.h \
+  src/jieli/common/gui/dyn/dyn_protocol.h \
+  src/jieli/common/gui/dyn/../gui_common.h \
+  src/jieli/common/gui/scr/gui_scr_manager.h \
+  src/jieli/common/gui/scr/gui_scr_switch.h src/lvgl_private.h \
+  src/../lvgl_private.h src/core/lv_global.h \
+  src/core/../draw/sw/lv_draw_sw.h src/draw/sw/../lv_draw_mask.h \
+  src/draw/sw/blend/lv_draw_sw_blend.h \
+  src/draw/sw/blend/../lv_draw_sw_mask.h \
+  src/core/../stdlib/builtin/lv_tlsf.h \
+  src/core/../font/fmt_txt/lv_font_fmt_txt_private.h \
+  src/core/../misc/lv_anim_private.h src/core/../tick/lv_tick_private.h \
+  src/core/../draw/lv_draw_buf_private.h \
+  src/core/../draw/sw/lv_draw_sw_private.h \
+  src/core/../draw/sw/lv_draw_sw_mask_private.h \
+  src/core/../stdlib/builtin/lv_tlsf_private.h \
+  src/core/../debugging/sysmon/lv_sysmon_private.h \
+  src/core/../debugging/test/lv_test_private.h \
+  src/core/../layouts/lv_layout_private.h \
+  src/display/lv_display_private.h src/indev/lv_indev_private.h \
+  src/core/../indev/lv_indev_scroll.h src/misc/lv_text_private.h \
+  src/misc/cache/lv_cache_entry_private.h src/stdlib/lv_mem_private.h \
+  src/others/file_explorer/lv_file_explorer_private.h \
+  src/others/fragment/lv_fragment_private.h \
+  src/others/translation/lv_translation_private.h \
+  src/libs/qrcode/lv_qrcode_private.h \
+  src/libs/qrcode/../../widgets/canvas/lv_canvas_private.h \
+  src/widgets/canvas/../image/lv_image_private.h \
+  src/libs/barcode/lv_barcode_private.h \
+  src/draw/lv_draw_triangle_private.h src/draw/lv_draw_rect_private.h \
+  src/draw/lv_draw_image_private.h src/draw/lv_image_decoder_private.h \
+  src/draw/lv_draw_label_private.h src/draw/lv_draw_vector_private.h \
+  src/draw/sw/blend/lv_draw_sw_blend_private.h \
+  src/drivers/libinput/lv_xkb_private.h src/drivers/libinput/lv_xkb.h \
+  src/drivers/libinput/lv_libinput_private.h \
+  src/drivers/evdev/lv_evdev_private.h src/themes/lv_theme_private.h \
+  src/core/lv_refr_private.h src/core/lv_obj_style_private.h \
+  src/core/lv_obj_scroll_private.h src/core/lv_obj_draw_private.h \
+  src/core/lv_obj_class_private.h src/core/lv_group_private.h \
+  src/core/lv_obj_event_private.h \
+  src/debugging/monkey/lv_monkey_private.h src/misc/lv_area_private.h \
+  src/misc/lv_fs_private.h src/misc/lv_profiler_builtin_private.h \
+  src/misc/lv_event_private.h src/misc/lv_bidi_private.h \
+  src/misc/lv_rb_private.h src/misc/lv_style_private.h \
+  src/misc/lv_color_op_private.h src/misc/lv_anim_timeline_private.h \
+  src/widgets/msgbox/lv_msgbox_private.h \
+  src/widgets/buttonmatrix/lv_buttonmatrix_private.h \
+  src/widgets/slider/lv_slider_private.h \
+  src/widgets/slider/../bar/lv_bar_private.h \
+  src/widgets/switch/lv_switch_private.h \
+  src/widgets/imagebutton/lv_imagebutton_private.h \
+  src/widgets/textarea/lv_textarea_private.h \
+  src/widgets/table/lv_table_private.h \
+  src/widgets/checkbox/lv_checkbox_private.h \
+  src/widgets/roller/lv_roller_private.h \
+  src/widgets/win/lv_win_private.h \
+  src/widgets/keyboard/lv_keyboard_private.h \
+  src/widgets/line/lv_line_private.h \
+  src/widgets/animimage/lv_animimage_private.h \
+  src/widgets/dropdown/lv_dropdown_private.h \
+  src/widgets/menu/lv_menu_private.h \
+  src/widgets/chart/lv_chart_private.h \
+  src/widgets/button/lv_button_private.h \
+  src/widgets/scale/lv_scale_private.h src/widgets/led/lv_led_private.h \
+  src/widgets/arc/lv_arc_private.h \
+  src/widgets/tileview/lv_tileview_private.h \
+  src/widgets/spinbox/lv_spinbox_private.h \
+  src/widgets/span/lv_span_private.h \
+  src/widgets/label/lv_label_private.h \
+  src/widgets/tabview/lv_tabview_private.h \
+  src/widgets/3dtexture/lv_3dtexture_private.h \
+  src/widgets/ime/lv_ime_pinyin_private.h \
+  src/libs/rlottie/lv_rlottie_private.h \
+  src/libs/ffmpeg/lv_ffmpeg_private.h \
+  src/widgets/lottie/lv_lottie_private.h examples/anim/lv_example_anim.h \
+  examples/event/lv_example_event.h \
+  examples/get_started/lv_example_get_started.h \
+  examples/layouts/lv_example_layout.h \
+  examples/layouts/flex/lv_example_flex.h \
+  examples/layouts/grid/lv_example_grid.h \
+  examples/libs/lv_example_libs.h \
+  examples/libs/barcode/lv_example_barcode.h \
+  examples/libs/bmp/lv_example_bmp.h \
+  examples/libs/ffmpeg/lv_example_ffmpeg.h \
+  examples/libs/freetype/lv_example_freetype.h \
+  examples/libs/gif/lv_example_gif.h \
+  examples/libs/gltf/lv_example_gltf.h \
+  examples/libs/gltf/../../lv_examples.h \
+  examples/libs/gstreamer/lv_example_gstreamer.h \
+  examples/libs/lodepng/lv_example_lodepng.h \
+  examples/libs/libpng/lv_example_libpng.h \
+  examples/libs/qrcode/lv_example_qrcode.h \
+  examples/libs/rlottie/lv_example_rlottie.h \
+  examples/libs/tjpgd/lv_example_tjpgd.h \
+  examples/libs/libjpeg_turbo/lv_example_libjpeg_turbo.h \
+  examples/libs/libwebp/lv_example_libwebp.h \
+  examples/libs/tiny_ttf/lv_example_tiny_ttf.h \
+  examples/libs/svg/lv_example_svg.h examples/others/lv_example_others.h \
+  examples/others/file_explorer/lv_example_file_explorer.h \
+  examples/others/font_manager/lv_example_font_manager.h \
+  examples/others/fragment/lv_example_fragment.h \
+  examples/others/gridnav/lv_example_gridnav.h \
+  examples/others/ime/lv_example_ime_pinyin.h \
+  examples/others/imgfont/lv_example_imgfont.h \
+  examples/others/monkey/lv_example_monkey.h \
+  examples/others/observer/lv_example_observer.h \
+  examples/others/snapshot/lv_example_snapshot.h \
+  examples/others/gestures/lv_example_gestures.h \
+  examples/others/translation/lv_example_translation.h \
+  examples/porting/osal/lv_example_osal.h \
+  examples/scroll/lv_example_scroll.h examples/scroll/../lv_examples.h \
+  examples/styles/lv_example_style.h \
+  examples/widgets/lv_example_widgets.h \
+  examples/widgets/spectrum/lv_example_spectrum.h \
+  examples/grad/lv_example_grad.h

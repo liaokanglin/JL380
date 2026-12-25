@@ -1,0 +1,151 @@
+jl380n_objs/cpu/br33/ui_driver/gpu_demo/gpu_demo_cubic_bezier_curve.c.o: \
+  cpu/br33/ui_driver/gpu_demo/gpu_demo_cubic_bezier_curve.c \
+  cpu/br33/ui_driver/gpu_demo/gpu_demo.h apps/watch/include\app_config.h \
+  interface/media/cvp\audio_cvp_def.h interface/media\audio_def.h \
+  interface/btctrler\btcontroller_mode.h \
+  apps/common/third_party_profile/jieli/rcsp/rcsp_functions\rcsp_define.h \
+  apps/watch/board/br33\board_config.h \
+  apps/watch/board/br33/sdk_config.h \
+  apps/watch/board/br33/jlstream_node_cfg.h audio/common\audio_type.h \
+  cpu/br33\msys_pmc_app.h interface/driver/cpu/periph\gpio.h \
+  interface/system/generic\cpu.h interface/driver/cpu/br33\asm/cpu.h \
+  interface/driver/cpu/br33\asm/br33.h \
+  interface/driver/cpu/br33\asm/./msys/msys_sfr.h \
+  interface/driver/cpu/br33\asm/./msys/msys_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/adc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/adv_timer_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/aes_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ass_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/bsbpll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/cordic_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/dcp_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/dpll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/efuse_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/emu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/eq_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/espi_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/gpcnt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/gpio_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/gptimer_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/hacc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/i2c_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/io_imap.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/io_omap.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/iomc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/lcdc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/lco_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ledc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/lrct_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mbist_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mcpwm_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/memcfg_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mempwr_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/soarcfg_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mxpcnt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mode_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/mtap_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pcnt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pled_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pmu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ppm_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/pps_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/qdec_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/rcc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/sdc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/sfc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/spdif_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/spi_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/src_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/syspll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/uart_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/uart_dt_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/udma_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/vcu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/vdo_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/wakeup_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/wla_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/wwdg_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/xosc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/xspi_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/fir_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/ecu_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/xpll_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/nfc_hal.h \
+  interface/driver/cpu/br33\asm/./msys/../hal/can_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_dbi_port_hal.h \
+  interface/driver/cpu/br33\asm/csfr.h \
+  interface/driver/cpu/br33\asm/cache.h \
+  interface/driver/cpu/br33\asm/icache.h \
+  interface/driver/cpu/br33\asm/dcache.h \
+  interface/driver\cpu/asm_pi32v2/cpu_common.h \
+  interface/driver/cpu/br33\asm/irq.h \
+  interface/driver\cpu/asm_pi32v2/irq_common.h \
+  interface/driver/cpu/br33\asm/hwi.h \
+  interface/driver\cpu/asm_pi32v2/hwi_common.h \
+  interface/utils\generic/printf.h interface/system\generic/typedef.h \
+  interface/system/generic/cpu.h interface/system\generic/errno-base.h \
+  apps/common/c++/include\string.h apps/common/c++/include\__config \
+  C:/JL/pi32/pi32v2-include\strings.h \
+  C:/JL/pi32/pi32v2-include\sys/types.h \
+  C:/JL/pi32/pi32v2-include\sys/_stdint.h \
+  apps/common/c++/include\stddef.h \
+  C:/JL/pi32/pi32v2-include\machine/types.h interface\system/malloc.h \
+  interface/system/generic/typedef.h interface/utils/generic/dlog.h \
+  interface/utils\generic/log.h interface/driver/cpu/br33\asm/gpio_hw.h \
+  interface/driver/cpu/br33\asm/power/pmc/pmc_sfr.h \
+  interface/driver/cpu/br33\asm/power/pmc/pmc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_fft_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_aes_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_txha_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_io_imap.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_io_omap.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_iomc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_irflt_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_lptmr_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_lpvad_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_rcc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_reslock_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_soarcfg_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_system_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_udma_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_wdt_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_sfren_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_psclk_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/pmc_dcdc_hal.h \
+  interface/driver/cpu/br33\asm/power/pmc/../../hal/lpctm_hal.h \
+  interface/driver/cpu/br33\asm/hal/crossbar_def.h \
+  apps/watch/board/br33/board_jl380n_demo/board_jl380n_demo_cfg.h \
+  apps/watch/board/br33/board_jl380n_demo/board_jl380n_demo_global_build_cfg.h \
+  apps/watch\health_manager/health_manager_config.h \
+  apps/watch/include/ui\lcd/lcd_conf.h \
+  apps/common/third_party_profile/jieli/rcsp\rcsp_cfg.h \
+  apps/watch/include/user_cfg_id.h \
+  apps/common/config/include\bt_profile_cfg.h \
+  interface/btctrler\btcontroller_modules.h \
+  interface/btctrler/hci_transport.h interface/btctrler/ble/hci_ll.h \
+  apps/common/c++/include\stdint.h apps/common/c++/include\stdlib.h \
+  interface/btctrler/classic/hci_lmp.h audio/cpu/br33\audio_config_def.h \
+  interface/media/cpu/br33\audio_platform_config.h \
+  audio/common\audio_general_config.h \
+  apps/common/device/usb\usb_std_class_def.h \
+  apps/common/device/usb\usb_common_def.h \
+  apps/watch/include/ui\ui_app_def.h apps/watch/include/audio_app_def.h \
+  apps/watch/include/macro_default.h interface/ui/jlui\ui_draw/ui_math.h \
+  interface/system\generic/rect.h apps/watch/include\ui/lcd/lcd_drive.h \
+  interface/system\os/os_type.h interface/ui/hardware/cpu/br33\dbi.h \
+  interface/system\os/os_api.h interface/system\os/os_cpu.h \
+  interface/system/generic\jiffies.h interface/system\os/os_error.h \
+  interface/driver/cpu/br33\asm/eva_sfr.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_isc_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_rep_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_imc_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_jpg_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_jxenc_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_nchenc_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_gpu_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_gxdec_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_gxdma_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_dmm_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_dbi_hal.h \
+  interface/driver/cpu/br33\asm/eva_hal/eva_dsi_hal.h \
+  interface/ui/hardware/cpu/br33/dsi.h

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_workspace_file>
+	<Workspace title="Workspace">
+		<Project filename="bsp/AC638N/AC638N.cbp" />
+		<Project filename="bsp/AC632N/AC632N.cbp" />
+		<Project filename="bsp/AC636N/AC636N.cbp" />
+		<Project filename="bsp/AC635N/AC635N.cbp" />
+	</Workspace>
+</CodeBlocks_workspace_file>

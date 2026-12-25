@@ -1,0 +1,36 @@
+{
+ "selectedKey": 0,
+ "closeDebug": false,
+ "migratedFromLegacy": true,
+ "stencilSetting": {
+  "groups": [],
+  "addonExpand": false,
+  "showPorts": true
+ },
+ "watchUiUpdateCache": {
+  "updateMap": {
+   "仪表DEMO-LVGL": {
+    "currentTag": "1.0.7",
+    "latestTag": "1.0.7",
+    "hasUpdate": false
+   }
+  },
+  "tagOptions": {
+   "仪表DEMO-LVGL": [
+    "1.0.7",
+    "1.0.6",
+    "1.0.5",
+    "1.0.4",
+    "1.0.3",
+    "1.0.2",
+    "1.0.1",
+    "1.0.0"
+   ]
+  }
+ },
+ "uiProjectDownloadChecked": true,
+ "lastCheckPatchTime": 1797987779612,
+ "watchUiTags": {
+  "仪表DEMO-LVGL": "1.0.7"
+ }
+}

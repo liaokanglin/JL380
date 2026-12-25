@@ -1,0 +1,4 @@
+objs/src/draw/nxp/pxp/lv_pxp_cfg.c.o: src/draw/nxp/pxp/lv_pxp_cfg.c \
+  src/draw/nxp/pxp/lv_pxp_cfg.h \
+  src/draw/nxp/pxp/../../../lv_conf_internal.h src/lv_conf_kconfig.h \
+  lv_conf.h

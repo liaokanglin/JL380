@@ -1,0 +1,1418 @@
+{
+ "version": {
+  "code": 1,
+  "tool": "4.4.0"
+ },
+ "enable": true,
+ "name": "IIS",
+ "uuid": "0xF32A",
+ "childrenGroup": [
+  {
+   "id": "id_1791510956376_1",
+   "title": "默认分组",
+   "select": true,
+   "tabs": [
+    {
+     "id": "id_1791510956376_0",
+     "title": "参数组1",
+     "disable": false,
+     "selected": "A",
+     "preset": ""
+    }
+   ],
+   "curTab": "id_1791510956376_0"
+  }
+ ],
+ "nodeData": {
+  "cells": [
+   {
+    "position": {
+     "x": -720,
+     "y": 360
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "5f4d7065-ab0f-4e42-a13f-fca86a9edf54",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "num": 1,
+     "name": "ADC",
+     "group": "输入输出",
+     "type": 0,
+     "fun": 1,
+     "formFile": "../../.ADC配置.json",
+     "uuid": "0XD06D",
+     "outBit": 2,
+     "inBit": 0,
+     "bitConsistency": false,
+     "sAlias": "",
+     "dynamicPort": {
+      "iMax": 0,
+      "iMin": 0,
+      "oMax": 0,
+      "oMin": 0
+     },
+     "marco": "TCFG_ADC_NODE_ENABLE",
+     "subId": 31,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "ADC31",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "ADC31",
+        "current": "",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1671070268689_0",
+            "list": [
+             {
+              "id": "id_1671070296872_1",
+              "value": [
+               1
+              ]
+             }
+            ]
+           },
+           {
+            "id": "id_1675824280474_161",
+            "list": [
+             {
+              "id": "id_1736386659686_0",
+              "value": 2
+             },
+             {
+              "id": "id_1671073072823_3",
+              "value": 0
+             }
+            ]
+           },
+           {
+            "id": "id_1671176268890_10",
+            "list": [
+             {
+              "id": "id_1736386791672_1",
+              "value": 2
+             },
+             {
+              "id": "id_1671176268890_13",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "out",
+       "id": "5114f0b1-23ea-4659-844f-a8bd9b1e634d",
+       "index": 0
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "283db9e8-dcb3-4352-b1dd-e3f8c935bb6d",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "5f4d7065-ab0f-4e42-a13f-fca86a9edf54",
+     "port": "5114f0b1-23ea-4659-844f-a8bd9b1e634d"
+    },
+    "target": {
+     "cell": "1764eeb1-fdb7-4fc2-91bc-0ac66f9a4153",
+     "port": "dbf2419f-efc1-4a8b-a7e5-f3d3e81614d2"
+    }
+   },
+   {
+    "position": {
+     "x": -560,
+     "y": 360
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "1764eeb1-fdb7-4fc2-91bc-0ac66f9a4153",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "Gain",
+     "group": "渲染",
+     "uuid": "0XA904",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.gain配置.json",
+     "marco": "TCFG_GAIN_NODE_ENABLE",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "nodeDoc": "\\docs\\html\\SDK\\audio_effects\\gain_manual.html",
+     "subId": 2,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "Gain2",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "Gain2",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1675825867879_66",
+            "list": [
+             {
+              "id": "id_1675825867879_47",
+              "value": 0
+             },
+             {
+              "id": "id_1666836815416_0",
+              "value": 0
+             },
+             {
+              "id": "id_1675825867883_187",
+              "value": 25
+             }
+            ]
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "dbf2419f-efc1-4a8b-a7e5-f3d3e81614d2"
+      },
+      {
+       "group": "out",
+       "index": 1,
+       "id": "791fd0c4-fae2-4969-95e5-23d31fc856d4"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "f220925f-5eee-4f45-9e0c-14c214019460",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "1764eeb1-fdb7-4fc2-91bc-0ac66f9a4153",
+     "port": "791fd0c4-fae2-4969-95e5-23d31fc856d4"
+    },
+    "target": {
+     "cell": "50978cc6-35e9-4895-988c-8f2ca576fd6e",
+     "port": "33b19f43-b00e-4fe0-ac29-8da7c779b47c"
+    }
+   },
+   {
+    "position": {
+     "x": -440,
+     "y": 360
+    },
+    "size": {
+     "width": 160,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "50978cc6-35e9-4895-988c-8f2ca576fd6e",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "Channel Expander",
+     "group": "渲染",
+     "uuid": "0XDA15",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.channel_expander配置.json",
+     "marco": "TCFG_CHANNEL_EXPANDER_NODE_ENABLE",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_effects\\ChannelAdapter_manual.html",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 43,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "IIS_TX_Expand",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "IIS_TX_Expand",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1666765139448_1",
+            "list": [
+             {
+              "id": "id_1675923289365_0",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 1,
+       "id": "33b19f43-b00e-4fe0-ac29-8da7c779b47c"
+      },
+      {
+       "group": "out",
+       "index": 1,
+       "id": "26a73669-18e9-4f00-8182-803e041a07e5"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "f2f9ed2f-7e4c-4c7e-9702-aa6636ea0ca1",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "50978cc6-35e9-4895-988c-8f2ca576fd6e",
+     "port": "26a73669-18e9-4f00-8182-803e041a07e5"
+    },
+    "target": {
+     "cell": "15c1c24f-b0f8-4d1e-97d6-751ec3140c32",
+     "port": "14c9c71a-e725-4f0f-abf1-78be39cbb35f"
+    }
+   },
+   {
+    "position": {
+     "x": -240,
+     "y": 360
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "15c1c24f-b0f8-4d1e-97d6-751ec3140c32",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "SRC",
+     "group": "渲染",
+     "uuid": "0X1ECD",
+     "type": 1,
+     "fun": 0,
+     "itemId": "id_1791510956376_1",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 20,
+     "configs": {
+      "name": "",
+      "list": []
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "14c9c71a-e725-4f0f-abf1-78be39cbb35f"
+      },
+      {
+       "group": "out",
+       "index": 0,
+       "id": "49d0bf9f-e0f8-49fc-9103-30eabb9a687d"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "c3c5f336-c899-4637-960e-cf59d918becb",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "15c1c24f-b0f8-4d1e-97d6-751ec3140c32",
+     "port": "49d0bf9f-e0f8-49fc-9103-30eabb9a687d"
+    },
+    "target": {
+     "cell": "bc37e30b-15ea-4d8d-8d38-1c7a647d49c0",
+     "port": "1c348e73-3e26-47ef-b9a9-3580d5738e85"
+    }
+   },
+   {
+    "position": {
+     "x": -40,
+     "y": 360
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "bc37e30b-15ea-4d8d-8d38-1c7a647d49c0",
+    "component": "node-cust",
+    "data": {
+     "name": "IIS1_TX",
+     "uuid": "0xF606",
+     "group": "输入输出",
+     "fun": 1,
+     "marco": "TCFG_IIS_NODE_ENABLE",
+     "sAlias": "",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_config\\IIS_TDM_cfg.html",
+     "inBit": 2,
+     "outBit": 0,
+     "bitConsistency": 0,
+     "formFile": "../../stencil/.IIS1_TX.json",
+     "subId": 1,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "IIS1_TX1",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "IIS1_TX1",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1692607304610_0",
+            "list": [
+             {
+              "id": "id_1692607324680_1",
+              "value": 0
+             },
+             {
+              "id": "id_1692607395737_2",
+              "value": 50
+             },
+             {
+              "id": "id_1692607479065_0",
+              "value": 8
+             },
+             {
+              "id": "id_1692607516458_1",
+              "value": 0
+             }
+            ]
+           },
+           {
+            "id": "id_1702378799634_1",
+            "list": [
+             {
+              "id": "id_1693468600809_0",
+              "value": 0
+             },
+             {
+              "id": "id_1789648052562_2",
+              "value": 0
+             },
+             {
+              "id": "id_1789648051826_1",
+              "value": 0
+             },
+             {
+              "id": "id_1789648050721_0",
+              "value": 0
+             }
+            ],
+            "expand": 1
+           },
+           {
+            "id": "id_1789632486562_0",
+            "list": [
+             {
+              "id": "id_1789632486562_1",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_2",
+              "value": 1
+             },
+             {
+              "id": "id_1789632486562_3",
+              "value": 400
+             },
+             {
+              "id": "id_1789632486562_4",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_5",
+              "value": 400
+             },
+             {
+              "id": "id_1789632486562_6",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_7",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_8",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_9",
+              "value": 1
+             },
+             {
+              "id": "id_1789632486562_10",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_11",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_12",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_13",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_14",
+              "value": 0
+             },
+             {
+              "id": "id_1789632486562_15",
+              "value": 0
+             }
+            ],
+            "expand": 1
+           },
+           {
+            "id": "id_1790561345381_0",
+            "list": [
+             {
+              "id": "id_1790561345381_2",
+              "list": [],
+              "label": "el-effect-drc-advance_1",
+              "drc": {
+               "name": "arg0",
+               "enable": true,
+               "bypass": false,
+               "attacktime": 5,
+               "releasetime": 300,
+               "data": [
+                [
+                 -90,
+                 -90
+                ],
+                [
+                 0,
+                 0
+                ],
+                [
+                 20,
+                 20
+                ]
+               ],
+               "inputgain": 0,
+               "outputgain": 0,
+               "rmstime": 25,
+               "algorithm": 0,
+               "precision": 1,
+               "type": 1,
+               "inputGainType": 0,
+               "knee": false,
+               "maxKneeWidth": 0,
+               "compressAttackTime": 0,
+               "compressReleaseTime": 0,
+               "detectTime": 0
+              }
+             }
+            ],
+            "expand": 1
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "id": "1c348e73-3e26-47ef-b9a9-3580d5738e85",
+       "group": "in",
+       "index": 0
+      }
+     ]
+    }
+   },
+   {
+    "position": {
+     "x": -560,
+     "y": 0
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "cc2cc81e-8e64-4b12-80e5-b573eae5d7d6",
+    "component": "node-cust",
+    "data": {
+     "name": "IIS0_RX",
+     "uuid": "0x6963",
+     "group": "输入输出",
+     "fun": 1,
+     "marco": "TCFG_IIS_RX_NODE_ENABLE",
+     "sAlias": "",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_config\\IIS_TDM_cfg.html",
+     "inBit": 0,
+     "outBit": 2,
+     "bitConsistency": 0,
+     "formFile": "../../stencil/.IIS0_RX.json",
+     "subId": 15,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "IIS0_RX15",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "IIS0_RX15",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1676941449220_9",
+            "list": [
+             {
+              "id": "id_1676947560619_24",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "id": "b70a7a84-1ac8-4c44-8b24-c2c1d1500b12",
+       "group": "out",
+       "index": 0
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "0fae3db6-9dbe-47f5-933c-a8d8c555bb3a",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "cc2cc81e-8e64-4b12-80e5-b573eae5d7d6",
+     "port": "b70a7a84-1ac8-4c44-8b24-c2c1d1500b12"
+    },
+    "target": {
+     "cell": "31141fdb-12c1-4e7a-b197-bc6673059c32",
+     "port": "fbce1a05-057e-482f-aa97-8abff744e929"
+    }
+   },
+   {
+    "position": {
+     "x": -440,
+     "y": 0
+    },
+    "size": {
+     "width": 160,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "31141fdb-12c1-4e7a-b197-bc6673059c32",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "Channel Merge",
+     "group": "渲染",
+     "uuid": "0XBF8E",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.channel_merge配置.json",
+     "marco": "TCFG_CHANNEL_MERGE_NODE_ENABLE",
+     "nodeDoc": "\\docs\\html\\SDK\\audio_effects\\ChannelAdapter_manual.html",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "sAlias": "",
+     "dynamicPort": {
+      "iMax": 0,
+      "iMin": 0,
+      "oMax": 0,
+      "oMin": 0
+     },
+     "subId": 10,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "IIS_RX_Merge",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "IIS_RX_Merge",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1675825867879_27",
+            "list": [
+             {
+              "id": "id_1704936301911_1",
+              "value": 0
+             }
+            ]
+           }
+          ],
+          "enable": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "fbce1a05-057e-482f-aa97-8abff744e929"
+      },
+      {
+       "group": "out",
+       "index": 0,
+       "id": "c6030299-e7f0-499f-a576-cc280b963674"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "f4b9994c-5db1-47ec-a2fa-e8acbeb82205",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "31141fdb-12c1-4e7a-b197-bc6673059c32",
+     "port": "c6030299-e7f0-499f-a576-cc280b963674"
+    },
+    "target": {
+     "cell": "fc41c229-b35b-4b81-ba89-e8ac6cdbca47",
+     "port": "14c9c71a-e725-4f0f-abf1-78be39cbb35f"
+    }
+   },
+   {
+    "position": {
+     "x": -240,
+     "y": 0
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "fc41c229-b35b-4b81-ba89-e8ac6cdbca47",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "SRC",
+     "group": "渲染",
+     "uuid": "0X1ECD",
+     "type": 1,
+     "fun": 0,
+     "itemId": "id_1791510956376_1",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 21,
+     "configs": {
+      "name": "",
+      "list": []
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "14c9c71a-e725-4f0f-abf1-78be39cbb35f"
+      },
+      {
+       "group": "out",
+       "index": 0,
+       "id": "49d0bf9f-e0f8-49fc-9103-30eabb9a687d"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "c8ff3a88-629d-425b-ae63-154c8324c13a",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "fc41c229-b35b-4b81-ba89-e8ac6cdbca47",
+     "port": "49d0bf9f-e0f8-49fc-9103-30eabb9a687d"
+    },
+    "target": {
+     "cell": "41732f2e-99da-41a3-90b8-5e1df60a944c",
+     "port": "fb076936-fb8e-408a-9e5a-1462ed222bb6"
+    }
+   },
+   {
+    "position": {
+     "x": -120,
+     "y": 0
+    },
+    "size": {
+     "width": 120,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "41732f2e-99da-41a3-90b8-5e1df60a944c",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "name": "音量控制器",
+     "group": "控制",
+     "uuid": "0X74E3",
+     "type": 1,
+     "fun": 1,
+     "formFile": "../../.音量配置.json",
+     "itemId": "id_1791510956376_1",
+     "inBit": 2,
+     "bitConsistency": true,
+     "outBit": 2,
+     "subId": 117,
+     "configs": {
+      "name": "Vol_IISMusic",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "Vol_IISMusic",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1676447331464_3",
+            "list": [
+             {
+              "id": "id_1681280938229_0",
+              "value": 0
+             },
+             {
+              "id": "id_1676447481291_4",
+              "value": 100
+             },
+             {
+              "id": "id_1676447941026_6",
+              "value": -45
+             },
+             {
+              "id": "id_1678088452701_0",
+              "value": 1
+             },
+             {
+              "id": "id_1677290960342_0",
+              "value": 0
+             },
+             {
+              "id": "id_1676801188975_0",
+              "value": 100
+             }
+            ]
+           },
+           {
+            "id": "id_1677751149521_1",
+            "list": []
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "index": 0,
+       "id": "fb076936-fb8e-408a-9e5a-1462ed222bb6"
+      },
+      {
+       "group": "out",
+       "index": 0,
+       "id": "4decb197-2782-4173-a600-958942b8109d"
+      }
+     ]
+    }
+   },
+   {
+    "shape": "edge",
+    "attrs": {
+     "line": {
+      "stroke": "#a4a5a9",
+      "strokeWidth": "2px",
+      "targetMarker": {
+       "tagName": "path",
+       "d": "M 12 -5 0 0 12 5 Z",
+       "strokeWidth": 2,
+       "fill": "#a4a5a9",
+       "stroke": "#a4a5a9"
+      },
+      "distance": 40
+     }
+    },
+    "id": "14771fce-aa86-4f10-8320-2fb399e9d48f",
+    "data": {
+     "itemId": "id_1791510956376_1"
+    },
+    "source": {
+     "cell": "41732f2e-99da-41a3-90b8-5e1df60a944c",
+     "port": "4decb197-2782-4173-a600-958942b8109d"
+    },
+    "target": {
+     "cell": "eff7e4a2-6168-4f47-bc6c-fb230c6f5038",
+     "port": "affc17ac-7fd4-4f15-8df2-083e80e03886"
+    }
+   },
+   {
+    "position": {
+     "x": 80,
+     "y": 0
+    },
+    "size": {
+     "width": 80,
+     "height": 80
+    },
+    "view": "vue-shape-view",
+    "shape": "vue-shape",
+    "id": "eff7e4a2-6168-4f47-bc6c-fb230c6f5038",
+    "component": "node-cust",
+    "group": "hardware",
+    "data": {
+     "num": 1,
+     "name": "DAC",
+     "group": "输入输出",
+     "fun": 1,
+     "formFile": "../../stencil/.DAC.json",
+     "uuid": "0xDCCD",
+     "subId": 37,
+     "itemId": "id_1791510956376_1",
+     "configs": {
+      "name": "DAC37",
+      "list": [
+       {
+        "modeId": "id_1791510956376_0",
+        "name": "DAC37",
+        "current": "arg0",
+        "bypass": false,
+        "list": [
+         {
+          "name": "arg0",
+          "data": [
+           {
+            "id": "id_1678246329785_2",
+            "list": [
+             {
+              "id": "id_1677642341249_0",
+              "value": 50
+             },
+             {
+              "id": "id_1677642343355_1",
+              "value": 8
+             },
+             {
+              "id": "id_1677642344547_2",
+              "value": 0
+             }
+            ]
+           },
+           {
+            "id": "id_1702378606977_0",
+            "list": [
+             {
+              "id": "id_1693469084872_1",
+              "value": 0
+             }
+            ],
+            "expand": 1
+           }
+          ],
+          "enable": true,
+          "bypass": false
+         }
+        ]
+       }
+      ]
+     },
+     "nodeDoc": "\\docs\\html\\SDK\\audio_flow\\CommonComponents\\dac.html",
+     "inBit": 2,
+     "bitConsistency": 0,
+     "marco": "TCFG_DAC_NODE_ENABLE",
+     "outBit": 0
+    },
+    "ports": {
+     "groups": {
+      "in": {
+       "position": "left"
+      },
+      "out": {
+       "position": "right",
+       "attrs": {
+        "text": {
+         "fill": "#222",
+         "font-size": "12",
+         "visibility": "visible",
+         "text": ""
+        },
+        "circle": {
+         "r": 6,
+         "magnet": true,
+         "stroke": "#7dc06e",
+         "strokeWidth": 2,
+         "fill": "#f2f2f2",
+         "event": "port:click",
+         "style": {
+          "visibility": "visible"
+         }
+        }
+       }
+      }
+     },
+     "items": [
+      {
+       "group": "in",
+       "id": "affc17ac-7fd4-4f15-8df2-083e80e03886",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "bitWidth": 16,
+ "showConfigName": true,
+ "abFlow": false
+}

@@ -1,0 +1,145 @@
+{
+  "image": {
+    "c_data": [],
+    "color_format": "true-color-alpha"
+  },
+  "image_c_array": {
+    "c_data": []
+  },
+  "font": {
+    "c_data": [
+      {
+        "id": "$MGg6OQThh8XAlqpp",
+        "name": "",
+        "font": 38,
+        "font_family": "lyrics",
+        "content": "",
+        "range": "",
+        "fs_type": "flash",
+        "font_format": "file",
+        "oldId": "$MGg6OQThh8XAlqpp",
+        "oldFont": 32
+      },
+      {
+        "id": "$mNxHatCbhqrSxr1b",
+        "name": "",
+        "font": 32,
+        "font_family": "simsun",
+        "content": "1234567890%\n正在升级，请勿断电\n升级成功！\n升级失败！",
+        "range": "",
+        "fs_type": "generated",
+        "font_format": "default",
+        "oldId": "$mNxHatCbhqrSxr1b",
+        "oldFont": 32
+      },
+      {
+        "id": "$BS2kq8nDBbdTcE5F",
+        "name": "lv_font_fangsong_36",
+        "font": 36,
+        "font_family": "fangsong",
+        "content": "%059:Udkm、いくさしただでなまやらりれをアォグコタットドフプモルレンー不中今内切到功南右回外大失左後急成折敗明案残深源直着累計通進電！",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      },
+      {
+        "id": "$jXHw9bhYaTzy7p0k",
+        "name": "lv_font_fangsong_34",
+        "font": 34,
+        "font_family": "fangsong",
+        "content": "%059:Udkm、いくさしただでなまやらりれをアォグコタットドフプモルレンー不中今内切到功南右回外大失左後急成折敗明案残深源直着累計通進電！",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      },
+      {
+        "id": "$pxGDd7JmrPjt0IqE",
+        "name": "lv_font_fangsong_32",
+        "font": 32,
+        "font_family": "fangsong",
+        "content": "%059:Udkm、いくさしただでなまやらりれをアォグコタットドフプモルレンー不中今内切到功南右回外大失左后急成折败明案残深源直着累計通進電！後敗ビュ再生",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      },
+      {
+        "id": "$Fs2N5nRU0bEcF3IV",
+        "name": "lv_font_fangsong_31",
+        "font": 31,
+        "font_family": "fangsong",
+        "content": "%059:Udkm、いくさしただでなまやらりれをアォグコタットドフプモルレンー不中今内切到功南右回外大失左後急成折敗明案残深源直着累計通進電！",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      },
+      {
+        "id": "$ATwPD3iU6jajVPI3",
+        "name": "lv_font_fangsong_26",
+        "font": 26,
+        "font_family": "fangsong",
+        "content": "%059:Udkm、いくさしただでなまやらりれをアォグコタットドフプモルレンー不中今内切到功南右回外大失左後急成折敗明案残深源直着累計通進電！",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      },
+      {
+        "id": "$bI7F0v7xBQOS6Kan",
+        "name": "lv_font_malgungothic_32",
+        "font": 32,
+        "font_family": "malgungothic",
+        "content": " !%,059:dkm간거경공그급끄난남내누는대도드레로리마모번선성세수실안알약업없요우원유은을음이적전좌중지직진착탈턴패편회후미보기재생",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      },
+      {
+        "id": "$OkEYxwz46iND7V7H",
+        "name": "",
+        "font": 30,
+        "font_family": "fangsong",
+        "content": "预览回放",
+        "range": "0x0020-0x007E",
+        "fs_type": "default",
+        "font_format": "default"
+      }
+    ]
+  },
+  "event": {
+    "events": [
+      {
+        "id": "$hyuqDuQ4h93sfASC",
+        "name": "res_event_music_pause_play",
+        "event_id": "0x10000",
+        "type": "custom",
+        "code": "",
+        "content": ""
+      },
+      {
+        "id": "$KwyKKsI8U9eSzOBw",
+        "name": "res_event_music_next",
+        "event_id": "0x10001",
+        "type": "custom",
+        "code": "",
+        "content": ""
+      },
+      {
+        "id": "$mY0xT9935mJqgaHu",
+        "name": "res_event_music_prev",
+        "event_id": "0x10002",
+        "type": "custom",
+        "code": "",
+        "content": ""
+      }
+    ],
+    "system_events": []
+  },
+  "gif": {
+    "c_data": []
+  },
+  "video": {
+    "c_data": []
+  },
+  "lottie": {
+    "c_data": []
+  }
+}

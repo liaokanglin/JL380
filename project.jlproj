@@ -1,0 +1,166 @@
+{
+ "name": "3801.01",
+ "type": "视频",
+ "sdk": "dashboard",
+ "singleSeries": false,
+ "chip": "JL380N",
+ "version": "1.0.0",
+ "ingoreConfig": false,
+ "pack": "JL380N-DASHBOARD",
+ "patch": {
+  "title": "1.0.1-beta.1",
+  "sn": 1.0401,
+  "relateVersion": "",
+  "publishType": 1
+ },
+ "specialPatchKey": "",
+ "projectType": "NormalProject",
+ "tabform": [
+  {
+   "type": 1,
+   "fileName": "src\\板级配置.json",
+   "binName": "boardcfg.bin",
+   "showName": "板级配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\功能配置.json",
+   "binName": "modecfg.bin",
+   "showName": "功能配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\按键配置.json",
+   "binName": "keycfg.bin",
+   "showName": "按键配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\电源配置.json",
+   "binName": "powercfg.bin",
+   "showName": "电源配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\GUI配置.json",
+   "binName": "uicfg.bin",
+   "showName": "GUI配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\SENSOR配置.json",
+   "binName": "sensorcfg.bin",
+   "showName": "SENSOR配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\蓝牙配置.json",
+   "binName": "btcfg.bin",
+   "showName": "蓝牙配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\网络配置.json",
+   "binName": "netcfg.bin",
+   "showName": "网络配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\升级配置.json",
+   "binName": "updatecfg.bin",
+   "showName": "升级配置"
+  },
+  {
+   "type": 1,
+   "fileName": "src\\音频配置.json",
+   "binName": "audiocfg.bin",
+   "showName": "音频配置"
+  },
+  {
+   "type": 3,
+   "fileName": "src\\提示音.tone",
+   "binName": "",
+   "showName": "提示音"
+  },
+  {
+   "type": 4,
+   "fileName": "src\\音频流程",
+   "binName": "stream.bin",
+   "showName": "音频流程",
+   "folder": true,
+   "files": [
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\系统模式.x6flow",
+     "binName": "stream.bin",
+     "showName": "系统模式",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\媒体.x6flow",
+     "binName": "stream.bin",
+     "showName": "媒体",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\蓝牙通话.x6flow",
+     "binName": "stream.bin",
+     "showName": "蓝牙通话",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\录音.x6flow",
+     "binName": "stream.bin",
+     "showName": "录音",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\视频.x6flow",
+     "binName": "stream.bin",
+     "showName": "视频",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\智能语音.x6flow",
+     "binName": "stream.bin",
+     "showName": "智能语音",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\iis.x6flow",
+     "binName": "stream.bin",
+     "showName": "iis",
+     "data": ""
+    },
+    {
+     "type": 4,
+     "fileName": "src\\音频流程\\USB_HOST.x6flow",
+     "binName": "stream.bin",
+     "showName": "USB_HOST",
+     "data": ""
+    }
+   ]
+  }
+ ],
+ "create_time": "2026-12-23T01:02:13.195Z",
+ "update_time": "2026-12-25T01:11:19.446Z",
+ "standardPatch": "1.0.1-beta.1",
+ "lastOpenToolVersion": "4.12.6",
+ "lastStencilFlowTime": "20261223090247",
+ "proxyRepoid": "",
+ "versionName": "1.0.0",
+ "provider": "杰理",
+ "publishType": 1,
+ "checkPatchTime": 0,
+ "relateVersion": "",
+ "variant": [],
+ "defaultVariant": {
+  "name": "默认配置"
+ }
+}

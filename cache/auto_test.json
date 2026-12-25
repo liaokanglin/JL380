@@ -1,0 +1,16 @@
+{
+ "files": [
+  "src\\板级配置.json",
+  "src\\功能配置.json",
+  "src\\按键配置.json",
+  "src\\电源配置.json",
+  "src\\GUI配置.json",
+  "src\\SENSOR配置.json",
+  "src\\蓝牙配置.json",
+  "src\\网络配置.json",
+  "src\\升级配置.json",
+  "src\\音频配置.json"
+ ],
+ "batchSize": 5,
+ "ioRandomCount": 3
+}

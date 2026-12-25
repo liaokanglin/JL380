@@ -1,0 +1,118 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "jl380n",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat jl380n"
+            },
+            "command": "make jl380n -j`nproc`",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+        ,{
+            "label": "clean",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat clean"
+            },
+            "command": "make clean -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "all",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat all"
+            },
+            "command": "make all -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "clean_all",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat clean_all"
+            },
+            "command": "make clean_all -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "lvgl_v9",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat lvgl_v9"
+            },
+            "command": "make lvgl_v9 -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "mbedtls_3_4_0",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat mbedtls_3_4_0"
+            },
+            "command": "make mbedtls_3_4_0 -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "lwip_2_2_0",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat lwip_2_2_0"
+            },
+            "command": "make lwip_2_2_0 -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "clean_jl380n",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat clean_jl380n"
+            },
+            "command": "make clean_jl380n -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "clean_lvgl_v9",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat clean_lvgl_v9"
+            },
+            "command": "make clean_lvgl_v9 -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "clean_mbedtls_3_4_0",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat clean_mbedtls_3_4_0"
+            },
+            "command": "make clean_mbedtls_3_4_0 -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+        ,{
+            "label": "clean_lwip_2_2_0",
+            "type": "shell",
+            "windows": {
+                "command": ".vscode/winmk.bat clean_lwip_2_2_0"
+            },
+            "command": "make clean_lwip_2_2_0 -j`nproc`",
+            "problemMatcher": [],
+            "group": "build"
+        }
+    ]
+}
